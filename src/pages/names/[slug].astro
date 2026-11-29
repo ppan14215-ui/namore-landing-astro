@@ -237,14 +237,29 @@ const relatedIntro = describeRelation(row, related);
 </BaseLayout>
 
 <style>
-  /* Desktop: card on top, then the full-width deck with a full-size phone,
-     same order as on mobile (side by side looked like two competing cards). */
+  /* Desktop: name as open editorial text on the left (no card frame, so it
+     doesn't read as two competing cards), full-size phone on the right. */
   @media (min-width: 1000px) {
-    .name-top { margin-bottom: 56px; }
-    .name-top :global(.card) { max-width: none; margin: 0 0 28px; }
-    .name-top :global(.deck) { max-width: none; width: 100%; margin: 0; padding-top: 28px; padding-bottom: 32px; }
-    .name-top :global(.deck-head) { margin-bottom: 16px; text-align: center; }
-    .name-top :global(.phone) { width: 370px; margin-left: auto; margin-right: auto; }
+    .name-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 420px;
+      gap: 72px;
+      align-items: start;
+      margin-bottom: 56px;
+    }
+    .name-top :global(.card) {
+      margin: 0; max-width: none; padding: 40px 0 0;
+      background: none; border: 0; border-radius: 0; box-shadow: none;
+    }
+    .name-top :global(.card-name) { font-size: clamp(4rem, 6.4vw, 6.5rem); line-height: 0.95; overflow-wrap: anywhere; }
+    .name-top :global(.deck) {
+      margin: 0; max-width: none; padding: 0;
+      background: none; border: 0; border-radius: 0; overflow: visible;
+    }
+    .name-top :global(.deck-head) { margin-bottom: 14px; }
+    .name-top :global(.deck h2),
+    .name-top :global(.deck-sub) { display: none; }
+    .name-top :global(.phone) { width: 360px; margin-left: auto; margin-right: auto; }
   }
   /* Up-links to the browse hubs. Mono, understated — a navigational footer
      to the name narrative, not a CTA. */
