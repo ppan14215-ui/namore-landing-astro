@@ -237,23 +237,14 @@ const relatedIntro = describeRelation(row, related);
 </BaseLayout>
 
 <style>
-  /* Desktop: the swipe deck sits next to the name card, above the fold,
-     instead of below it. Mobile keeps the stacked order (card, then deck). */
+  /* Desktop: card on top, then the full-width deck with a full-size phone,
+     same order as on mobile (side by side looked like two competing cards). */
   @media (min-width: 1000px) {
-    .name-top {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 460px;
-      gap: 32px;
-      align-items: start;
-      margin-bottom: 56px;
-    }
-    .name-top :global(.card) { margin: 0; max-width: none; }
-    .name-top :global(.deck) { margin: 0; padding-top: 18px; padding-bottom: 22px; }
-    .name-top :global(.deck-head) { margin-bottom: 12px; }
-    .name-top :global(.deck h2) { font-size: 1.75rem; }
-    .name-top :global(.deck-sub) { display: none; }
-    /* Full-size phone: the card should feel like the real app, not a thumbnail. */
-    .name-top :global(.phone) { width: 370px; }
+    .name-top { margin-bottom: 56px; }
+    .name-top :global(.card) { max-width: none; margin: 0 0 28px; }
+    .name-top :global(.deck) { max-width: none; width: 100%; margin: 0; padding-top: 28px; padding-bottom: 32px; }
+    .name-top :global(.deck-head) { margin-bottom: 16px; text-align: center; }
+    .name-top :global(.phone) { width: 370px; margin-left: auto; margin-right: auto; }
   }
   /* Up-links to the browse hubs. Mono, understated — a navigational footer
      to the name narrative, not a CTA. */
