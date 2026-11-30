@@ -18,8 +18,8 @@
  * At 15K+ names this produces 8 chunks; a 100-name test batch produces
  * 1 chunk + the index.
  *
- * The script walks `dist/names/<slug>/index.html` and emits a `<url>`
- * entry per directory found. No database access needed — by the time we
+ * The script walks `dist/names/` (`<slug>.html` or `<slug>/index.html`) and
+ * emits a `<url>` entry per page found. No database access needed — by the time we
  * run, Astro has already materialised every URL on disk.
  */
 
@@ -73,24 +73,31 @@ if (!existsSync(NAMES_DIR)) {
   process.exit(1);
 }
 
-// Recursively find every page under dist/names/. A "page" is any directory
-// containing an index.html (Astro directory-format output). This covers the
-// per-name pages AND the hub pages (the /names index, /names/girls,
+// Recursively find every page under dist/names/. Works with both Astro
+// output formats: file format (`names/olivia.html`, used since the move to
+// Cloudflare Pages on 2026-11-30) and directory format (`names/olivia/index.html`).
+// Covers the per-name pages AND the hub pages (the /names index, /names/girls,
 // /names/boys, /names/starting-with/<letter>, /names/origin/<slug>). Returns
 // URL paths relative to /names — '' is the /names index page itself.
 function findPagePaths(dir) {
-  const out = [];
+  const out = new Set();
   if (existsSync(join(dir, 'index.html'))) {
-    out.push(relative(NAMES_DIR, dir).split(sep).join('/')); // '' for NAMES_DIR
+    out.add(relative(NAMES_DIR, dir).split(sep).join('/')); // '' for NAMES_DIR
   }
   for (const entry of readdirSync(dir)) {
     const full = join(dir, entry);
-    if (statSync(full).isDirectory()) out.push(...findPagePaths(full));
+    if (statSync(full).isDirectory()) {
+      for (const p of findPagePaths(full)) out.add(p);
+    } else if (entry.endsWith('.html') && entry !== 'index.html') {
+      out.add(relative(NAMES_DIR, full.slice(0, -5)).split(sep).join('/'));
+    }
   }
-  return out;
+  return [...out];
 }
 
-const slugs = findPagePaths(NAMES_DIR).sort(); // deterministic ordering
+const slugSet = new Set(findPagePaths(NAMES_DIR));
+if (existsSync(join(DIST, 'names.html'))) slugSet.add(''); // file-format /names index
+const slugs = [...slugSet].sort(); // deterministic ordering
 
 console.log(`[sitemap] found ${slugs.length} pages under ${NAMES_DIR}`);
 
@@ -170,13 +177,17 @@ ${topUrls}
 // de/vornamen added 2026-11-23: German list pages (src/lib/de-lists.ts).
 const BLOG_DIRS = [join(DIST, 'blog'), join(DIST, 'de', 'blog'), join(DIST, 'fr', 'blog'), join(DIST, 'de', 'vornamen')];
 const blogUrls = [];
-if (existsSync(join(DIST, 'de', 'vornamen', 'index.html'))) blogUrls.push(`${SITE}/de/vornamen`);
+if (existsSync(join(DIST, 'de', 'vornamen', 'index.html')) || existsSync(join(DIST, 'de', 'vornamen.html'))) {
+  blogUrls.push(`${SITE}/de/vornamen`);
+}
 for (const dir of BLOG_DIRS) {
   if (!existsSync(dir)) continue;
   for (const entry of readdirSync(dir)) {
-    if (existsSync(join(dir, entry, 'index.html'))) {
-      blogUrls.push(`${SITE}/${relative(DIST, join(dir, entry)).split(sep).join('/')}`);
-    }
+    const full = join(dir, entry);
+    let page = null;
+    if (existsSync(join(full, 'index.html'))) page = full; // directory format
+    else if (entry.endsWith('.html') && entry !== 'index.html') page = full.slice(0, -5); // file format
+    if (page) blogUrls.push(`${SITE}/${relative(DIST, page).split(sep).join('/')}`);
   }
 }
 let blogIndexEntry = '';

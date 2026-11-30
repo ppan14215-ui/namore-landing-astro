@@ -1,0 +1,27 @@
+---
+/**
+ * 404 page. Cloudflare Pages (since 2026-11-30) serves dist/404.html with a
+ * real 404 status for unknown paths. Without it, Pages would treat the site
+ * as a single-page app and answer every unknown URL with the homepage and a
+ * 200, which Google reports as soft 404s.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found — Namore"
+  description="This page does not exist. Browse baby names or get the Namore app."
+  canonical="https://www.namore.app/"
+  noindex
+>
+  <main class="wrap page">
+    <p class="page-eyebrow"><a href="/">Namore</a></p>
+    <h1 class="hub-title">This page is <em>gone</em>.</h1>
+    <p class="hub-lede">
+      The link may be old or mistyped. Find a name you both love instead:
+    </p>
+    <p class="hub-lede">
+      <a href="/names">Browse baby names</a> · <a href="/names/popular">Most popular</a> · <a href="/">Get the app</a>
+    </p>
+  </main>
+</BaseLayout>

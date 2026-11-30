@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1"/>
+<title>Join your partner — Namore</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F5EFE6">
+<meta name="description" content="Your partner started a private name list. Try 30 names here, then join them in Namore."/>
+<link rel="canonical" href="https://www.namore.app/join.html"/>
+<meta name="robots" content="noindex, nofollow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.namore.app/join.html"/>
+<meta property="og:title" content="Join your partner — Namore"/>
+<meta property="og:description" content="Your partner started a private name list. Try 30 names here, then join them in Namore."/>
+<meta property="og:image" content="https://www.namore.app/og/namore-og-v2.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:site_name" content="Namore"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Join your partner — Namore"/>
+<meta name="twitter:image" content="https://www.namore.app/icon-512.png"/>
+<meta name="apple-itunes-app" id="smart-banner" content="app-id=6766572995">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+  /* ── Design tokens — verbatim from src/theme/tokens.ts ────────────── */
+  :root{
+    --bg:#F5EFE6; --bg-deep:#EEE6D7; --paper:#FBF7F0;
+    --ink:#2A2622; --ink2:#5A5148; --ink3:#8C8478;
+    --line:#E3DAC8; --line-soft:rgba(42,38,34,0.10);
+    --terra:#C9785C; --terra-deep:#A85A40; --olive:#7A8468; --gold:#B8905A;
+    --shadow-brown:90,60,40;
+    --serif:"Fraunces","Cormorant Garamond",Georgia,serif;
+    --sans:"Inter",-apple-system,system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    /* layout.ts */
+    --pad-h:22px; --pad-v:20px; --pad-v-trend:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);-webkit-font-smoothing:antialiased;overscroll-behavior:none;}
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{height:100dvh;display:flex;flex-direction:column;align-items:center;
+    padding:calc(8px + env(safe-area-inset-top)) 16px 0;overflow:hidden;}
+  /* Almost every real visit is a phone. On anything wider, hold the same
+     phone-width column rather than stretching into a desktop layout. */
+  @media (min-width:520px){
+    body{background:#EDE7DC;}
+    .wrap{max-width:420px;margin:0 auto;background:var(--bg);
+      box-shadow:0 0 0 1px rgba(42,38,34,.06);}
+    .sticky-cta{max-width:420px;margin:0 auto;}
+  }
+  .inner{width:100%;max-width:420px;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;}
+
+  .logo{display:inline-flex;align-items:center;gap:7px;font-family:var(--serif);
+    font-size:17px;letter-spacing:-.2px;margin-bottom:6px;flex-shrink:0;}
+  .logo img{width:20px;height:20px;}
+  #intro{flex-shrink:0;text-align:center;margin-bottom:10px;}
+  .eyebrow{font-size:9.5px;font-weight:600;letter-spacing:2px;color:var(--terra-deep);
+    text-transform:uppercase;margin-bottom:5px;}
+  h1{font-family:var(--serif);font-size:20px;line-height:1.2;letter-spacing:-.4px;
+    margin:0;font-weight:400;}
+  h1 em{font-style:italic;color:var(--terra-deep);}
+  .sub{display:none;}
+
+  /* ── Deck ─────────────────────────────────────────────────────────── */
+  .deck{position:relative;width:100%;flex:1;min-height:0;margin-bottom:10px;}
+
+  /* Card — Card.tsx variant="hero": paper bg, borders.hairline,
+     radii.hero (24), shadows.card (0 30 60 rgba(90,60,40,.18)), overflow hidden */
+  .card{position:absolute;inset:0;background:var(--paper);border:1px solid var(--line);
+    border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(var(--shadow-brown),0.18);
+    display:flex;flex-direction:column;padding:2px 0;
+    transition:transform .34s cubic-bezier(.22,.7,.3,1),opacity .34s ease;
+    will-change:transform;touch-action:pan-y;}
+  .card.gone-l{transform:translateX(-125%) rotate(-12deg);opacity:0;}
+  .card.gone-r{transform:translateX(125%) rotate(12deg);opacity:0;}
+  .card.behind{transform:scale(.955) translateY(10px);box-shadow:0 18px 40px rgba(var(--shadow-brown),0.10);}
+
+  .card-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;
+    flex-direction:column;padding-bottom:4px;scrollbar-width:none;}
+  .card-scroll::-webkit-scrollbar{display:none;}
+
+  /* topRow */
+  .top-row{padding:var(--pad-v) var(--pad-h) 0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .top-left{display:flex;align-items:center;gap:6px;flex-shrink:1;min-width:0;}
+  /* TrendTag.tsx — padH 8, padV 3, radii.sm 4, typography.trendTag */
+  .trend-tag{padding:3px 8px;border-radius:4px;align-self:flex-start;white-space:nowrap;
+    font-family:var(--sans);font-weight:700;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;}
+  .t-rising,.t-popular{background:rgba(201,120,92,0.12);color:var(--terra-deep);}
+  .t-reviving{background:rgba(184,144,90,0.14);color:var(--gold);}
+  .t-stable{background:rgba(122,132,104,0.14);color:var(--olive);}
+  .t-fading,.t-classic_steady{background:rgba(42,38,34,0.06);color:var(--ink2);}
+  /* MetaText — typography.topMeta */
+  .top-meta{font-family:var(--sans);font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;
+    color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+  .flags{font-size:13px;letter-spacing:1px;white-space:nowrap;flex-shrink:0;}
+
+  /* nameBlock */
+  .name-block{padding:var(--pad-v) var(--pad-h) 0;}
+  /* typography.display — Fraunces 72 / 1.05 / -2 */
+  .nm{font-family:var(--serif);font-weight:400;font-size:72px;line-height:1.05;
+    letter-spacing:-2px;color:var(--ink);margin:0;white-space:nowrap;}
+  .pron-row{display:flex;align-items:center;gap:8px;margin-top:10px;}
+  .pron{font-family:var(--mono);font-size:12px;color:var(--ink3);}
+
+  .divider{margin-top:22px;height:1px;background:var(--line);}
+
+  /* SectionLabel — typography.sectionLabel, marginBottom 6 */
+  .sec-label{font-family:var(--sans);font-weight:500;font-size:11px;line-height:16px;
+    letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;}
+
+  .section{padding:var(--pad-v) var(--pad-h) 0;}
+  /* typography.meaningCard — Fraunces italic 20 / 1.3 */
+  .meaning{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.3;color:var(--ink);margin:0;}
+  /* typography.bodySm */
+  .longevity{font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--ink2);margin:10px 0 0;}
+
+  .trend-section{padding:var(--pad-v-trend) var(--pad-h) 0;}
+  .trend-header{display:flex;justify-content:space-between;align-items:baseline;}
+  .trend-range{font-family:var(--sans);font-weight:500;font-size:11px;line-height:16px;
+    letter-spacing:0;color:var(--ink3);margin-bottom:6px;}
+  .spark{display:block;width:100%;height:40px;}
+
+  /* bottomRow */
+  .bottom-row{padding:16px var(--pad-h) 22px;display:flex;gap:18px;margin-top:auto;}
+  .bottom-col{flex:1;min-width:0;}
+  /* typography.nickRow — Fraunces 13.5 / 18 */
+  .nick{font-family:var(--serif);font-size:13.5px;line-height:18px;color:var(--ink);
+    margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:4px;}
+  /* Pill variant="vibe" — padH 10, padV 5, 1px rgba(ink,.16), radii.pill, typography.chip */
+  .chip{padding:5px 10px;border:1px solid rgba(42,38,34,0.16);border-radius:999px;
+    background:transparent;font-family:var(--sans);font-weight:500;font-size:11.5px;
+    letter-spacing:.2px;color:var(--ink);white-space:nowrap;}
+
+  /* OverlayBadge — NameCard.tsx */
+  .stamp{position:absolute;top:30px;z-index:5;padding:6px 14px;border-radius:6px;border:2px solid;
+    background:rgba(251,247,240,0.8);font-family:var(--serif);font-size:18px;letter-spacing:2px;
+    font-weight:500;opacity:0;transition:opacity .12s ease;pointer-events:none;}
+  .stamp-love{left:22px;transform:rotate(-10deg);border-color:var(--terra);color:var(--terra);}
+  .stamp-pass{right:22px;transform:rotate(10deg);border-color:var(--ink2);color:var(--ink2);}
+
+  /* ── Action bar ───────────────────────────────────────────────────── */
+  .actions{display:flex;gap:20px;justify-content:center;align-items:center;
+    margin-bottom:6px;flex-shrink:0;}
+  .vote{width:56px;height:56px;border-radius:999px;border:1px solid var(--line);
+    background:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 8px rgba(0,0,0,0.04);transition:transform .12s ease;}
+  .vote:active{transform:scale(.94);}
+  .vote:focus-visible{outline:2px solid var(--terra-deep);outline-offset:3px;}
+  .vote svg{width:24px;height:24px;}
+  .vote.pass svg{stroke:var(--ink2);}
+  .vote.love{border-color:rgba(201,120,92,0.35);}
+  .vote.love svg{fill:var(--terra);}
+
+  .progress{font-family:var(--mono);font-size:11px;letter-spacing:.3px;color:var(--ink3);
+    text-align:center;flex-shrink:0;padding-bottom:8px;}
+  .progress b{color:var(--terra-deep);font-weight:400;}
+
+  /* ── Gate ─────────────────────────────────────────────────────────── */
+  .gate{display:none;width:100%;flex:1;min-height:0;overflow-y:auto;flex-direction:column;
+    align-items:center;text-align:center;}
+  .gate.show{display:flex;}
+  .gate-card{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:24px;
+    padding:30px 24px 26px;box-shadow:0 30px 60px rgba(var(--shadow-brown),0.18);margin-bottom:18px;}
+  .gate-h{font-family:var(--serif);font-size:27px;line-height:1.15;letter-spacing:-.5px;margin:0 0 10px;}
+  .gate-h em{font-style:italic;color:var(--terra-deep);}
+  .gate-p{font-family:var(--sans);font-size:14px;line-height:1.55;color:var(--ink2);margin:0 auto;max-width:300px;}
+  .liked-strip{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:18px 0 4px;}
+  .liked-strip .chip{border-color:rgba(201,120,92,0.35);color:var(--terra-deep);
+    font-family:var(--serif);font-size:14px;padding:5px 12px;letter-spacing:0;}
+
+  .code-row{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;background:var(--bg-deep);
+    border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:15px;
+    letter-spacing:1.5px;margin-bottom:16px;cursor:pointer;}
+  .code-row .label{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:1px;
+    color:var(--ink3);text-transform:uppercase;}
+  .code-row .copy-btn{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;
+    color:var(--paper);background:var(--terra-deep);border-radius:999px;padding:5px 9px;margin-left:2px;}
+  .code-row .copy-btn.done{background:var(--ink);}
+
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;height:54px;padding:0 24px;
+    border-radius:14px;font-family:var(--sans);font-size:15.5px;font-weight:600;letter-spacing:-.1px;
+    cursor:pointer;border:none;margin-bottom:10px;transition:transform .12s ease,background .12s ease;}
+  .btn:active{transform:translateY(1px);}
+  .btn-ink{background:var(--ink);color:var(--paper);}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);}
+
+  .how{font-family:var(--sans);font-size:13px;color:var(--ink2);line-height:1.6;
+    margin:16px auto 0;max-width:330px;text-align:left;}
+  .how b{color:var(--ink);font-weight:600;}
+  .footnote{font-family:var(--sans);font-size:12.5px;color:var(--ink3);line-height:1.55;
+    margin-top:16px;text-align:center;}
+  .footnote a{color:var(--terra-deep);text-decoration:underline;text-underline-offset:3px;}
+  .hidden{display:none !important;}
+
+  /* ── No-deck join (2026-09-28) ──────────────────────────────────────
+     Replaces the preview deck. Typography and tokens follow the landing
+     page: mono kicker, Fraunces headline with an italic terra accent and a
+     hand-drawn underline, italic serif step numbers, Inter body. */
+  body.no-deck .wrap{height:auto;min-height:100dvh;overflow:visible;
+    padding-top:calc(14px + env(safe-area-inset-top));}
+  body.no-deck .inner{align-items:stretch;}
+  body.no-deck .logo{align-self:center;font-size:19px;gap:8px;margin-bottom:26px;}
+  body.no-deck .logo img{width:22px;height:22px;}
+  body.no-deck #intro{text-align:center;margin:0 0 6px;padding:0 6px;}
+  body.no-deck .eyebrow{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:1.6px;
+    color:var(--terra-deep);margin-bottom:14px;}
+  body.no-deck h1{font-size:clamp(34px,9.6vw,42px);line-height:1.02;letter-spacing:-1.2px;}
+  body.no-deck h1 em{font-weight:500;position:relative;white-space:nowrap;}
+  body.no-deck h1 em svg{position:absolute;left:-2%;bottom:-.1em;width:104%;height:.22em;overflow:visible;}
+  body.no-deck h1 em path{fill:none;stroke:var(--terra);stroke-width:2.2;stroke-linecap:round;opacity:.75;
+    stroke-dasharray:120;stroke-dashoffset:0;}
+  body.no-deck .sub{display:block;font-size:15.5px;line-height:1.55;color:var(--ink2);
+    margin:18px auto 0;max-width:320px;}
+
+  .nd{display:none;}
+  body.no-deck .nd{display:flex;flex-direction:column;align-items:stretch;width:100%;padding-bottom:22px;}
+
+  /* Two private picks meeting in one match — the whole product in one frame. */
+  .nd-visual{position:relative;height:196px;margin:26px 0 8px;}
+  .nd-card{position:absolute;top:10px;width:142px;height:164px;background:var(--paper);
+    border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;
+    box-shadow:0 22px 44px rgba(var(--shadow-brown),0.16);display:flex;flex-direction:column;}
+  .nd-card-a{left:50%;margin-left:-150px;transform:rotate(-7deg);}
+  .nd-card-b{left:50%;margin-left:8px;transform:rotate(6deg);}
+  .nd-who{padding-right:22px;font-family:var(--mono);font-size:9.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--ink3);}
+  .nd-name{font-family:var(--serif);font-size:34px;letter-spacing:-.8px;line-height:1;margin-top:auto;color:var(--ink);}
+  .nd-mean{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--ink2);margin-top:6px;}
+  .nd-heart{position:absolute;top:13px;right:14px;width:18px;height:18px;fill:var(--terra);}
+  .nd-match{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 15px 9px 12px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;
+    box-shadow:0 10px 24px rgba(31,27,23,.22);}
+  .nd-match i{width:8px;height:8px;border-radius:50%;background:var(--terra);display:block;}
+
+  .nd-steps{list-style:none;margin:18px 0 0;padding:0;}
+  .nd-steps li{display:grid;grid-template-columns:52px 1fr;column-gap:10px;align-items:start;
+    padding:16px 2px;border-top:1px solid var(--line);}
+  .nd-steps li:first-child{border-top:none;}
+  .nd-n{font-family:var(--serif);font-style:italic;font-size:38px;line-height:.9;color:var(--terra);opacity:.5;}
+  .nd-steps h3{font-family:var(--serif);font-weight:500;font-size:20px;letter-spacing:-.35px;margin:1px 0 4px;color:var(--ink);}
+  .nd-steps p{font-size:14.5px;line-height:1.5;color:var(--ink2);margin:0;}
+  .nd-meta{font-family:var(--mono);font-size:12px;color:var(--ink3);text-align:center;margin:14px 0 0;letter-spacing:.2px;}
+
+  /* Bottom bar in the landing page's language. */
+  body.no-deck .join-row .code-row .label{font-family:var(--mono);font-weight:400;letter-spacing:1.2px;font-size:10.5px;}
+  body.no-deck .open-btn{border-radius:12px;font-weight:500;}
+  /* 2026-09-29 (fix 3): "Open in Namore" is secondary. Anyone who has the
+     app is taken there by the universal/app link before this page renders,
+     so the visitor here almost always needs the store first. */
+  .open-btn.quiet{height:40px;background:transparent;color:var(--ink2);
+    border:1px solid var(--line);font-size:13.5px;font-weight:500;}
+  body.no-deck .open-btn.quiet{border-radius:12px;}
+  .bar-hint{font-family:var(--sans);font-size:12.5px;line-height:1.35;color:var(--ink);
+    text-align:center;padding:1px 4px 0;}
+  .bar-hint b{font-weight:600;color:var(--terra-deep);}
+  body.no-deck .join-row .code-row{height:40px;}
+  body.no-deck .bar-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.2px;}
+
+  @media (prefers-reduced-motion:no-preference){
+    body.no-deck .nd-card-a{animation:nd-in-a .7s cubic-bezier(.23,1,.32,1) .08s both;}
+    body.no-deck .nd-card-b{animation:nd-in-b .7s cubic-bezier(.23,1,.32,1) .16s both;}
+    body.no-deck .nd-match{animation:nd-pop .5s cubic-bezier(.34,1.56,.64,1) .62s both;}
+    body.no-deck h1 em path{animation:nd-draw .7s cubic-bezier(.77,0,.175,1) .35s both;}
+  }
+  @keyframes nd-in-a{from{opacity:0;transform:translateX(-24px) rotate(-14deg);}to{opacity:1;transform:rotate(-7deg);}}
+  @keyframes nd-in-b{from{opacity:0;transform:translateX(24px) rotate(13deg);}to{opacity:1;transform:rotate(6deg);}}
+  @keyframes nd-pop{from{opacity:0;transform:translateX(-50%) scale(.6);}to{opacity:1;transform:translateX(-50%) scale(1);}}
+  @keyframes nd-draw{from{stroke-dashoffset:120;}to{stroke-dashoffset:0;}}
+  @media (max-width:360px){
+    .nd-card{width:126px;height:150px;} .nd-card-a{margin-left:-134px;} .nd-name{font-size:30px;}
+    .nd-who{font-size:8.5px;letter-spacing:1px;}
+    body.no-deck .join-row .code-row{padding:0 10px;gap:7px;}
+    body.no-deck .join-row .code-row .label{display:none;}
+    body.no-deck .open-btn{font-size:14px;}
+  }
+
+  /* Deep link into the real app, offered from the first frame. The preview
+     is a fallback for people who can't join yet — never a detour for people
+     who can. */
+  
+
+  /* ── Persistent store CTA — visible at all times while previewing ──── */
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:rgba(245,239,230,0.96);-webkit-backdrop-filter:saturate(180%) blur(12px);
+    backdrop-filter:saturate(180%) blur(12px);border-top:1px solid var(--line);
+    padding:9px 16px calc(9px + env(safe-area-inset-bottom));}
+  .sticky-inner{max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:7px;}
+  .join-row{display:flex;gap:8px;align-items:stretch;}
+  .join-row .code-row{margin:0;flex-shrink:0;padding:0 14px;font-size:14px;letter-spacing:1.2px;}
+  .open-btn{flex:1;min-width:0;height:46px;border-radius:14px;background:var(--ink);color:var(--paper);
+    border:none;font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.1px;
+    cursor:pointer;white-space:nowrap;transition:transform .12s ease;}
+  .open-btn:active{transform:translateY(1px);}
+  .bar-note{font-family:var(--sans);font-size:11px;color:var(--ink3);line-height:1.3;text-align:center;}
+  /* Both stores, always. We never know which phone the partner is on — a
+     UA guess is fine for ORDERING them, never for hiding one. */
+  /* Official-style store badges. Both always present — see note in JS. */
+  .store-row{display:flex;gap:10px;justify-content:center;align-items:center;}
+  .sticky-btn{flex:1;min-width:0;max-width:168px;display:block;transition:transform .12s ease;}
+  .sticky-btn:active{transform:translateY(1px);}
+  .sticky-btn .badge{display:block;width:100%;height:auto;border-radius:6.5px;}
+  /* The de-emphasised store stays fully legible — never hidden, only quieter. */
+  .sticky-btn.secondary{opacity:.72;}
+  .sticky-btn.secondary:hover{opacity:1;}
+
+  @media (prefers-reduced-motion:reduce){
+    .card{transition:opacity .2s ease;}
+    .card.gone-l,.card.gone-r{transform:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+
+  <div class="logo">
+    <img src="/logo.png" srcset="/logo@2x.png 2x, /logo@4x.png 4x" alt="Namore" width="26" height="26"
+         style="display:inline-block;vertical-align:middle">Namore
+  </div>
+
+  <div id="intro">
+    <div class="eyebrow" data-i18n="eyebrow">You've been invited</div>
+    <h1><span data-i18n="h1a">Your partner started a </span><em><span data-i18n="h1em">name list</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C28 3 62 3 98 6"/></svg></em><span data-i18n="h1b"></span></h1>
+    <p class="sub" id="sub" data-i18n="sub">Join them in Namore and find the names you both love.</p>
+
+  </div>
+
+
+  <section class="nd" id="nd">
+    <div class="nd-visual" aria-hidden="true">
+      <div class="nd-card nd-card-a"><svg class="nd-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.9-9.6-9.2C.7 8.4 2.3 4.8 5.7 4.1c2-.4 3.9.5 4.9 2.1l1.4 2.2 1.4-2.2c1-1.6 2.9-2.5 4.9-2.1 3.4.7 5 4.3 3.3 7.7C19.5 16.1 12 21 12 21z"/></svg><span class="nd-who" data-i18n="you">You</span><span class="nd-name">Clara</span><span class="nd-mean" data-i18n="claraMeaning">Clear, bright</span></div>
+      <div class="nd-card nd-card-b"><svg class="nd-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.9-9.6-9.2C.7 8.4 2.3 4.8 5.7 4.1c2-.4 3.9.5 4.9 2.1l1.4 2.2 1.4-2.2c1-1.6 2.9-2.5 4.9-2.1 3.4.7 5 4.3 3.3 7.7C19.5 16.1 12 21 12 21z"/></svg><span class="nd-who" data-i18n="partner">Your partner</span><span class="nd-name">Clara</span><span class="nd-mean" data-i18n="claraMeaning">Clear, bright</span></div>
+      <div class="nd-match"><i></i><span data-i18n="match">You both loved it</span></div>
+    </div>
+    <ol class="nd-steps">
+      <li><span class="nd-n">01</span><div><h3 data-i18n="s1h">Get Namore</h3><p data-i18n="s1p">Free on iPhone and Android. The buttons are below.</p></div></li>
+      <li><span class="nd-n">02</span><div><h3 id="s2h">Join with the code</h3><p id="s2p">Open the invite link on your phone, or enter the code in the app.</p></div></li>
+      <li><span class="nd-n">03</span><div><h3 data-i18n="s3h">Swipe on your own</h3><p data-i18n="s3p">Your picks stay private. You only see the names you both love.</p></div></li>
+    </ol>
+    <p class="nd-meta" data-i18n="meta">Free. 100 swipes, free refills, no ads.</p>
+  </section>
+
+  <div class="deck" id="deck"></div>
+
+  <div class="actions" id="actions">
+    <button class="vote pass" id="nope" aria-label="Not for me">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <button class="vote love" id="like" aria-label="Love it">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-9.6-9.2C.7 8.4 2.3 4.8 5.7 4.1c2-.4 3.9.5 4.9 2.1l1.4 2.2 1.4-2.2c1-1.6 2.9-2.5 4.9-2.1 3.4.7 5 4.3 3.3 7.7C19.5 16.1 12 21 12 21z"/></svg>
+    </button>
+  </div>
+  <div class="progress" id="progress"></div>
+
+  <!-- ── Gate: appears after all 30 ───────────────────────────────── -->
+  <div class="gate" id="gate">
+    <div class="gate-card">
+      <div class="eyebrow">That's 30</div>
+      <h2 class="gate-h" id="gate-h">Now do it <em>together</em></h2>
+      <p class="gate-p" id="gate-p">In the app you both swipe on your own phones. Neither of you sees the other's picks — a name only appears when you have <b>both</b> loved it.</p>
+      <div class="liked-strip" id="liked-strip"></div>
+    </div>
+
+    <p class="gate-p" style="margin-top:14px;">Your code and the app link are at the bottom of the screen.</p>
+
+    <div class="how"><b>Free to use.</b> 100 names a day each. Your picks stay private until they match.</div>
+      <p class="footnote" style="font-size:11.5px;">
+      <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="/terms.html">Terms</a> &nbsp;·&nbsp; <a href="/impressum.html">Impressum</a>
+    </p>
+  </div>
+
+</div></div>
+
+<!-- Always-visible store CTA. This page is a preview; the download must never
+     be more than one tap away, at any scroll position or deck index. -->
+<!-- Persistent action bar. The preview is a gimmick; joining is the point.
+     The code and the deep link therefore live here, visible at every scroll
+     position and every deck index, never behind the preview. -->
+<div class="sticky-cta" id="sticky-cta">
+  <div class="sticky-inner">
+    <div class="store-row" id="store-row">
+      <a class="sticky-btn" id="btn-ios" href="https://apps.apple.com/app/id6766572995?utm_source=join_page&utm_medium=partner_invite&utm_campaign=private_overlap" rel="noopener" data-cta-location="join_sticky" data-cta-message="partner_invite"><svg class="badge" viewBox="0 0 135 40" role="img" aria-label="Download on the App Store" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="0.5" width="134" height="39" rx="6.5" fill="#000"/><rect x="0.5" y="0.5" width="134" height="39" rx="6.5" fill="none" stroke="#A6A6A6" stroke-width="1"/>
+<path fill="#fff" d="M27.7 20.3c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.73 0-1.86-.83-3.06-.81-1.57.02-3.02.91-3.83 2.31-1.63 2.83-.42 7.02 1.17 9.32.78 1.13 1.71 2.39 2.93 2.35 1.18-.05 1.62-.76 3.05-.76 1.41 0 1.83.76 3.06.73 1.27-.02 2.07-1.15 2.84-2.28.9-1.3 1.27-2.57 1.29-2.64-.03-.01-2.47-.95-2.5-3.75zM25.4 13.5c.64-.79 1.08-1.86.96-2.95-.93.04-2.06.62-2.73 1.39-.6.68-1.12 1.79-.98 2.83 1.04.08 2.1-.53 2.75-1.27z"/>
+<text x="41" y="15.5" fill="#fff" font-family="Inter,-apple-system,system-ui,sans-serif" font-size="8" font-weight="400" letter-spacing="0.1">Download on the</text>
+<text x="41" y="31" fill="#fff" font-family="Inter,-apple-system,system-ui,sans-serif" font-size="16.5" font-weight="500" letter-spacing="-0.4">App Store</text>
+</svg></a>
+      <a class="sticky-btn" id="btn-android" href="https://play.google.com/store/apps/details?id=com.julian.namore&utm_source=join_page&utm_medium=partner_invite&utm_campaign=private_overlap" rel="noopener" data-cta-location="join_sticky" data-cta-message="partner_invite"><svg class="badge" viewBox="0 0 135 40" role="img" aria-label="Get it on Google Play" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="0.5" width="134" height="39" rx="6.5" fill="#000"/><rect x="0.5" y="0.5" width="134" height="39" rx="6.5" fill="none" stroke="#A6A6A6" stroke-width="1"/>
+<g transform="translate(13.5 9.2) scale(0.92)"><path fill="#00A0FF" d="M.42.36A1.7 1.7 0 0 0 0 1.56v19.1c0 .5.16.9.43 1.18l.07.06 10.7-10.7v-.25L.5.3.42.36z"/><path fill="#FFBC00" d="m14.77 14.78-3.57-3.57v-.25l3.57-3.58.08.05 4.23 2.4c1.2.69 1.2 1.81 0 2.5l-4.23 2.4-.08.05z"/><path fill="#FF3A44" d="m14.85 14.73-3.65-3.65L.42 21.86c.4.42 1.05.47 1.79.05l12.64-7.18"/><path fill="#00D06B" d="M14.85 7.43 2.21.26C1.47-.16.82-.11.42.31L11.2 11.08l3.65-3.65z"/></g>
+<text x="41" y="15" fill="#fff" font-family="Inter,-apple-system,system-ui,sans-serif" font-size="7.5" font-weight="400" letter-spacing="1.2">GET IT ON</text>
+<text x="41" y="31" fill="#fff" font-family="Inter,-apple-system,system-ui,sans-serif" font-size="16.5" font-weight="500" letter-spacing="-0.4">Google Play</text>
+</svg></a>
+    </div>
+    <div class="bar-hint" id="bar-hint" role="note"></div>
+    <div class="join-row">
+      <div class="code-row" id="code-row" role="button" tabindex="0" aria-label="Copy invite code">
+        <span class="label" data-i18n="codeLabel">Code</span><span id="code">—</span><span class="copy-btn" id="copied" aria-hidden="true">Copy</span>
+      </div>
+      <button class="open-btn quiet" id="open-now">Open in app</button>
+    </div>
+    <div class="bar-note hidden" id="bar-note"></div>
+  </div>
+</div>
+
+<!-- Load the local analytics bootstrap before the interaction script. Its
+     PostHog stub queues captures while the remote library loads, so the first
+     page-view and swipe events cannot disappear during startup. -->
+<script src="/analytics.js"></script>
+<script>
+(function(){
+  'use strict';
+  var APP_STORE='https://apps.apple.com/app/id6766572995?utm_source=join_page&utm_medium=partner_invite&utm_campaign=private_overlap';
+  var PLAY_STORE='https://play.google.com/store/apps/details?id=com.julian.namore&utm_source=join_page&utm_medium=partner_invite&utm_campaign=private_overlap';
+  var GATE_AT=30;
+
+  /* Real catalog rows (catalog_status='public'). Static on purpose: the page
+     stays zero-auth and zero-PII, so it needs no RLS change and exposes no
+     session data by code. */
+  var DECK=[{"name":"Alma","gender":"F","origin":"Latin/Hebrew","flags":"🇦🇷 🇦🇹 🇧🇪 🇧🇷 🇨🇱 🇨🇴 🇫🇷 🇩🇪 🇬🇷 🇮🇪 🇮🇹 🇲🇽 🇳🇱 🇵🇱 🇵🇹 🇪🇸 🇸🇪 🇨🇭 🇬🇧 🇺🇸","pron":"/AHL · muh/","meaning":"Soul, nourishing","longevity":"A Latin-Hebrew name meaning 'soul' that reads sophisticated and timeless.","trend":"reviving","nicks":"","style":"melodic","vibe":"warm,playful,timeless"},{"name":"Theo","gender":"M","origin":"Greek","flags":"🇦🇹 🇧🇪 🇧🇷 🇫🇷 🇩🇪 🇬🇷 🇮🇪 🇮🇹 🇲🇽 🇳🇱 🇵🇱 🇵🇹 🇪🇸 🇸🇪 🇨🇭 🇬🇧","pron":"/THAY · oh/","meaning":"Gift of God","longevity":"Modern and gender-neutral, increasingly popular as unisex name","trend":"popular","nicks":"Theodore,The,Teo","style":"modern,minimalist","vibe":"warm,playful"},{"name":"Iris","gender":"F","origin":"Greek","flags":"🇦🇹 🇧🇪 🇧🇷 🇫🇷 🇩🇪 🇬🇷 🇮🇪 🇮🇹 🇲🇽 🇳🇱 🇵🇱 🇵🇹 🇪🇸 🇸🇪 🇨🇭 🇬🇧 🇺🇸","pron":"/EYE · ris/","meaning":"Rainbow","longevity":"Mythological and contemporary; excellent longevity.","trend":"rising","nicks":"","style":"nature,mythic","vibe":"elegant,vibrant"},{"name":"Emil","gender":"M","origin":"Latin","flags":"🇦🇷 🇦🇹 🇧🇪 🇧🇷 🇨🇱 🇨🇴 🇫🇷 🇩🇪 🇬🇷 🇮🇪 🇮🇹 🇲🇽 🇳🇱 🇵🇱 🇵🇹 🇪🇸 🇸🇪 🇨🇭 🇬🇧","pron":"/EH · mil/","meaning":"Rival or industrious","longevity":"Classic and strong; will not feel dated.","trend":"rising","nicks":"Em, Milo","style":"classic,minimalist","vibe":"warm,distinguished"},{"name":"Juno","gender":"U","origin":"Latin","flags":"🇦🇷 🇦🇹 🇧🇪 🇧🇷 🇨🇱 🇨🇴 🇫🇷 🇩🇪 🇬🇷 🇮🇪 🇮🇹 🇲🇽 🇳🇱 🇵🇱 🇵🇹 🇪🇸 🇸🇪 🇨🇭 🇬🇧","pron":"/JOO · no/","meaning":"Queen of the heavens","longevity":"Mythological name; distinctive.","trend":"reviving","nicks":"Jun","style":"classic","vibe":"playful,timeless"},{"name":"Arthur","gender":"M","origin":"Celtic via Latin","flags":"🇦🇺 🇧🇪 🇧🇷 🇫🇷 🇩🇪 🇮🇪 🇬🇧 🇺🇸","pron":"/AHR · thur/","meaning":"Bear","longevity":"Arthur peaked in English-speaking countries around 1900-1940 and declined through late 20th century, now reviving.","trend":"reviving","nicks":"Art, Artie","style":"classic","vibe":"gentle"},{"name":"Ada","gender":"F","origin":"Germanic","flags":"🇦🇹 🇧🇪 🇩🇪 🇳🇱 🇸🇪 🇨🇭 🇬🇧 🇺🇸","pron":"/AY · duh/","meaning":"Noble, happy","longevity":"A short, precise name with Victorian charm that has aged into contemporary cool without feeling retro.","trend":"rising","nicks":"","style":"short,melodic","vibe":"warm,playful"},{"name":"Casper","gender":"M","origin":"Persian-English","flags":"🇩🇰 🇩🇪 🇬🇧 🇺🇸 🇳🇴","pron":"/KAS · per/","meaning":"Treasurer","longevity":"The ghost association is charming rather than problematic; the name is reviving strongly in the UK and US.","trend":"rising","nicks":"Cas","style":"classic","vibe":"strong"},{"name":"Clara","gender":"F","origin":"Latin","flags":"🇦🇷 🇦🇹 🇧🇪 🇧🇷 🇨🇱 🇨🇴 🇫🇷 🇩🇪 🇬🇷 🇮🇪 🇮🇹 🇲🇽 🇳🇱 🇵🇱 🇵🇹 🇪🇸 🇸🇪 🇨🇭 🇬🇧 🇺🇸","pron":"/KLAR · uh/","meaning":"Clear or bright","longevity":"Clara has experienced strong revival globally since 2010, driven by vintage-romantic naming trends.","trend":"rising","nicks":"Clare, Clarita, Clary","style":"classic,vintage","vibe":"gentle,elegant"},{"name":"Elias","gender":"M","origin":"Hebrew via Greek","flags":"🇦🇷 🇦🇹 🇧🇪 🇧🇷 🇨🇱 🇨🇴 🇫🇷 🇩🇪 🇬🇷 🇮🇪 🇮🇹 🇲🇽 🇳🇱 🇵🇱 🇵🇹 🇪🇸 🇸🇪 🇨🇭 🇬🇧 🇺🇸","pron":"/uh · LY · us/","meaning":"My God is Yahweh","longevity":"Elias has experienced international surge since 2000s; now top-20 in many regions.","trend":"rising","nicks":"Eli, Lias","style":"biblical","vibe":"gentle"},{"name":"Frida","gender":"F","origin":"Germanic","flags":"🇦🇹 🇧🇪 🇩🇪 🇳🇱 🇸🇪 🇨🇭","pron":"/FREE · duh/","meaning":"Beautiful woman","longevity":"Artistic and bold; Frida Kahlo association is iconic.","trend":"rising","nicks":"Fri, Fridy, Ida","style":"melodic","vibe":"warm"},{"name":"Hugo","gender":"M","origin":"Germanic","flags":"🇦🇹 🇧🇪 🇧🇷 🇫🇷 🇩🇪 🇲🇽 🇳🇱 🇵🇹 🇪🇸 🇸🇪 🇨🇭","pron":"/OO · goh/","meaning":"Mind, intellect","longevity":"Strong classical form, literary association endures","trend":"rising","nicks":"Hug, Ugo","style":"classic,vintage","vibe":"distinguished,bold"},{"name":"Hazel","gender":"F","origin":"English","flags":"🇦🇺 🇩🇪 🇮🇪 🇬🇧 🇺🇸 🇨🇦","pron":"/HAY · zul/","meaning":"Hazel tree","longevity":"Hazel declined 1970s-1990s but surged steeply 2010s-present; now top-20 in English-speaking regions.","trend":"rising","nicks":"Haze, Hazie","style":"classic","vibe":"strong,earthy"},{"name":"Jonas","gender":"M","origin":"Hebrew","flags":"🇦🇷 🇦🇺 🇦🇹 🇧🇪 🇧🇷 🇨🇱 🇨🇴 🇫🇷 🇩🇪 🇬🇷 🇮🇪 🇮🇹 🇲🇽 🇳🇱 🇵🇱 🇵🇹 🇪🇸 🇸🇪 🇨🇭 🇬🇧 🇺🇸 🇳🇴","pron":"/JO · nus/","meaning":"Dove, peace","longevity":"Scandinavian and German steady choice; English-speaking adoption rising steadily since 2000s.","trend":"rising","nicks":"Jona","style":"biblical","vibe":"gentle"},{"name":"Lena","gender":"F","origin":"Greek","flags":"🇦🇹 🇧🇪 🇧🇷 🇫🇷 🇩🇪 🇬🇷 🇮🇪 🇮🇹 🇲🇽 🇳🇱 🇵🇱 🇵🇹 🇪🇸 🇸🇪 🇨🇭 🇬🇧 🇺🇸","pron":"/LAY · nuh/","meaning":"Bright or shining","longevity":"Scandinavian and contemporary; excellent longevity.","trend":"classic_steady","nicks":"Lee,Lea,Leny","style":"classic,minimalist","vibe":"gentle,warm"},{"name":"Luca","gender":"M","origin":"Latin","flags":"🇦🇺 🇧🇷 🇩🇪 🇮🇹 🇨🇭 🇺🇸","pron":"/LOO · kuh/","meaning":"Light, bringer of light","longevity":"Strong Italian baseline; international surge 2000-2025 driven by contemporary European fashion.","trend":"rising","nicks":"Luc, Luke, Lucas","style":"modern,classic","vibe":"warm,elegant"},{"name":"Livia","gender":"F","origin":"Latin","flags":"🇧🇷 🇩🇪 🇮🇹 🇷🇴","pron":"/LEE · vee · ah/","meaning":"Blue","longevity":"Imperial Roman elegance; ages superbly, rising confidently as a classical feminine name.","trend":"rising","nicks":"Liv","style":"melodic","vibe":"warm"},{"name":"Matteo","gender":"M","origin":"Hebrew","flags":"🇦🇷 🇦🇹 🇧🇪 🇧🇷 🇨🇱 🇨🇴 🇫🇷 🇩🇪 🇬🇷 🇮🇪 🇮🇹 🇲🇽 🇳🇱 🇵🇱 🇵🇹 🇪🇸 🇸🇪 🇨🇭 🇬🇧 🇮🇱","pron":"/mah · TAY · o/","meaning":"Gift of God","longevity":"Italian classic; popular.","trend":"popular","nicks":"Matt, Teo","style":"modern,classic","vibe":"warm,elegant"},{"name":"Lotte","gender":"F","origin":"Germanic","flags":"🇦🇹 🇧🇪 🇩🇪 🇳🇱 🇸🇪 🇨🇭 🇩🇰 🇳🇴","pron":"/LAHT · uh/","meaning":"Free woman","longevity":"German and Scandinavian baseline; international adoption increasing as continental names gain appeal.","trend":"rising","nicks":"Lotta","style":"classic","vibe":"gentle"},{"name":"Milo","gender":"M","origin":"Germanic-Greek","flags":"🇦🇺 🇩🇪 🇬🇧 🇺🇸","pron":"/MY · loh/","meaning":"Soldier or merciful","longevity":"Modern and ancient at once; short, strong, and ages with total confidence.","trend":"rising","nicks":"Mi","style":"classic","vibe":"playful"},{"name":"Wren","gender":"F","origin":"English","flags":"🇺🇸 🇬🇧 🇨🇦 🇦🇺","pron":"/REN/","meaning":"Small songbird","longevity":"Wren was barely used before the 2010s and has climbed steadily since, in step with the wider revival of short nature names.","trend":"rising","nicks":"Wrennie, Ren","style":"nature,minimalist","vibe":"earthy,gentle"},{"name":"Nils","gender":"M","origin":"Greek via Scandinavian","flags":"🇩🇪 🇸🇪 🇩🇰 🇫🇮 🇳🇴","pron":"/NILZ/","meaning":"Victory of the people","longevity":"Short, clean, Scandinavian, the kind of name that travels well internationally.","trend":"stable","nicks":"Nille","style":"classic","vibe":"playful"},{"name":"Nora","gender":"F","origin":"Greek/Old Irish","flags":"🇦🇹 🇧🇪 🇧🇷 🇫🇷 🇩🇪 🇬🇷 🇮🇪 🇮🇹 🇲🇽 🇳🇱 🇵🇱 🇵🇹 🇪🇸 🇸🇪 🇨🇭 🇬🇧 🇺🇸 🇦🇺","pron":"/NOR · ah/","meaning":"Light","longevity":"Nora has transformed from vintage classic to current top-20 choice in English-speaking nations.","trend":"popular","nicks":"","style":"classic,minimalist","vibe":"gentle,elegant"},{"name":"Rafael","gender":"M","origin":"Hebrew via Spanish","flags":"🇦🇷 🇦🇹 🇧🇪 🇧🇷 🇨🇱 🇨🇴 🇫🇷 🇩🇪 🇬🇷 🇮🇪 🇮🇹 🇲🇽 🇳🇱 🇵🇱 🇵🇹 🇪🇸 🇸🇪 🇨🇭 🇬🇧 🇺🇸","pron":"/rah · fah · EL/","meaning":"God heals","longevity":"Rafael maintains strong presence in Spanish-speaking regions with religious rooting and cultural consistency.","trend":"rising","nicks":"Rafa,Ralph","style":"classic,artistic","vibe":"warm,distinguished"},{"name":"Mila","gender":"F","origin":"Slavic","flags":"🇩🇪 🇵🇱 🇬🇧 🇺🇸 🇷🇺","pron":"/MEE · lah/","meaning":"Dear one","longevity":"Mila has surged from rare to consistent top-50 in English-speaking nations since 2005.","trend":"popular","nicks":"","style":"melodic","vibe":"warm,playful"},{"name":"Silas","gender":"M","origin":"Latin via Biblical","flags":"🇦🇺 🇧🇷 🇩🇪 🇬🇧 🇺🇸","pron":"/SY · las/","meaning":"Forest or of the woods","longevity":"Ancient name, modern feel, one of the best examples of a biblical name that sounds completely fresh.","trend":"rising","nicks":"Si","style":"classic","vibe":"gentle"},{"name":"Aurora","gender":"F","origin":"Latin","flags":"🇦🇷 🇦🇹 🇧🇪 🇧🇷 🇨🇱 🇨🇴 🇫🇷 🇩🇪 🇬🇷 🇮🇪 🇮🇹 🇲🇽 🇳🇱 🇵🇱 🇵🇹 🇪🇸 🇸🇪 🇨🇭 🇬🇧 🇺🇸","pron":"/aw · ROR · uh/","meaning":"Latin goddess of dawn","longevity":"Aurora was uncommon mid-20th century but has surged dramatically since 2000 across Romance and English-speaking countries.","trend":"popular","nicks":"Rory, Aura","style":"mythic,nature","vibe":"romantic,elegant"},{"name":"Felix","gender":"M","origin":"Latin","flags":"🇦🇷 🇦🇹 🇧🇪 🇧🇷 🇨🇱 🇨🇴 🇫🇷 🇩🇪 🇬🇷 🇮🇪 🇮🇹 🇲🇽 🇳🇱 🇵🇱 🇵🇹 🇪🇸 🇸🇪 🇨🇭 🇬🇧 🇺🇸","pron":"/FEE · liks/","meaning":"Happy, fortunate","longevity":"Felix experienced modest rise 2000s-2010s in German-speaking and Anglophone regions; momentum sustained.","trend":"rising","nicks":"","style":"classic","vibe":"strong,timeless"},{"name":"Ivy","gender":"F","origin":"English","flags":"🇦🇺 🇩🇪 🇮🇪 🇬🇧 🇺🇸","pron":"/IVY/","meaning":"Faithfulness","longevity":"Nature name revival of 2000s-2020s; peak around 2015-2020 in US as part of botanical trend wave.","trend":"popular","nicks":"","style":"short,nature","vibe":"playful"},{"name":"Otto","gender":"M","origin":"Old Germanic","flags":"🇦🇹 🇧🇪 🇩🇪 🇳🇱 🇸🇪 🇨🇭 🇺🇸","pron":"/AHT · oh/","meaning":"Wealthy","longevity":"Otto has experienced dramatic revival from vintage relic to current top-50 choice in English-speaking nations.","trend":"rising","nicks":"","style":"classic","vibe":"playful"}];
+
+  /* TREND_CURVES — verbatim from src/components/NameCard.tsx */
+  var TREND_CURVES={
+    rising:[20,22,28,35,45,58,72,85,90,95],
+    fading:[90,85,75,62,50,40,32,25,20,18],
+    stable:[55,58,52,60,57,55,58,54,56,55],
+    classic_steady:[30,50,72,85,90,88,80,72,68,65],
+    reviving:[75,60,45,30,22,20,25,38,52,65],
+    popular:[80,85,88,90,92,91,90,88,89,90]
+  };
+  var TREND_TEXT={rising:'Rising',reviving:'Reviving',stable:'Stable',
+    fading:'Fading',classic_steady:'Classic',popular:'Popular'};
+  var GENDER={M:'Boy',F:'Girl',U:'Unisex'};
+  var CHART_W=280, CHART_H=40;
+
+  /* NAME_SIZE_BANDS — verbatim from NameCard.tsx nameDisplayStyle() */
+  function nameFontSize(name){
+    var bands=[[9,1.00],[12,0.83],[15,0.70],[99,0.60]], base=72;
+    for(var i=0;i<bands.length;i++) if(name.length<=bands[i][0]) return Math.round(base*bands[i][1]);
+    return Math.round(base*0.60);
+  }
+
+  var ua=navigator.userAgent||'';
+  var isIOS=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var isAndroid=/Android/.test(ua);
+
+  /* Code from the path (/join/CODE via the Vercel rewrite); ?code= is a
+     validation fallback so the page works at any URL. Path always wins. */
+  var m=window.location.pathname.match(/\/join\/([A-Za-z0-9]+)/);
+  var qs=new URLSearchParams(window.location.search).get('code')||'';
+  var code=(m?m[1]:qs).toUpperCase().replace(/[^A-Z0-9]/g,'');
+  var deepLink=code?('namore://join/'+code):'namore://';
+  /* What the store buttons put on the clipboard: the whole invite link, not
+     the bare code. The app's Paste button reads a code out of a link, and on
+     iPhone the link is the way back in after installing. */
+  var joinLink=code?('https://namore.app/join/'+code):'';
+
+  /* ── Language (2026-09-29, fix 3) ──────────────────────────────────
+     The page used to be English-only while 174 invite links were opened
+     in Sep 22–28, many sent from German-language apps. The app now adds
+     the inviter's app language to the link (/join/CODE?l=de), because the
+     invite message the partner just read was written in it. Without ?l
+     (older app builds, hand-typed links) the browser language decides;
+     anything unsupported falls back to English. */
+  var LANGS=['en','de','es','fr'];
+  function pickLang(){
+    var q=(new URLSearchParams(window.location.search).get('l')||'').slice(0,2).toLowerCase();
+    if(LANGS.indexOf(q)>=0) return {lang:q,source:'link'};
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+    for(var i=0;i<list.length;i++){
+      var b=String(list[i]||'').slice(0,2).toLowerCase();
+      if(LANGS.indexOf(b)>=0) return {lang:b,source:'browser'};
+    }
+    return {lang:'en',source:'default'};
+  }
+  var L=pickLang(), LANG=L.lang;
+  /* Store country follows the page language: a German partner lands on the
+     German listing (its own ratings, in German) instead of the US default.
+     English keeps the country-less link. Existing query params (utm, ct
+     added by analytics.js) are kept. */
+  var STORE_CC={de:'de',es:'es',fr:'fr'}[LANG]||'';
+  if(STORE_CC){
+    PLAY_STORE+='&hl='+STORE_CC+'&gl='+STORE_CC.toUpperCase();
+    (function(){
+      var i=document.getElementById('btn-ios'), a=document.getElementById('btn-android');
+      if(i)i.setAttribute('href',i.getAttribute('href').replace('apps.apple.com/app/','apps.apple.com/'+STORE_CC+'/app/'));
+      if(a&&a.getAttribute('href').indexOf('&hl=')<0)a.setAttribute('href',a.getAttribute('href')+'&hl='+STORE_CC+'&gl='+STORE_CC.toUpperCase());
+    })();
+  }
+  var STR={
+    en:{title:'Join your partner — Namore',
+      eyebrow:"You've been invited",h1a:'Your partner started a ',h1em:'name list',h1b:'',
+      sub:'Join them in Namore and find the names you both love.',
+      you:'You',partner:'Your partner',claraMeaning:'Clear, bright',match:'You both loved it',
+      s1h:'Get Namore',s1p:'Free on iPhone and Android. The buttons are below.',
+      s2h_android:'Join with the code',s2p_android:"It's filled in for you after installing. If it isn't, tap Paste from clipboard.",
+      s2h_ios:'Tap this link again',s2p_ios:'After installing, come back and tap the invite link. It opens Namore with your code. Or tap Paste from clipboard in the app.',
+      s2h_desktop:'Join with the code',s2p_desktop:'Open the invite link on your phone, or enter the code {code} in the app.',
+      s3h:'Swipe on your own',s3p:'Your picks stay private. You only see the names you both love.',
+      meta:'Free. 100 swipes, free refills, no ads.',
+      codeLabel:'Code',copy:'Copy',copied:'Copied',copyA11y:'Copy invite code',
+      open:'Open in app',
+      hintIos:'<b>After installing, tap this link again.</b>',
+      hintAndroid:'Your code is filled in after installing.',
+      hintDesktop:'Open this link on your phone to join.',
+      noCode:'This link has no invite code. Ask your partner to send it again.'},
+    de:{title:'Mach mit deinem Partner mit — Namore',
+      eyebrow:'Du wurdest eingeladen',h1a:'Dein Partner hat eine ',h1em:'Namensliste',h1b:' gestartet',
+      sub:'Mach in Namore mit und findet die Namen, die ihr beide liebt.',
+      you:'Du',partner:'Dein Partner',claraMeaning:'Klar, hell',match:'Ihr liebt ihn beide',
+      s1h:'Namore holen',s1p:'Kostenlos für iPhone und Android. Die Buttons sind unten.',
+      s2h_android:'Mit dem Code beitreten',s2p_android:'Nach der Installation ist er schon eingetragen. Falls nicht, tippe auf „Aus Zwischenablage einfügen“.',
+      s2h_ios:'Diesen Link noch mal antippen',s2p_ios:'Komm nach der Installation zurück und tippe auf den Einladungslink. Er öffnet Namore mit deinem Code. Oder tippe in der App auf „Aus Zwischenablage einfügen“.',
+      s2h_desktop:'Mit dem Code beitreten',s2p_desktop:'Öffne den Einladungslink auf deinem Handy oder gib in der App den Code {code} ein.',
+      s3h:'Jeder swipt für sich',s3p:'Deine Auswahl bleibt privat. Ihr seht nur die Namen, die ihr beide liebt.',
+      meta:'Kostenlos. 100 Swipes, gratis nachgefüllt, keine Werbung.',
+      codeLabel:'Code',copy:'Kopieren',copied:'Kopiert',copyA11y:'Einladungscode kopieren',
+      open:'In App öffnen',
+      hintIos:'<b>Nach der Installation: Tippe diesen Link noch einmal an.</b>',
+      hintAndroid:'Nach der Installation ist dein Code schon eingetragen.',
+      hintDesktop:'Öffne diesen Link auf deinem Handy, um mitzumachen.',
+      noCode:'In diesem Link fehlt der Einladungscode. Bitte deinen Partner, ihn noch mal zu schicken.'},
+    es:{title:'Únete a tu pareja — Namore',
+      eyebrow:'Te han invitado',h1a:'Tu pareja ha empezado una ',h1em:'lista de nombres',h1b:'',
+      sub:'Únete en Namore y encontrad los nombres que os encantan a los dos.',
+      you:'Tú',partner:'Tu pareja',claraMeaning:'Clara, luminosa',match:'Os encantó a los dos',
+      s1h:'Descarga Namore',s1p:'Gratis en iPhone y Android. Los botones están abajo.',
+      s2h_android:'Únete con el código',s2p_android:'Tras instalarla, ya estará puesto. Si no, toca Pegar desde el portapapeles.',
+      s2h_ios:'Vuelve a tocar este enlace',s2p_ios:'Después de instalarla, vuelve y toca el enlace de invitación. Abre Namore con tu código. O toca Pegar desde el portapapeles en la app.',
+      s2h_desktop:'Únete con el código',s2p_desktop:'Abre el enlace de invitación en tu móvil o introduce el código {code} en la app.',
+      s3h:'Cada uno desliza por su cuenta',s3p:'Tus elecciones son privadas. Solo veis los nombres que os encantan a los dos.',
+      meta:'Gratis. 100 swipes con recarga gratis, sin anuncios.',
+      codeLabel:'Código',copy:'Copiar',copied:'Copiado',copyA11y:'Copiar el código de invitación',
+      open:'Abrir en la app',
+      hintIos:'<b>Después de instalarla, vuelve a tocar este enlace.</b>',
+      hintAndroid:'Tras instalarla, tu código ya estará puesto.',
+      hintDesktop:'Abre este enlace en tu móvil para unirte.',
+      noCode:'Este enlace no tiene código de invitación. Pide a tu pareja que te lo envíe otra vez.'},
+    fr:{title:'Rejoins ton/ta partenaire — Namore',
+      eyebrow:'Tu as été invité·e',h1a:'Ton/ta partenaire a commencé une ',h1em:'liste de prénoms',h1b:'',
+      sub:'Rejoins-le/la sur Namore et trouvez les prénoms que vous aimez tous les deux.',
+      you:'Toi',partner:'Ton/ta partenaire',claraMeaning:'Claire, lumineuse',match:'Vous l’avez aimé tous les deux',
+      s1h:'Installe Namore',s1p:'Gratuit sur iPhone et Android. Les boutons sont en bas.',
+      s2h_android:'Rejoins avec le code',s2p_android:'Après l’installation, il est déjà rempli. Sinon, appuie sur Coller depuis le presse-papiers.',
+      s2h_ios:'Appuie à nouveau sur ce lien',s2p_ios:'Après l’installation, reviens et appuie sur le lien d’invitation. Il ouvre Namore avec ton code. Ou appuie sur Coller depuis le presse-papiers dans l’app.',
+      s2h_desktop:'Rejoins avec le code',s2p_desktop:'Ouvre le lien d’invitation sur ton téléphone ou saisis le code {code} dans l’app.',
+      s3h:'Chacun swipe de son côté',s3p:'Tes choix restent privés. Vous ne voyez que les prénoms que vous aimez tous les deux.',
+      meta:'Gratuit. 100 swipes rechargés gratuitement, sans pub.',
+      codeLabel:'Code',copy:'Copier',copied:'Copié',copyA11y:'Copier le code d’invitation',
+      open:'Ouvrir dans l’app',
+      hintIos:'<b>Après l’installation, appuie à nouveau sur ce lien.</b>',
+      hintAndroid:'Après l’installation, ton code est déjà rempli.',
+      hintDesktop:'Ouvre ce lien sur ton téléphone pour rejoindre.',
+      noCode:'Ce lien n’a pas de code d’invitation. Demande à ton/ta partenaire de le renvoyer.'}
+  };
+  function T(k){var d=STR[LANG]||STR.en;return (k in d)?d[k]:STR.en[k];}
+  var PLATFORM=isAndroid?'android':(isIOS?'ios':'desktop');
+  function applyLang(){
+    document.documentElement.setAttribute('lang',LANG);
+    document.title=T('title');
+    var nodes=document.querySelectorAll('[data-i18n]');
+    for(var i=0;i<nodes.length;i++) nodes[i].textContent=T(nodes[i].getAttribute('data-i18n'));
+    document.getElementById('s2h').textContent=T('s2h_'+PLATFORM);
+    document.getElementById('s2p').textContent=T('s2p_'+PLATFORM).replace('{code}',code||'');
+    document.getElementById('open-now').textContent=T('open');
+    document.getElementById('copied').textContent=T('copy');
+    document.getElementById('code-row').setAttribute('aria-label',T('copyA11y'));
+    /* The page's own hint: iPhone has no install referrer, so the one
+       reliable way in after installing is the same link again. */
+    document.getElementById('bar-hint').innerHTML=T(PLATFORM==='ios'?'hintIos':PLATFORM==='android'?'hintAndroid':'hintDesktop');
+  }
+  /* analytics.js derives page_lang from the path (/de/, /es/), which is
+     always "en" here. Correct it for this page's events and super props. */
+  if(window.namoreAttribution){window.namoreAttribution.page_lang=LANG;window.namoreAttribution.page_lang_source=L.source;}
+  try{ if(window.posthog&&window.posthog.register) window.posthog.register({page_lang:LANG,page_lang_source:L.source}); }catch(e){}
+
+  function track(n,p){
+    try {
+      if(window.posthog&&window.posthog.capture){
+        window.posthog.capture(n,Object.assign({},window.namoreAttribution||{},p||{}));
+      }
+    } catch(e){}
+  }
+  function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
+
+  function sparkline(label){
+    var ns='http://www.w3.org/2000/svg';
+    var svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('class','spark');
+    svg.setAttribute('viewBox','0 0 '+CHART_W+' '+CHART_H);
+    svg.setAttribute('preserveAspectRatio','none');
+    var v=TREND_CURVES[label];
+    if(!v){
+      var ln=document.createElementNS(ns,'line');
+      ln.setAttribute('x1',0);ln.setAttribute('y1',CHART_H/2);
+      ln.setAttribute('x2',CHART_W);ln.setAttribute('y2',CHART_H/2);
+      ln.setAttribute('stroke','#8C8478');ln.setAttribute('stroke-width',1);
+      ln.setAttribute('stroke-dasharray','4,4');svg.appendChild(ln);return svg;
+    }
+    var max=Math.max.apply(null,v.concat([100])), step=CHART_W/(v.length-1);
+    var pts=v.map(function(y,i){return (i*step)+','+(CHART_H-(y/max)*CHART_H);}).join(' ');
+    var poly=document.createElementNS(ns,'polygon');
+    poly.setAttribute('points','0,'+CHART_H+' '+pts+' '+CHART_W+','+CHART_H);
+    poly.setAttribute('fill','#C9785C');poly.setAttribute('fill-opacity','0.12');
+    var line=document.createElementNS(ns,'polyline');
+    line.setAttribute('points',pts);line.setAttribute('fill','none');
+    line.setAttribute('stroke','#C9785C');line.setAttribute('stroke-width','1.5');
+    line.setAttribute('stroke-linecap','round');line.setAttribute('stroke-linejoin','round');
+    var dot=document.createElementNS(ns,'circle');
+    dot.setAttribute('cx',CHART_W);dot.setAttribute('cy',CHART_H-(v[v.length-1]/max)*CHART_H);
+    dot.setAttribute('r','3');dot.setAttribute('fill','#C9785C');
+    svg.appendChild(poly);svg.appendChild(line);svg.appendChild(dot);
+    return svg;
+  }
+
+  function chipsFor(d){
+    var out=[];
+    [d.style,d.vibe].forEach(function(raw){
+      (raw||'').split(',').map(function(s){return s.trim();}).filter(Boolean).forEach(function(t){
+        if(out.length<3 && out.indexOf(t)<0) out.push(t);
+      });
+    });
+    return out;
+  }
+
+  function buildCard(d){
+    var card=el('div','card');
+
+    var loveStamp=el('div','stamp stamp-love','LOVE');
+    var passStamp=el('div','stamp stamp-pass','PASS');
+    card.appendChild(loveStamp);card.appendChild(passStamp);
+
+    var scroll=el('div','card-scroll');
+
+    var top=el('div','top-row');
+    var left=el('div','top-left');
+    if(d.trend){ left.appendChild(el('div','trend-tag t-'+d.trend, TREND_TEXT[d.trend]||'')); }
+    left.appendChild(el('div','top-meta',(GENDER[d.gender]||'')+' · '+d.origin));
+    top.appendChild(left);
+    var fl=(d.flags||'').trim().split(/\s+/).filter(Boolean);
+    if(fl.length) top.appendChild(el('div','flags',fl.slice(0,4).join(' ')+(fl.length>4?' +'+(fl.length-4):'')));
+    scroll.appendChild(top);
+
+    var nb=el('div','name-block');
+    var nm=el('div','nm',d.name);
+    nm.style.fontSize=nameFontSize(d.name)+'px';
+    nb.appendChild(nm);
+    var pr=el('div','pron-row');
+    pr.appendChild(el('div','pron','/'+String(d.pron).replace(/^\/+|\/+$/g,'')+'/'));
+    nb.appendChild(pr);
+    scroll.appendChild(nb);
+
+    scroll.appendChild(el('div','divider'));
+
+    var sec=el('div','section');
+    sec.appendChild(el('div','sec-label','Meaning'));
+    sec.appendChild(el('p','meaning',String(d.meaning).replace(/^["'“”]+|["'“”]+$/g,'')));
+    if(d.longevity) sec.appendChild(el('p','longevity',d.longevity));
+    scroll.appendChild(sec);
+
+    var ts=el('div','trend-section');
+    var th=el('div','trend-header');
+    th.appendChild(el('div','sec-label','Popularity over time'));
+    th.appendChild(el('div','trend-range','1970 → 2025'));
+    ts.appendChild(th);
+    ts.appendChild(sparkline(d.trend));
+    scroll.appendChild(ts);
+
+    var br=el('div','bottom-row');
+    var c1=el('div','bottom-col');
+    c1.appendChild(el('div','sec-label','Nicknames'));
+    var nl=(d.nicks||'').split(',').map(function(s){return s.trim();}).filter(Boolean).join(' · ');
+    c1.appendChild(el('p','nick',nl||'·'));
+    var c2=el('div','bottom-col');
+    c2.appendChild(el('div','sec-label','Vibe'));
+    var cr=el('div','chip-row');
+    var ch=chipsFor(d);
+    if(ch.length) ch.forEach(function(t){cr.appendChild(el('span','chip',t));});
+    else cr.appendChild(el('p','nick','·'));
+    c2.appendChild(cr);
+    br.appendChild(c1);br.appendChild(c2);
+    scroll.appendChild(br);
+
+    card.appendChild(scroll);
+    card._love=loveStamp;card._pass=passStamp;
+    return card;
+  }
+
+  /* ── State ──────────────────────────────────────────────────────── */
+  var deckEl=document.getElementById('deck');
+  var progressEl=document.getElementById('progress');
+  var actionsEl=document.getElementById('actions');
+  var gateEl=document.getElementById('gate');
+  var introEl=document.getElementById('intro');
+  var idx=0,liked=[],top=null,behind=null,busy=false;
+
+  function render(){
+    deckEl.innerHTML='';
+    if(idx>=DECK.length){top=null;return finish();}
+    if(idx+1<DECK.length){behind=buildCard(DECK[idx+1]);behind.classList.add('behind');deckEl.appendChild(behind);}
+    top=buildCard(DECK[idx]);
+    deckEl.appendChild(top);
+    bindDrag(top);
+    progressEl.innerHTML='<b>'+(idx+1)+'</b> of '+DECK.length;
+  }
+
+  function vote(isLike){
+    if(!top||busy)return;
+    busy=true;
+    var card=top;
+    (isLike?card._love:card._pass).style.opacity='1';
+    card.classList.add(isLike?'gone-r':'gone-l');
+    if(isLike)liked.push(DECK[idx].name);
+    if(idx===0)track('join_preview_swiped',{code_present:!!code});
+    idx++;
+    setTimeout(function(){busy=false;render();},300);
+  }
+
+  function finish(){
+    actionsEl.classList.add('hidden');
+    progressEl.classList.add('hidden');
+    deckEl.classList.add('hidden');
+    introEl.classList.add('hidden');
+    gateEl.classList.add('show');
+    var strip=document.getElementById('liked-strip');
+    if(liked.length){
+      document.getElementById('gate-h').innerHTML=
+        liked.length+' name'+(liked.length===1?'':'s')+' you <em>loved</em>';
+      liked.slice(0,8).forEach(function(n){strip.appendChild(el('span','chip',n));});
+      if(liked.length>8)strip.appendChild(el('span','chip','+'+(liked.length-8)));
+    }
+    track('join_preview_completed',{liked:liked.length,of:DECK.length,code_present:!!code});
+  }
+
+  /* drag */
+  function bindDrag(card){
+    var sx=0,sy=0,drag=false;
+    card.addEventListener('touchstart',function(e){
+      if(busy)return;drag=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;
+      card.style.transition='none';
+    },{passive:true});
+    card.addEventListener('touchmove',function(e){
+      if(!drag)return;
+      var dx=e.touches[0].clientX-sx;
+      card.style.transform='translateX('+dx+'px) rotate('+(dx/24)+'deg)';
+      var p=Math.min(Math.abs(dx)/90,1);
+      card._love.style.opacity=dx>0?p:0;
+      card._pass.style.opacity=dx<0?p:0;
+    },{passive:true});
+    card.addEventListener('touchend',function(e){
+      if(!drag)return;drag=false;
+      card.style.transition='';
+      var dx=e.changedTouches[0].clientX-sx, dy=Math.abs(e.changedTouches[0].clientY-sy);
+      if(Math.abs(dx)>72&&dy<100){card.style.transform='';vote(dx>0);}
+      else{card.style.transform='';card._love.style.opacity=0;card._pass.style.opacity=0;}
+    });
+  }
+
+  document.getElementById('like').addEventListener('click',function(){vote(true);});
+  document.getElementById('nope').addEventListener('click',function(){vote(false);});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight')vote(true);
+    if(e.key==='ArrowLeft')vote(false);
+  });
+
+  /* code + stores */
+  var codeEl=document.getElementById('code'),codeRow=document.getElementById('code-row'),
+      copied=document.getElementById('copied');
+  applyLang();
+  if(code){
+    codeEl.textContent=code;
+    var b=document.getElementById('smart-banner');
+    if(b)b.setAttribute('content','app-id=6766572995, app-argument=https://namore.app/join/'+code);
+    /* Google Play hands the `referrer` string to the app on first launch
+       (Install Referrer API) — the app reads join_code and pre-fills it, so
+       an Android partner never types the code. iOS has no equivalent; the
+       store tap below copies the invite link so the app's "Paste" button
+       has it (and the partner can tap it again after installing). */
+    var bAndEl=document.getElementById('btn-android');
+    if(bAndEl)bAndEl.href=PLAY_STORE+'&referrer='+encodeURIComponent('utm_source=join_page&utm_medium=partner_invite&join_code='+code);
+  } else {
+    /* No code in the URL (direct file open, or a malformed link). The code
+       chip has nothing to show — but "Open in Namore" stays, because it is
+       the primary action and hiding it makes the page look broken. It deep
+       links to the app, which then asks for the code itself. */
+    codeRow.classList.add('hidden');
+    var note=document.getElementById('bar-note');
+    note.textContent=T('noCode');note.classList.remove('hidden');
+    document.getElementById('bar-hint').classList.add('hidden');
+  }
+  function copyCode(){
+    if(!code)return;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(function(){
+        copied.textContent=T('copied');copied.classList.add('done');
+        setTimeout(function(){copied.textContent=T('copy');copied.classList.remove('done');},1800);
+        track('join_code_copied',{});
+      },function(){});
+    }
+  }
+  codeRow.addEventListener('click',copyCode);
+  codeRow.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();copyCode();}});
+
+  /* Both stores are always present. The UA guess only reorders them and
+     styles the less-likely one as secondary — it never hides either, because
+     the person opening this link is the PARTNER and we have no idea what
+     phone they carry. On desktop both are equal weight. */
+  var row=document.getElementById('store-row'),
+      bIos=document.getElementById('btn-ios'), bAnd=document.getElementById('btn-android');
+  function order(container,primaryEl,secondaryEl){
+    container.insertBefore(primaryEl,container.firstChild);
+    container.appendChild(secondaryEl);
+    secondaryEl.classList.add('secondary');
+    primaryEl.classList.remove('secondary');
+  }
+  if(isAndroid){ order(row,bAnd,bIos); }
+  else if(isIOS){ order(row,bIos,bAnd); }
+  [[bIos,'ios','sticky'],[bAnd,'android','sticky']]
+    .forEach(function(x){
+      x[0].addEventListener('click',function(){
+        if(joinLink&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(joinLink).catch(function(){});}
+        track('join_store_clicked',{store:x[1],source:x[2],copied:'link',
+          platform:isAndroid?'android':(isIOS?'ios':'desktop'),
+          swiped:idx,liked:liked.length,code_present:!!code});
+      });
+    });
+
+  /* The old page fired namore:// automatically 250ms after paint. Universal /
+     app links already intercept /join/CODE when the app IS installed, so
+     anyone rendering this page almost certainly lacks it — the auto-bounce
+     showed them a browser error as a first impression. Tap-only now. */
+  function openApp(where){
+    track('join_open_app_tapped',{source:where,swiped:idx,code_present:!!code});
+    window.location.href=deepLink;
+  }
+  document.getElementById('open-now').addEventListener('click',function(){openApp('top');});
+
+  /* Reserve exactly the bar's height so the deck never sits under it,
+     on any phone, with any safe-area inset. */
+  function fitToBar(){
+    var bar=document.getElementById('sticky-cta');
+    document.querySelector('.wrap').style.paddingBottom=(bar.offsetHeight+8)+'px';
+  }
+  fitToBar();
+  window.addEventListener('resize',fitToBar);
+  if(window.visualViewport) window.visualViewport.addEventListener('resize',fitToBar);
+
+  /* 2026-09-28: preview deck switched off. Of 341 opened invite links,
+     visitors who swiped the preview to the end joined 44% of the time vs
+     84% for those who never swiped it; the deck read as the destination
+     instead of the app. Kept in the file (render()) so it can come back. */
+  document.body.classList.add('no-deck');
+  deckEl.classList.add('hidden');
+  actionsEl.classList.add('hidden');
+  progressEl.classList.add('hidden');
+  track('join_page_viewed',{code_present:!!code,
+    platform:isAndroid?'android':(isIOS?'ios':'desktop'),deck_size:0,variant:'no_deck',page_version:'i18n_2026-09-29',
+    lang:LANG,lang_source:L.source});
+})();
+</script>
+</body>
+</html>

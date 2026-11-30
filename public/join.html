@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Join your partner — Namore</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F5EFE6">
+<meta name="description" content="Open Namore to join your partner's session and start finding the name you both love."/>
+<link rel="canonical" href="https://www.namore.app/join.html"/>
+<meta name="robots" content="noindex, nofollow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.namore.app/join.html"/>
+<meta property="og:title" content="Join your partner — Namore"/>
+<meta property="og:description" content="Open Namore to join your partner's session and start finding the name you both love."/>
+<meta property="og:image" content="https://www.namore.app/og/namore-og-v2.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:alt" content="Namore — find a name you both love. The private baby name app for couples."/>
+<meta property="og:site_name" content="Namore"/>
+<meta property="og:locale" content="en_US"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Join your partner — Namore"/>
+<meta name="twitter:description" content="Open Namore to join your partner's session and start finding the name you both love."/>
+<meta name="twitter:image" content="https://www.namore.app/icon-512.png"/>
+<!-- Apple Smart Banner: shows the App Store entry for Namore on iOS Safari.
+     Apple ID must be set after App Store approval; the line is harmless until then. -->
+<!-- meta name="apple-itunes-app" content="app-id=APP_ID_HERE, app-argument=https://namore.app/join/CODE_PLACEHOLDER" -->
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5EFE6;
+    --paper: #FBF7F0;
+    --ink: #2A2622;
+    --ink-2: #5A5148;
+    --ink-3: #8C8478;
+    --line: #E3DAC8;
+    --terra: #C9785C;
+    --terra-deep: #A85A40;
+    --serif: "Fraunces", "Cormorant Garamond", Georgia, serif;
+    --sans: "Inter", -apple-system, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .panel {
+    max-width: 440px;
+    width: 100%;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 40px 28px 36px;
+    box-shadow: 0 16px 60px rgba(58,40,28,0.06);
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    font-size: 22px;
+    letter-spacing: -0.3px;
+    margin-bottom: 28px;
+  }
+  .logo-mark {
+    display: inline-block;
+    width: 28px;
+    height: 16px;
+    position: relative;
+  }
+  .logo-mark span {
+    position: absolute;
+    top: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.6px solid var(--terra-deep);
+  }
+  .logo-mark span:first-child { left: 0; }
+  .logo-mark span:last-child { left: 12px; border-color: var(--ink); }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.4px;
+    color: var(--terra-deep);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.6px;
+    color: var(--ink);
+    margin: 0 0 12px;
+    font-weight: 400;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--terra-deep);
+  }
+  .sub {
+    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 0 auto 24px;
+    max-width: 360px;
+  }
+
+  .code-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  .code-row .label {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 54px;
+    padding: 0 24px;
+    border-radius: 14px;
+    font-family: var(--sans);
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.1px;
+    cursor: pointer;
+    border: none;
+    transition: transform .12s ease, background .12s ease;
+    margin-bottom: 12px;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-ink { background: var(--ink); color: var(--paper); }
+  .btn-ink:hover { background: #3a342e; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-ghost:hover { background: rgba(42,38,34,0.04); }
+
+  .stores {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .footnote {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    line-height: 1.55;
+    margin-top: 22px;
+  }
+  .footnote a { color: var(--terra-deep); text-decoration: underline; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <div class="logo">
+        <img src="/logo.png" srcset="/logo@2x.png 2x, /logo@4x.png 4x" alt="Namore" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:4px">
+        Namore
+      </div>
+
+      <div class="eyebrow">YOU'VE BEEN INVITED</div>
+      <h1>Join your partner's <em>session</em></h1>
+      <p class="sub">
+        Open Namore to start swiping. Your partner's invite code is below — the
+        app will use it automatically once you're in.
+      </p>
+
+      <div class="code-row">
+        <span class="label">CODE</span>
+        <span id="code">—</span>
+      </div>
+
+      <button id="open-app" class="btn btn-ink">Open Namore</button>
+      <a id="app-store" class="btn btn-ghost" href="https://apps.apple.com/app/namore/id6766572995" rel="noopener">
+        Get Namore on the App Store
+      </a>
+
+      <p class="footnote">
+        On Android? <a href="https://play.google.com/store/apps/details?id=com.julian.namore" rel="noopener">Get it on Google Play</a>.
+        Already have the app installed? Tapping <strong>Open Namore</strong> will deep-link you straight in.
+      </p>
+      <p class="footnote" style="margin-top: 14px; font-size: 11.5px;">
+        <a href="/privacy.html">Privacy</a>
+        &nbsp;·&nbsp;
+        <a href="/terms.html">Terms</a>
+        &nbsp;·&nbsp;
+        <a href="/impressum.html">Impressum</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Read the invite code from the path. The Vercel rewrite serves this
+    // page for any /join/CODE URL while keeping the original path in the
+    // address bar — so we parse it here.
+    var match = window.location.pathname.match(/\/join\/([A-Z0-9]+)/i);
+    var code = match ? match[1].toUpperCase() : '';
+    if (code) document.getElementById('code').textContent = code;
+
+    // Auto-attempt the custom-scheme deep link once on page load. If the
+    // app is installed, iOS / Android open it; if not, the page stays put
+    // and the user falls back to the App Store / Play Store buttons.
+    var deepLink = code ? 'namore://join/' + code : 'namore://';
+    var openBtn = document.getElementById('open-app');
+    openBtn.addEventListener('click', function () {
+      window.location.href = deepLink;
+    });
+
+    // First visit auto-bounce — if the universal link is configured and
+    // the app is installed, iOS catches /join/CODE before this page ever
+    // renders. So if we got here, the app probably isn't installed; we
+    // still try the scheme once on first paint in case the universal link
+    // failed but the scheme works (some browsers' WebView fallbacks).
+    setTimeout(function () { window.location.href = deepLink; }, 250);
+  </script>
+<script src="/analytics.js" defer></script>
+
+</body>
+</html>

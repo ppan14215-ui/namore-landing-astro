@@ -1,0 +1,6 @@
+<svg viewBox="0 0 135 40" role="img" aria-label="Get it on Google Play" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="0.5" width="134" height="39" rx="6.5" fill="#000"/><rect x="0.5" y="0.5" width="134" height="39" rx="6.5" fill="none" stroke="#A6A6A6" stroke-width="1"/>
+<g transform="translate(13.5 9.2) scale(0.92)"><path fill="#00A0FF" d="M.42.36A1.7 1.7 0 0 0 0 1.56v19.1c0 .5.16.9.43 1.18l.07.06 10.7-10.7v-.25L.5.3.42.36z"/><path fill="#FFBC00" d="m14.77 14.78-3.57-3.57v-.25l3.57-3.58.08.05 4.23 2.4c1.2.69 1.2 1.81 0 2.5l-4.23 2.4-.08.05z"/><path fill="#FF3A44" d="m14.85 14.73-3.65-3.65L.42 21.86c.4.42 1.05.47 1.79.05l12.64-7.18"/><path fill="#00D06B" d="M14.85 7.43 2.21.26C1.47-.16.82-.11.42.31L11.2 11.08l3.65-3.65z"/></g>
+<text x="41" y="15" fill="#fff" font-family="Inter,-apple-system,system-ui,sans-serif" font-size="7.5" font-weight="400" letter-spacing="1.2">GET IT ON</text>
+<text x="41" y="31" fill="#fff" font-family="Inter,-apple-system,system-ui,sans-serif" font-size="16.5" font-weight="500" letter-spacing="-0.4">Google Play</text>
+</svg>

@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Set a new password — Namore</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F5EFE6">
+<meta name="description" content="Reset your Namore password or open the app to continue."/>
+<link rel="canonical" href="https://www.namore.app/auth-callback.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.namore.app/auth-callback.html"/>
+<meta property="og:title" content="Set a new password — Namore"/>
+<meta property="og:description" content="Reset your Namore password or open the app to continue."/>
+<meta property="og:image" content="https://www.namore.app/icon-512.png"/>
+<meta property="og:image:width" content="512"/>
+<meta property="og:image:height" content="512"/>
+<meta property="og:image:alt" content="Namore — the private baby name app for couples"/>
+<meta property="og:site_name" content="Namore"/>
+<meta property="og:locale" content="en_US"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Set a new password — Namore"/>
+<meta name="twitter:description" content="Reset your Namore password or open the app to continue."/>
+<meta name="twitter:image" content="https://www.namore.app/icon-512.png"/>
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5EFE6;
+    --paper: #FBF7F0;
+    --ink: #2A2622;
+    --ink-2: #5A5148;
+    --ink-3: #8C8478;
+    --line: #E3DAC8;
+    --terra: #C9785C;
+    --terra-deep: #A85A40;
+    --olive: #7A8468;
+    --serif: "Fraunces", "Cormorant Garamond", Georgia, serif;
+    --sans: "Inter", -apple-system, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .panel {
+    max-width: 440px;
+    width: 100%;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 40px 28px 36px;
+    box-shadow: 0 16px 60px rgba(58,40,28,0.06);
+    text-align: left;
+  }
+  .panel.center { text-align: center; }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    font-size: 22px;
+    letter-spacing: -0.3px;
+    margin-bottom: 28px;
+  }
+  .logo-mark {
+    display: inline-block;
+    width: 28px;
+    height: 16px;
+    position: relative;
+  }
+  .logo-mark span {
+    position: absolute;
+    top: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.6px solid var(--terra-deep);
+  }
+  .logo-mark span:first-child { left: 0; }
+  .logo-mark span:last-child { left: 12px; border-color: var(--ink); }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.4px;
+    color: var(--terra-deep);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.6px;
+    color: var(--ink);
+    margin: 0 0 12px;
+    font-weight: 400;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--terra-deep);
+  }
+  .sub {
+    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 0 0 24px;
+  }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin: 14px 0 6px;
+  }
+  input[type="password"] {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-family: var(--sans);
+    font-size: 15.5px;
+    color: var(--ink);
+    transition: border-color .12s ease;
+  }
+  input[type="password"]:focus {
+    outline: none;
+    border-color: var(--terra);
+  }
+  .hint {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    margin-top: 6px;
+    line-height: 1.45;
+  }
+  .hint.error { color: var(--terra-deep); }
+  .hint.ok { color: var(--olive); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 54px;
+    padding: 0 24px;
+    border-radius: 14px;
+    font-family: var(--sans);
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.1px;
+    cursor: pointer;
+    border: none;
+    transition: transform .12s ease, background .12s ease, opacity .12s ease;
+    margin-top: 20px;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-ink { background: var(--ink); color: var(--paper); }
+  .btn-ink:hover:not(:disabled) { background: #3a342e; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-ghost:hover:not(:disabled) { background: rgba(42,38,34,0.04); }
+
+  .stack { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+
+  .footnote {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    line-height: 1.55;
+    margin-top: 22px;
+    text-align: center;
+  }
+  .footnote a { color: var(--terra-deep); text-decoration: underline; text-underline-offset: 3px; }
+
+  .hidden { display: none !important; }
+
+  .icon-bigcheck {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(122,132,104,0.12);
+    color: var(--olive);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    font-size: 28px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- ──────────── State 1: Recovery — set new password ──────────── -->
+    <div id="state-recovery" class="panel hidden">
+      <div class="logo">
+        <img src="/logo.png" srcset="/logo@2x.png 2x, /logo@4x.png 4x" alt="Namore" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:4px">
+        Namore
+      </div>
+
+      <div class="eyebrow">RESET YOUR PASSWORD</div>
+      <h1>Choose a new <em>password</em></h1>
+      <p class="sub">
+        Set a new password to get back into your Namore account. After this, you
+        can sign in on the app or come back here later.
+      </p>
+
+      <form id="reset-form" autocomplete="off">
+        <label for="pw1">New password</label>
+        <input id="pw1" type="password" autocomplete="new-password" minlength="8" required>
+        <p class="hint">At least 8 characters.</p>
+
+        <label for="pw2">Confirm password</label>
+        <input id="pw2" type="password" autocomplete="new-password" minlength="8" required>
+        <p id="reset-error" class="hint error hidden"></p>
+
+        <button id="reset-submit" type="submit" class="btn btn-ink">Update password</button>
+      </form>
+    </div>
+
+    <!-- ──────────── State 2: Recovery success ──────────── -->
+    <div id="state-success" class="panel center hidden">
+      <div class="icon-bigcheck">&#10003;</div>
+      <h1>Password <em>updated</em></h1>
+      <p class="sub" style="text-align: center;">
+        You can now sign in to Namore with your new password.
+      </p>
+      <div class="stack">
+        <button id="success-open" class="btn btn-ink">Open Namore</button>
+      </div>
+      <p class="footnote">
+        On Android? <a href="https://play.google.com/store/apps/details?id=com.julian.namore" rel="noopener">Get it on Google Play</a>.
+      </p>
+    </div>
+
+    <!-- ──────────── State 3: Confirmation / signup / magic link / generic ──────────── -->
+    <div id="state-confirm" class="panel center hidden">
+      <div class="logo">
+        <img src="/logo.png" srcset="/logo@2x.png 2x, /logo@4x.png 4x" alt="Namore" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:4px">
+        Namore
+      </div>
+      <div class="eyebrow" id="confirm-eyebrow">YOU&apos;RE IN</div>
+      <h1 id="confirm-title">Open the app to <em>continue</em></h1>
+      <p class="sub" style="text-align: center;" id="confirm-sub">
+        Tap below to launch Namore. If you don&apos;t have it yet, grab it from the
+        store.
+      </p>
+      <div class="stack">
+        <button id="confirm-open" class="btn btn-ink">Open Namore</button>
+        <a class="btn btn-ghost" href="https://apps.apple.com/app/namore/id6766572995" rel="noopener">Get it on the App Store</a>
+      </div>
+      <p class="footnote">
+        On Android? <a href="https://play.google.com/store/apps/details?id=com.julian.namore" rel="noopener">Get it on Google Play</a>.
+      </p>
+    </div>
+
+    <!-- ──────────── State 4: Error / expired link ──────────── -->
+    <div id="state-error" class="panel center hidden">
+      <div class="logo">
+        <img src="/logo.png" srcset="/logo@2x.png 2x, /logo@4x.png 4x" alt="Namore" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:4px">
+        Namore
+      </div>
+      <div class="eyebrow">LINK EXPIRED</div>
+      <h1 id="error-title">This link doesn&apos;t <em>work anymore</em></h1>
+      <p class="sub" style="text-align: center;" id="error-sub">
+        Password-reset links are valid for 60 minutes. Open Namore and tap
+        &ldquo;Forgot password&rdquo; to get a fresh one.
+      </p>
+      <div class="stack">
+        <button id="error-open" class="btn btn-ink">Open Namore</button>
+      </div>
+    </div>
+
+    <!-- ──────────── State 0: Loading ──────────── -->
+    <div id="state-loading" class="panel center">
+      <div class="logo">
+        <img src="/logo.png" srcset="/logo@2x.png 2x, /logo@4x.png 4x" alt="Namore" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:4px">
+        Namore
+      </div>
+      <p class="sub" style="text-align: center; margin: 0;">Loading&hellip;</p>
+    </div>
+
+    <p class="footnote" style="margin-top: 22px;">
+      <a href="/privacy.html">Privacy</a>
+      &nbsp;&middot;&nbsp;
+      <a href="/terms.html">Terms</a>
+      &nbsp;&middot;&nbsp;
+      <a href="/impressum.html">Impressum</a>
+    </p>
+  </div>
+
+  <script type="module">
+    // Supabase JS via official CDN.
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://uonadiozmdtrrgicsvyu.supabase.co';
+    // Anon key is public-by-design (RLS gates every table).
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVvbmFkaW96bWR0cnJnaWNzdnl1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2MTY4MzUsImV4cCI6MjA5MjE5MjgzNX0.-3qCdK5mM-VRmpLD9ZA2Q8sk0seuYm2-WxiIboLyk-M';
+
+    // PKCE flow is the modern Supabase default for email-link redirects.
+    // The dashboard's Send-password-recovery and the app's
+    // resetPasswordForEmail both produce PKCE links: after Supabase's
+    // verify endpoint validates the token, the browser is redirected to
+    // <Site URL>?code=... (query string), and the client exchanges the
+    // code for a session via auth.exchangeCodeForSession(code).
+    //
+    // We also keep implicit-flow handling further down for older email
+    // links that arrive with #access_token=...&refresh_token=... in the
+    // hash — Supabase still emits those for some flows.
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: {
+        flowType: 'pkce',
+        detectSessionInUrl: false,
+        autoRefreshToken: false,
+        persistSession: false
+      }
+    });
+
+    // ──────────── State helpers ────────────
+    const states = ['loading', 'recovery', 'success', 'confirm', 'error'];
+    function show(name) {
+      states.forEach(s => {
+        const el = document.getElementById('state-' + s);
+        if (el) el.classList.toggle('hidden', s !== name);
+      });
+    }
+
+    // ──────────── Parse hash + query ────────────
+    // Supabase delivers tokens in the URL hash for implicit flow:
+    //   #access_token=...&refresh_token=...&type=recovery
+    // Errors come in either query string OR hash:
+    //   ?error=access_denied&error_code=otp_expired&error_description=...
+    function parseFragment() {
+      const out = {};
+      const sources = [window.location.hash.replace(/^#/, ''), window.location.search.replace(/^\?/, '')];
+      sources.forEach(src => {
+        if (!src) return;
+        src.split('&').forEach(pair => {
+          if (!pair) return;
+          const idx = pair.indexOf('=');
+          if (idx < 0) return;
+          const k = decodeURIComponent(pair.slice(0, idx));
+          const v = decodeURIComponent(pair.slice(idx + 1));
+          out[k] = v;
+        });
+      });
+      return out;
+    }
+
+    // ──────────── Open-in-app helpers ────────────
+    function deepLinkApp(suffix) {
+      const target = 'namore://' + (suffix || '');
+      window.location.href = target;
+    }
+    function wireOpenButton(id, suffix) {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', () => deepLinkApp(suffix));
+    }
+
+    // ──────────── Bootstrap ────────────
+    (async function main() {
+      const params = parseFragment();
+
+      // Supabase error in URL — show a clean expired/invalid panel.
+      if (params.error || params.error_code) {
+        document.getElementById('error-title').innerHTML =
+          (params.error_code === 'otp_expired' || params.error === 'access_denied')
+            ? "This link doesn&apos;t <em>work anymore</em>"
+            : "Something went <em>wrong</em>";
+        if (params.error_description) {
+          document.getElementById('error-sub').textContent = params.error_description.replace(/\+/g, ' ');
+        }
+        wireOpenButton('error-open', '');
+        show('error');
+        return;
+      }
+
+      let type = (params.type || '').toLowerCase();
+      const accessToken = params.access_token;
+      const refreshToken = params.refresh_token;
+      const code = params.code;
+      const tokenHash = params.token_hash;
+
+      // ──────────── token_hash flow (Microsoft 365 / Outlook safe) ────────────
+      // The Reset Password / Confirm signup / Magic link / Invite / Change-email
+      // templates send users to https://namore.app/auth/callback?token_hash=…&type=…
+      // instead of Supabase's verify endpoint. Pre-fetches by Microsoft Safe
+      // Links / corporate URL scanners hit this static page (no side effects)
+      // rather than burning the one-shot verify-endpoint token. Only the user's
+      // real click runs the JS below, which then calls verifyOtp to consume
+      // the token and mint a session.
+      if (tokenHash) {
+        const otpType = type || 'recovery';
+        const { data: otpData, error: otpError } =
+          await supabase.auth.verifyOtp({ token_hash: tokenHash, type: otpType });
+        if (otpError) {
+          document.getElementById('error-title').innerHTML = "This link doesn&apos;t <em>work anymore</em>";
+          document.getElementById('error-sub').textContent =
+            otpError.message ||
+            "The recovery link is no longer valid. Request a fresh password-reset email.";
+          wireOpenButton('error-open', '');
+          show('error');
+          return;
+        }
+        // verifyOtp set a session on this client. Strip the token_hash from
+        // the URL so it isn't reusable / leaked into history / referrers.
+        try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+        if (!type) type = otpType;
+        // Fall through to the recovery / confirm branches below.
+      } else if (code) {
+        // ──────────── PKCE flow ────────────
+        // Older Supabase default: the redirect carries `?code=...` in the
+        // query string. Exchange it for a session, then proceed by `type`.
+        const { data: exchangeData, error: exchangeError } =
+          await supabase.auth.exchangeCodeForSession(code);
+        if (exchangeError) {
+          document.getElementById('error-title').innerHTML = "This link doesn&apos;t <em>work anymore</em>";
+          document.getElementById('error-sub').textContent =
+            exchangeError.message ||
+            "The recovery code is no longer valid. Open Namore and request a fresh password-reset email.";
+          wireOpenButton('error-open', '');
+          show('error');
+          return;
+        }
+        // exchangeCodeForSession sets a recovery session on this client.
+        // For password-recovery flows, type isn't always echoed back in
+        // the URL — fall back to checking the user's `recovery_sent_at`
+        // hint via the session metadata. Easier heuristic: if we got a
+        // session out of exchangeCodeForSession AND the URL contained
+        // type=recovery (which Supabase passes through redirect_to),
+        // treat as recovery. Otherwise default to confirm/open-app.
+        if (!type) {
+          // No type — try to pull it from the auth response. Supabase
+          // doesn't expose flow type on the session directly, so the
+          // safest assumption when we got here via exchangeCodeForSession
+          // and the page is "auth/callback" is recovery (the only flow
+          // we route through this callback that needs a UI).
+          type = 'recovery';
+        }
+        // Strip the code from the URL so it isn't reusable / leaked into
+        // referrers.
+        try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+        // Proceed to the recovery / confirm branches below using the
+        // freshly-set session. Fall through.
+      } else if (!accessToken && !refreshToken) {
+        // No code, no implicit-flow tokens, no error — invalid landing.
+        document.getElementById('error-title').innerHTML = "This link is <em>invalid</em>";
+        document.getElementById('error-sub').textContent =
+          "Open Namore on your phone and request a fresh password-reset email.";
+        wireOpenButton('error-open', '');
+        show('error');
+        return;
+      }
+
+      if (type === 'recovery') {
+        // For PKCE flow, exchangeCodeForSession (above) has already set
+        // the recovery session on this client — no additional setSession
+        // needed. For the legacy implicit flow with #access_token in the
+        // hash, we still need to call setSession explicitly.
+        if (!code && (accessToken || refreshToken)) {
+          const { error: sessErr } = await supabase.auth.setSession({
+            access_token: accessToken,
+            refresh_token: refreshToken
+          });
+          if (sessErr) {
+            document.getElementById('error-sub').textContent = sessErr.message;
+            wireOpenButton('error-open', '');
+            show('error');
+            return;
+          }
+        }
+
+        // Strip any hash so the tokens aren&apos;t leaked into history / referrers.
+        try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+
+        const form = document.getElementById('reset-form');
+        const submitBtn = document.getElementById('reset-submit');
+        const errEl = document.getElementById('reset-error');
+        const pw1 = document.getElementById('pw1');
+        const pw2 = document.getElementById('pw2');
+
+        form.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          errEl.classList.add('hidden');
+          if (pw1.value !== pw2.value) {
+            errEl.textContent = "The two passwords don&apos;t match.";
+            errEl.classList.remove('hidden');
+            return;
+          }
+          if (pw1.value.length < 8) {
+            errEl.textContent = "Use at least 8 characters.";
+            errEl.classList.remove('hidden');
+            return;
+          }
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Updating&hellip;';
+          const { error: updErr } = await supabase.auth.updateUser({ password: pw1.value });
+          if (updErr) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Update password';
+            errEl.textContent = updErr.message;
+            errEl.classList.remove('hidden');
+            return;
+          }
+          // Sign the local session out so the recovery token isn&apos;t reusable here.
+          try { await supabase.auth.signOut(); } catch (e) {}
+          wireOpenButton('success-open', '');
+          show('success');
+        });
+
+        show('recovery');
+        return;
+      }
+
+      // type === 'signup' | 'magiclink' | 'invite' | 'email_change' | unknown
+      // For all of these, the cleanest UX is to bounce into the app.
+      const eyebrowMap = {
+        signup: 'WELCOME',
+        magiclink: 'YOU&apos;RE IN',
+        invite: 'YOU&apos;VE BEEN INVITED',
+        email_change: 'EMAIL CONFIRMED'
+      };
+      const titleMap = {
+        signup: 'Open the app to <em>continue</em>',
+        magiclink: 'Open the app to <em>continue</em>',
+        invite: 'Join your partner&apos;s <em>session</em>',
+        email_change: 'Your email is <em>confirmed</em>'
+      };
+      if (eyebrowMap[type]) document.getElementById('confirm-eyebrow').textContent = eyebrowMap[type].replace(/&apos;/g, "'");
+      if (titleMap[type]) document.getElementById('confirm-title').innerHTML = titleMap[type];
+      wireOpenButton('confirm-open', '');
+      show('confirm');
+      // Auto-attempt the deep-link once after a beat so installed-app users
+      // bounce straight in.
+      setTimeout(() => deepLinkApp(''), 350);
+    })();
+  </script>
+<script src="/analytics.js" defer></script>
+
+</body>
+</html>

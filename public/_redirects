@@ -1,0 +1,86 @@
+# Cloudflare Pages redirects (moved from namore-landing/vercel.json on 2026-11-30).
+# Apex namore.app -> www is a Cloudflare Redirect Rule on the zone (keeps /.well-known on the apex).
+# Exact /go stays here; /go/<tag> is functions/go/[tag].js (see _routes.json).
+# Limits: 2,000 static + 100 dynamic rules. First match wins, so keep specific rules above /f/:slug.
+
+# --- rewrites (status 200, same URL) ---
+/join/:code      /join.v2         200
+/auth/callback   /auth-callback   200
+
+# --- marketing short links ---
+/fb1  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_pregnant_mums_baby_names  302
+/fb2  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_baby_names_for_you  302
+/fb/cbni  https://www.namore.app/fb?utm_source=facebook&utm_medium=group&utm_campaign=fb_winners_1025&utm_content=christian-baby-names-ideas  302
+/fb/bnfy  https://www.namore.app/fb?utm_source=facebook&utm_medium=group&utm_campaign=fb_winners_1025&utm_content=baby-names-for-you  302
+/fb/ubn  https://www.namore.app/fb?utm_source=facebook&utm_medium=group&utm_campaign=fb_winners_1025&utm_content=unique-baby-names  302
+/fb/import-cbni  https://www.namore.app/fb?utm_source=facebook&utm_medium=group&utm_campaign=fb_winners_1025&utm_content=christian-baby-names-ideas-video  302
+/fb/import-bnfy  https://www.namore.app/fb?utm_source=facebook&utm_medium=group&utm_campaign=fb_winners_1025&utm_content=baby-names-for-you-video  302
+/fb/import-ubn  https://www.namore.app/fb?utm_source=facebook&utm_medium=group&utm_campaign=fb_winners_1025&utm_content=unique-baby-names-video  302
+/fb/biblical  https://www.namore.app/fb?utm_source=facebook&utm_medium=group&utm_campaign=fb_daily&utm_content=biblical  302
+/fb/girls  https://www.namore.app/fb?utm_source=facebook&utm_medium=group&utm_campaign=fb_daily&utm_content=girls  302
+/fb/boys  https://www.namore.app/fb?utm_source=facebook&utm_medium=group&utm_campaign=fb_daily&utm_content=boys  302
+/fb/unique  https://www.namore.app/fb?utm_source=facebook&utm_medium=group&utm_campaign=fb_daily&utm_content=unique  302
+/fb/import  https://www.namore.app/fb?utm_source=facebook&utm_medium=group&utm_campaign=fb_daily&utm_content=import  302
+/r  https://www.namore.app/?utm_source=reddit&utm_medium=community&utm_campaign=reddit  302
+/r/:slug  https://www.namore.app/?utm_source=reddit&utm_medium=community&utm_campaign=:slug  302
+/f/bio  https://www.namore.app/fb?utm_source=facebook&utm_medium=profile&utm_campaign=fb_profile&utm_content=bio  302
+/f/g4d1  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_baby_names_parenting&utm_content=g4d1  302
+/f/td1  https://www.namore.app/fb?utm_source=facebook&utm_medium=profile&utm_campaign=fb_profile&utm_content=td1  302
+/f/g1d1  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_pregnant_nursing_mums&utm_content=g1d1  302
+/f/g3d2  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_popular_baby_names_2026&utm_content=g3d2  302
+/f/td2  https://www.namore.app/fb?utm_source=facebook&utm_medium=profile&utm_campaign=fb_profile&utm_content=td2  302
+/f/g2d2  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_pregnant_mums_baby_names&utm_content=g2d2  302
+/f/g7d3  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_baby_names_for_you&utm_content=g7d3  302
+/f/g8d3  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_unique_baby_names&utm_content=g8d3  302
+/f/td3  https://www.namore.app/fb?utm_source=facebook&utm_medium=profile&utm_campaign=fb_profile&utm_content=td3  302
+/f/g6d3  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_cute_baby_names&utm_content=g6d3  302
+/f/g5d4  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_best_baby_names&utm_content=g5d4  302
+/f/g9d4  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_christian_baby_names&utm_content=g9d4  302
+/f/td4  https://www.namore.app/fb?utm_source=facebook&utm_medium=profile&utm_campaign=fb_profile&utm_content=td4  302
+/f/g1d4  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_pregnant_nursing_mums&utm_content=g1d4  302
+/f/g10d5  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_mamis_austausch&utm_content=g10d5  302
+/f/td5  https://www.namore.app/fb?utm_source=facebook&utm_medium=profile&utm_campaign=fb_profile&utm_content=td5  302
+/f/g2d5  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_pregnant_mums_baby_names&utm_content=g2d5  302
+/f/g3d6  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_popular_baby_names_2026&utm_content=g3d6  302
+/f/g6d6  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_cute_baby_names&utm_content=g6d6  302
+/f/td6  https://www.namore.app/fb?utm_source=facebook&utm_medium=profile&utm_campaign=fb_profile&utm_content=td6  302
+/f/g4d6  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_baby_names_parenting&utm_content=g4d6  302
+/f/g7d7  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_baby_names_for_you&utm_content=g7d7  302
+/f/td7  https://www.namore.app/fb?utm_source=facebook&utm_medium=profile&utm_campaign=fb_profile&utm_content=td7  302
+/f/g8d7  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_unique_baby_names&utm_content=g8d7  302
+/f/g1d7  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_pregnant_nursing_mums&utm_content=g1d7  302
+/f/g5d8  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_best_baby_names&utm_content=g5d8  302
+/f/g10d8  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_mamis_austausch&utm_content=g10d8  302
+/f/td8  https://www.namore.app/fb?utm_source=facebook&utm_medium=profile&utm_campaign=fb_profile&utm_content=td8  302
+/f/g2d8  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_pregnant_mums_baby_names&utm_content=g2d8  302
+/f/g3d9  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_popular_baby_names_2026&utm_content=g3d9  302
+/f/g9d9  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_christian_baby_names&utm_content=g9d9  302
+/f/td9  https://www.namore.app/fb?utm_source=facebook&utm_medium=profile&utm_campaign=fb_profile&utm_content=td9  302
+/f/g4d9  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_baby_names_parenting&utm_content=g4d9  302
+/f/g8d10  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_unique_baby_names&utm_content=g8d10  302
+/f/td10  https://www.namore.app/fb?utm_source=facebook&utm_medium=profile&utm_campaign=fb_profile&utm_content=td10  302
+/f/g7d10  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_baby_names_for_you&utm_content=g7d10  302
+/f/g5d11  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_best_baby_names&utm_content=g5d11  302
+/f/g6d11  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_cute_baby_names&utm_content=g6d11  302
+/f/td11  https://www.namore.app/fb?utm_source=facebook&utm_medium=profile&utm_campaign=fb_profile&utm_content=td11  302
+/f/g1d11  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_pregnant_nursing_mums&utm_content=g1d11  302
+/f/g2d12  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_pregnant_mums_baby_names&utm_content=g2d12  302
+/f/g3d12  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_popular_baby_names_2026&utm_content=g3d12  302
+/f/td12  https://www.namore.app/fb?utm_source=facebook&utm_medium=profile&utm_campaign=fb_profile&utm_content=td12  302
+/f/g4d12  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_baby_names_parenting&utm_content=g4d12  302
+/f/g9d13  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_christian_baby_names&utm_content=g9d13  302
+/f/td13  https://www.namore.app/fb?utm_source=facebook&utm_medium=profile&utm_campaign=fb_profile&utm_content=td13  302
+/f/g7d13  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_baby_names_for_you&utm_content=g7d13  302
+/f/g6d14  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_cute_baby_names&utm_content=g6d14  302
+/f/td14  https://www.namore.app/fb?utm_source=facebook&utm_medium=profile&utm_campaign=fb_profile&utm_content=td14  302
+/f/g8d14  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_unique_baby_names&utm_content=g8d14  302
+/f/g5d14  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=fb_best_baby_names&utm_content=g5d14  302
+/f/:slug  https://www.namore.app/fb?utm_source=facebook&utm_medium=community&utm_campaign=:slug  302
+/android  https://play.google.com/store/apps/details?id=com.julian.namore  302
+/android-beta  https://play.google.com/store/apps/details?id=com.julian.namore  302
+/waitlist.html  https://play.google.com/store/apps/details?id=com.julian.namore  302
+/go  https://www.namore.app/?utm_source=tiktok&utm_medium=organic_social&utm_campaign=private_overlap_bio  302
+/ig  https://www.namore.app/?utm_source=instagram&utm_medium=organic_social&utm_campaign=private_overlap_bio  302
+/tde  https://www.namore.app/de/?utm_source=tiktok&utm_medium=bio&utm_campaign=name_portfolio_2026_09&utm_content=origins  302
+/tt  https://www.namore.app/?utm_source=tiktok&utm_medium=bio&utm_campaign=tt_bio  302
+/yt  https://www.namore.app/?utm_source=youtube&utm_medium=bio&utm_campaign=yt_channel  302

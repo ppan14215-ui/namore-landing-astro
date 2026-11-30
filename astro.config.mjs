@@ -28,9 +28,12 @@ export default defineConfig({
   base: '/',
   trailingSlash: 'never',
   build: {
-    // Directory format — output is `dist/names/olivia/index.html`, URL is
-    // `/names/olivia` (no extension, no trailing slash). Cleaner SEO and
-    // matches what the internal links in [slug].astro already emit.
-    format: 'directory',
+    // File format (2026-11-30, move to Cloudflare Pages): output is
+    // `dist/names/olivia.html`, served at `/names/olivia` (Pages strips .html).
+    // Directory format (`names/olivia/index.html`) made Pages 308-redirect
+    // `/names/olivia` to `/names/olivia/`, which would break every canonical
+    // URL and internal link. URLs stay exactly as before: no extension, no
+    // trailing slash.
+    format: 'file',
   },
 });

@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.julian.namore",
+      "sha256_cert_fingerprints": [
+        "B1:90:C3:16:0E:C9:F2:AE:41:7C:23:10:64:2D:50:47:5A:1C:AB:D1:2C:24:F5:1C:76:71:E7:71:AB:57:F8:E7",
+        "CB:28:41:5D:2D:75:D4:2A:EA:60:7A:56:39:60:F7:BA:13:C7:A5:EE:5D:0C:98:EC:00:31:57:5F:8D:09:27:FD"
+      ]
+    }
+  }
+]

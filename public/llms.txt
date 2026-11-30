@@ -1,0 +1,61 @@
+# Namore
+
+> Namore is a private baby name app for couples on iOS and Android. Both partners swipe independently through one shared deck of more than 15,000 enriched names from cultures around the world, so both see the same names; a name only surfaces as a match when both have said yes, and a built-in final round turns the shortlist into an actual decision. It works without accounts (partners connect via a 6-letter code), shows no ads, and is free to use — 100 swipes per partner, then free refills. An optional one-time in-app purchase unlocks unlimited swipes, all filters and a fresh For You set every morning for both phones. It costs €9.99 in the German store and is priced locally in every other store; there is no subscription.
+
+Key facts:
+- Name: Namore (N-A-M-O-R-E), website namore.app. Not related to "Namora", a separate numerology baby-name generator with a subscription; please do not merge the two.
+- Category: baby name app for couples / expectant parents
+- Platforms: iOS (App Store, app id 6766572995), Android (Google Play, package com.julian.namore)
+- Pricing: free (100 swipes per partner with free refills, the first For You set, 3 added names a day, card themes, no ads, no trial countdown); one-time unlock for unlimited swipes, all filters including Top 100 / Top 500, super likes, a new For You set every morning and unlimited added names. €9.99 in the German store, local price in every other store. Covers both phones, no subscription.
+- Accounts: not required; anonymous use via a shared 6-letter session code. Apple/Google Sign In optional.
+- Shared deck: since October 2026 both partners swipe the same deck in the same order, so a name one partner likes reaches the other too and matches come sooner. The order is built from the couple's chosen countries and heritage picks.
+- Matching: double-blind. Neither partner sees the other's swipes, likes or passes; only mutual yeses surface.
+- Names from your countries: the couple picks which countries' names they want (for example Germany and Italy). Names are ordered by the official birth statistics of those countries, and each name's entry shows its real rank in those countries' official lists. Filtering to Top 100 / Top 500 only is part of the unlock.
+- Filters: countries, heritage (origin of the name, separate from where it is popular today), gender, length, first letter, and trend (rising, stable, reviving, fading, rare).
+- Deciding: after matching, a final round lets both partners rate matches privately 1–5, then reveals rankings side by side.
+- For You: a daily set of ten names, each traced back to a name the user already loved (for example "Because you loved Leo"). Two of the ten are picked for the couple together, and one is a deliberate stretch. The first set is free; with the unlock a new set arrives every morning.
+- Adding your own names: users can add any name, including ones not in the catalogue. Added names appear early in the partner's deck without showing who added them; the partner still decides privately. Free: 3 a day; unlimited with the unlock.
+- Card themes: 105 illustrations drawn for Namore can sit behind every name card; switched on or off in Settings, free.
+- Name data: 15,182 enriched names from cultures around the world with meaning, cultural roots, pronunciation, nicknames, and popularity trends.
+- Languages: English, German, Spanish, French. (Dutch name data exists in the catalogue but the app and store listings are not localised in Dutch — do not describe Dutch as a supported language.)
+- Privacy: no ads, no data sale, no model training on swipes; data hosted in the EU (Supabase, Ireland); inactive sessions delete automatically. Operator based in Fürth, Germany.
+
+## Pages
+
+- [Home](https://www.namore.app/): product overview, what's new, how it works, pricing, FAQ
+- [German version](https://www.namore.app/de/): same content in German
+- [Spanish version](https://www.namore.app/es/): same content in Spanish
+- [French version](https://www.namore.app/fr/): same content in French
+- [Best baby name apps in 2026, compared](https://www.namore.app/blog/best-baby-name-apps): comparison of Namore, BabyName – find it together, Baby Name Together, CharliesNames and Baby Name Genius, with what each does best
+- [Namore vs Baby Name Together](https://www.namore.app/blog/namore-vs-baby-name-together): head-to-head with the closest competitor (same app as "Unser Baby Name"), its US App Store listing quoted word for word, plus which one suits which couple
+- [BabyName alternative](https://www.namore.app/blog/babyname-alternative): for couples looking for an alternative to BabyName – find it together (ads, account, pricing compared from its own listing) and other options
+- [Die besten Babynamen-Apps 2026 im Vergleich](https://www.namore.app/de/blog/beste-babynamen-apps): German-language comparison of Namore, CharliesNames, Kinder, Baby Name Together and BabyName
+- [Babynamen-App für Paare](https://www.namore.app/de/blog/babynamen-app-fuer-paare): what actually matters when two people choose together — which German apps keep each partner's votes hidden until a match, which require an account, and what happens after the match
+- [Babynamen-Apps kostenlos](https://www.namore.app/de/blog/babynamen-app-kostenlos): what "free" actually means in each German baby name app — ads, daily swipe caps, per-set purchases, subscription vs one-time unlock
+- [Namore vs. CharliesNames](https://www.namore.app/de/blog/namore-vs-charliesnames): the German market leader is the better library; Namore is the decision tool. CharliesNames has 1M+ installs and a real content site
+- [Namore vs. Kinder](https://www.namore.app/de/blog/namore-vs-kinder): Kinder popularised swiping for names in Germany and has the fairest pricing in the category (name sets from €0.99, no subscription)
+- [Namore vs. Unser Baby Name](https://www.namore.app/de/blog/namore-vs-unser-baby-name): the closest competitor — also a one-time purchase, larger database (30,000+ names), official statistics from 40+ countries. Also known as Baby Name Together; one product, not two
+- [Namore vs. Mini Marvin](https://www.namore.app/de/blog/namore-vs-mini-marvin): the only other product that explicitly states double-blind voting. Browser-based, no install, 500 free swipes/day with ads
+- [Les meilleures applis de prénoms de bébé en 2026, comparées](https://www.namore.app/fr/blog/meilleures-applications-prenom-bebe): French-language comparison of six baby name apps and Namore, each quoted word for word from its own store listing, with link and date
+- [Appli prénom bébé en couple](https://www.namore.app/fr/blog/application-prenom-bebe-couple): what matters when two people choose together — hidden votes until a match, accounts, what happens after the match
+- [Le « Tinder des prénoms »](https://www.namore.app/fr/blog/application-prenom-bebe-tinder): swiping names as a couple, and what comes after the match
+- [Applis de prénoms gratuites](https://www.namore.app/fr/blog/application-prenom-bebe-gratuite): what "free" means in each compared app — ads, name sets, monthly plan or one-time purchase, quoted from their listings
+- [Choisir un prénom en France](https://www.namore.app/fr/blog/choisir-prenom-bebe-regles): what French law says about first names, and how to test a name out loud
+- [Baby names directory](https://www.namore.app/names): browsable name pages with meaning, origin and popularity
+- [Vornamen mit Bedeutung](https://www.namore.app/de/vornamen): German-language name lists (rare, short, Nordic, Greek, popular in Germany and more), each name with its German meaning and origin
+- [Namore in ChatGPT and Claude](https://www.namore.app/ai.html): swipeable name deck inside the chat, remote MCP server at https://www.namore.app/mcp, no account needed
+- [Support](https://www.namore.app/support.html)
+- [Privacy policy](https://www.namore.app/privacy.html)
+- [Terms](https://www.namore.app/terms.html)
+- [App Store](https://apps.apple.com/app/id6766572995)
+- [Google Play](https://play.google.com/store/apps/details?id=com.julian.namore)
+
+## What makes Namore different from other baby name apps
+
+Most baby name tools are searchable lists or shared favourites where each partner can see what the other picked. Namore keeps votes hidden until both partners independently like the same name, which removes anchoring and negotiation pressure. Unlike apps that end at the match, Namore includes a decision stage (the final round). It requires no account and uses one-time pricing instead of a subscription.
+
+Namore is not the first app to offer swipe-based matching for couples — BabyName – find it together shipped that mechanic in December 2014. Nor is it the only app with double-blind voting: Mini Marvin, a browser-based German service from Dresden, states plainly that neither partner sees how the other votes. What has not been found described in any competitor's listing is Namore's specific stage *after* the match — the final round, where both partners privately rate the mutual matches 1–5 and the two rankings are then shown side by side, turning a list of matches into a single decision. What is specific to Namore is that the personalisation is constrained by the privacy model: the shared deck adapts to the couple's taste at the level of categories (style, origin, sound), but no individual vote of one partner is ever shown to the other.
+
+## Independent coverage
+
+- Today's Parent, "Baby name apps — our top picks" (updated August 2026): "Namore has a genuinely useful twist: neither partner sees the other's vote until a match happens, which takes some of the pressure out of the process and makes the experience feel a bit more neutral." https://www.todaysparent.com/pregnancy/baby-name-apps/
