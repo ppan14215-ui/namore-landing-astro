@@ -26,17 +26,20 @@ import SwipeDeck from '@/components/SwipeDeck.astro';
 import type { NameRow } from '@/lib/types';
 import { nameToSlug } from '@/lib/types';
 import { getAllNames, findRelatedNames } from '@/lib/names';
-import { originSlug, nameInitial } from '@/lib/hubs';
+import { originSlug, nameInitial, originHubs } from '@/lib/hubs';
 
 export const getStaticPaths = (async () => {
   const all = await getAllNames();
   console.log(`[build] generating ${all.length} name pages`);
+
+  const hubSlugs = new Set(originHubs(all).map((o) => o.slug));
 
   return all.map((row) => ({
     params: { slug: nameToSlug(row.name) },
     props: {
       row,
       related: findRelatedNames(row, all, 5),
+      hasOriginHub: !!row.origin && hubSlugs.has(originSlug(row.origin)),
     },
   }));
 }) satisfies GetStaticPaths;
@@ -44,8 +47,9 @@ export const getStaticPaths = (async () => {
 interface PageProps {
   row: NameRow;
   related: NameRow[];
+  hasOriginHub: boolean;
 }
-const { row, related } = Astro.props as PageProps;
+const { row, related, hasOriginHub } = Astro.props as PageProps;
 
 const slug = nameToSlug(row.name);
 const canonical = `https://www.namore.app/names/${slug}`;
@@ -211,7 +215,7 @@ const relatedIntro = describeRelation(row, related);
     )}
 
     <nav class="browse" aria-label="Browse more names">
-      {row.origin && (
+      {hasOriginHub && (
         <a href={`/names/origin/${originSlug(row.origin)}`}>More {row.origin} names →</a>
       )}
       {hasLetterHub && (

@@ -62,3 +62,23 @@ export function distinctOrigins(
     (a, b) => b.count - a.count || a.origin.localeCompare(b.origin),
   );
 }
+
+/**
+ * Origins that get their own /names/origin/<slug> hub page (2026-11-30).
+ * Cloudflare Pages allows 20,000 files per deployment; ~3,300 distinct origin
+ * strings (most with 1-2 names, thin pages) pushed the build over it. Only
+ * origins with at least ORIGIN_MIN_NAMES names get a hub; name pages link to
+ * an origin hub only when it exists.
+ */
+export const ORIGIN_MIN_NAMES = 5;
+
+export function originHubs(
+  all: NameRow[],
+): Array<{ origin: string; slug: string; count: number }> {
+  // Hard budget on top of the threshold: name pages + ~600 other files must
+  // stay under the 20,000-file cap, so keep only the biggest origins if needed.
+  const budget = Math.max(0, 19_400 - all.length);
+  return distinctOrigins(all)
+    .filter((o) => o.count >= ORIGIN_MIN_NAMES)
+    .slice(0, budget);
+}
