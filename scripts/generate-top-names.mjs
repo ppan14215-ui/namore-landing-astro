@@ -16,6 +16,7 @@
  * file untouched and exits 0 — a deploy never breaks over this step.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY } from '../src/lib/public-supabase.mjs';
 
 const OUT = 'src/data/top-names.json';
 
@@ -31,6 +32,9 @@ function loadEnv() {
       if (m[1] === 'SUPABASE_SERVICE_ROLE_KEY' && !key) key = v;
     }
   }
+  // Public anon key fallback (Cloudflare Pages build, 2026-11-30).
+  url = url || PUBLIC_SUPABASE_URL;
+  key = key || PUBLIC_SUPABASE_ANON_KEY;
   return { url: url && url.replace(/\/$/, ''), key };
 }
 

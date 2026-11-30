@@ -52,6 +52,7 @@
  * Useful for previewing 100 pages before committing to the full catalog build.
  */
 
+import { PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY } from './public-supabase.mjs';
 import type { NameRow } from './types';
 import { nameToSlug } from './types';
 import mockNames from '../fixtures/names-mock.json' assert { type: 'json' };
@@ -69,8 +70,10 @@ declare const process: {
   };
 };
 
-const SUPABASE_URL = process.env.SUPABASE_URL;
-const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+// Falls back to the public anon key (see public-supabase.mjs) so a build on a
+// fresh host never silently ships the mock fixture.
+const SUPABASE_URL = process.env.SUPABASE_URL || PUBLIC_SUPABASE_URL;
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || PUBLIC_SUPABASE_ANON_KEY;
 const USE_MOCK_DATA = process.env.USE_MOCK_DATA === '1';
 const BUILD_LIMIT = process.env.BUILD_LIMIT
   ? parseInt(process.env.BUILD_LIMIT, 10)
