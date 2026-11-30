@@ -84,6 +84,10 @@ async function main() {
     return a.name.localeCompare(b.name);
   });
   const names = scored.map((r) => r.name);
+  if (names.length === 0) {
+    console.warn(`[top-names] 0 names (key cannot read public.names?) — keeping existing ${OUT}`);
+    return;
+  }
   const charting = scored.filter((r) => r.charting).length;
   writeFileSync(OUT, JSON.stringify(names) + '\n', 'utf8');
   console.log(`[top-names] wrote ${OUT} (${names.length} names; ${charting} charting + ${names.length - charting} labelled)`);

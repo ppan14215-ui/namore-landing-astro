@@ -222,6 +222,16 @@ async function loadAllNames(): Promise<NameRow[]> {
       `[names] Supabase fetch complete — ${rows.length} rows, ` +
         `${(bytesFetched / 1e6).toFixed(1)} MB egress`,
     );
+    // Guardrail (2026-11-30): the anon key returns 0 rows (names RLS is for
+    // `authenticated` only). A deploy with no name pages would turn ~15k
+    // indexed URLs into 404s, so fail the build instead: Cloudflare Pages then
+    // keeps the previous deployment live.
+    if (rows.length < 1000) {
+      throw new Error(
+        `[names] only ${rows.length} rows from Supabase — refusing to build name pages. ` +
+          'Set SUPABASE_SERVICE_ROLE_KEY (or a key that can read public.names) in the build env.',
+      );
+    }
   }
 
   // Filter out rows that can't render a meaningful page. The bar is low —
