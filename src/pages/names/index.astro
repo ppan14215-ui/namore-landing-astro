@@ -10,14 +10,14 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import NameList from '@/components/NameList.astro';
 import ConsensusCta from '@/components/ConsensusCta.astro';
 import { getAllNames } from '@/lib/names';
-import { LETTERS, nameInitial, distinctOrigins } from '@/lib/hubs';
+import { LETTERS, nameInitial, originHubs } from '@/lib/hubs';
 import topNames from '@/data/top-names.json';
 
 const all = await getAllNames();
 
 const presentLetters = new Set(all.map((r) => nameInitial(r.name)));
 const letters = LETTERS.filter((l) => presentLetters.has(l));
-const origins = distinctOrigins(all).slice(0, 60);
+const origins = originHubs(all).slice(0, 60);
 const popRank = new Map((topNames as string[]).map((n, i) => [n, i] as [string, number]));
 const popular = all
   .filter((r) => popRank.has(r.name))

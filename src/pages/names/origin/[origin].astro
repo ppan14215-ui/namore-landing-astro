@@ -10,11 +10,13 @@ import NameList from '@/components/NameList.astro';
 import ConsensusCta from '@/components/ConsensusCta.astro';
 import type { NameRow } from '@/lib/types';
 import { getAllNames } from '@/lib/names';
-import { distinctOrigins, sortByPopularity } from '@/lib/hubs';
+import { originHubs, sortByPopularity } from '@/lib/hubs';
 
 export const getStaticPaths = (async () => {
   const all = await getAllNames();
-  return distinctOrigins(all).map((o) => ({
+  const hubs = originHubs(all);
+  console.log(`[build] generating ${hubs.length} origin hub pages`);
+  return hubs.map((o) => ({
     params: { origin: o.slug },
     props: {
       origin: o.origin,

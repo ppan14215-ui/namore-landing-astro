@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Namore — the full list is inside the app</title>
+  <meta name="description" content="The full list is inside Namore. Swipe it with your partner. Your lists stay private; only the names you both love appear.">
+  <meta name="theme-color" content="#F5EFE6">
+  <link rel="canonical" href="https://www.namore.app/fb">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link href="/fonts/fonts.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5EFE6; --paper: #FBF7F0; --ink: #2A2622; --ink-2: #5A5148; --ink-3: #8C8478;
+      --line: #E3DAC8; --terra: #C9785C; --terra-deep: #A85A40; --night: #1F1B17;
+      --serif: "Fraunces", "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 430px; margin: 0 auto; padding: 20px 20px 48px; padding-bottom: max(48px, env(safe-area-inset-bottom)); }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: -0.3px; }
+    .logo img { width: 32px; height: 32px; }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 12px; color: var(--ink-2); margin-bottom: 18px; }
+    .kicker i { width: 6px; height: 6px; border-radius: 50%; background: var(--terra); box-shadow: 0 0 0 3px rgba(201,120,92,0.18); }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 9vw, 46px); line-height: 1.05; letter-spacing: -1.4px; margin: 0 0 16px; }
+    h1 em { font-style: italic; color: var(--terra-deep); font-weight: 500; }
+    .sub { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0 0 28px; }
+    .cta { display: block; width: 100%; text-align: center; background: var(--night); color: var(--paper); border-radius: 16px; padding: 18px 20px; font-size: 17px; font-weight: 600; letter-spacing: -0.2px; box-shadow: 0 10px 24px rgba(31,27,23,0.18); }
+    .cta small { display: block; font-size: 12px; font-weight: 500; opacity: .72; margin-top: 4px; }
+    .cta-alt { display: none; margin-top: 10px; }
+    body.is-ios .cta-android { display: none; }
+    body.is-android .cta-ios { display: none; }
+    body.is-desktop .cta-android, body.is-desktop .cta-ios { display: none; }
+    body.is-desktop .cta-alt { display: grid; gap: 10px; }
+    .hint { text-align: center; font-size: 13px; color: var(--ink-3); margin: 12px 0 0; }
+    .phones { display: flex; gap: 12px; overflow-x: auto; margin: 36px -20px 0; padding: 0 20px 8px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    .phones figure { margin: 0; flex: 0 0 62%; scroll-snap-align: start; }
+    .phones img { width: 100%; border-radius: 28px; border: 1px solid var(--line); background: var(--paper); display: block; box-shadow: 0 16px 40px rgba(42,38,34,0.10); }
+    .phones figcaption { font-size: 12px; color: var(--ink-3); text-align: center; margin-top: 8px; }
+    footer { margin-top: 40px; font-size: 12px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 12px 18px; }
+    footer a { text-decoration: underline; text-underline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="/" aria-label="Namore home"><img src="/logo.png" width="32" height="32" alt="">Namore</a>
+    </header>
+    <div class="kicker"><i></i> The list from the video</div>
+    <h1>The full list is inside Namore — <em>swipe it with your partner</em></h1>
+    <p class="sub">You each swipe in private. Only the names you both love appear. Free to start, no ads, no account required.</p>
+    <a class="cta cta-ios" id="btn-ios" href="https://apps.apple.com/app/id6766572995" rel="noopener" data-track="app-store-cta" data-cta-location="fb_landing" data-cta-message="fb_full_list">
+      Get Namore on the App Store
+      <small>Free to start · iPhone &amp; iPad</small>
+    </a>
+    <a class="cta cta-android" id="btn-android" href="https://play.google.com/store/apps/details?id=com.julian.namore" rel="noopener" data-track="google-play-cta" data-cta-location="fb_landing" data-cta-message="fb_full_list">
+      Get Namore on Google Play
+      <small>Free to start · Android</small>
+    </a>
+    <div class="cta-alt">
+      <a class="cta" id="btn-ios-desktop" href="https://apps.apple.com/app/id6766572995" rel="noopener" data-track="app-store-cta" data-cta-location="fb_landing_desktop" data-cta-message="fb_full_list">Download on the App Store</a>
+      <a class="cta" id="btn-android-desktop" href="https://play.google.com/store/apps/details?id=com.julian.namore" rel="noopener" data-track="google-play-cta" data-cta-location="fb_landing_desktop" data-cta-message="fb_full_list">Get it on Google Play</a>
+    </div>
+    <p class="hint">One tap opens the right store for this phone.</p>
+    <div class="phones" aria-label="Namore app screens">
+      <figure>
+        <img src="/screenshots/2026-09/hook.webp" width="390" height="844" alt="A Namore swipe card for Olivia, with meaning, pronunciation and popularity">
+        <figcaption>Swipe names on your own</figcaption>
+      </figure>
+      <figure>
+        <img src="/screenshots/2026-09/match.webp" width="390" height="844" alt="The match screen: a mutual love, Leo, shown to both partners">
+        <figcaption>See only what you both love</figcaption>
+      </figure>
+      <figure>
+        <img src="/screenshots/2026-09/short.webp" width="390" height="844" alt="The shortlist round: rate each match privately">
+        <figcaption>Rate your shortlist together</figcaption>
+      </figure>
+    </div>
+    <footer>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/impressum">Impressum</a>
+    </footer>
+  </div>
+  <script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    // Existing /fb bio links had no path params; keep that campaign if none are present.
+    if (!q.get('utm_source')) {
+      q.set('utm_source', 'facebook');
+      q.set('utm_medium', q.get('utm_medium') || 'bio');
+      q.set('utm_campaign', q.get('utm_campaign') || 'fb_bio');
+      history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+    }
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua)) document.body.classList.add('is-ios');
+    else if (/Android/i.test(ua)) document.body.classList.add('is-android');
+    else document.body.classList.add('is-desktop');
+  })();
+  </script>
+  <script src="/analytics.js" defer></script>
+</body>
+</html>
