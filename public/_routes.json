@@ -1,5 +1,11 @@
 {
   "version": 1,
-  "include": ["/go/*", "/mcp", "/card-backdrops/*", "/ig-assets/*"],
+  "include": [
+    "/go/*",
+    "/mcp",
+    "/card-backdrops/*",
+    "/ig-assets/*",
+    "/names/origin/*"
+  ],
   "exclude": []
 }

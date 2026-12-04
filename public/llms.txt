@@ -43,10 +43,10 @@ Key facts:
 - [Choisir un prénom en France](https://www.namore.app/fr/blog/choisir-prenom-bebe-regles): what French law says about first names, and how to test a name out loud
 - [Baby names directory](https://www.namore.app/names): browsable name pages with meaning, origin and popularity
 - [Vornamen mit Bedeutung](https://www.namore.app/de/vornamen): German-language name lists (rare, short, Nordic, Greek, popular in Germany and more), each name with its German meaning and origin
-- [Namore in ChatGPT and Claude](https://www.namore.app/ai.html): swipeable name deck inside the chat, remote MCP server at https://www.namore.app/mcp, no account needed
-- [Support](https://www.namore.app/support.html)
-- [Privacy policy](https://www.namore.app/privacy.html)
-- [Terms](https://www.namore.app/terms.html)
+- [Namore in ChatGPT and Claude](https://www.namore.app/ai): swipeable name deck inside the chat, remote MCP server at https://www.namore.app/mcp, no account needed
+- [Support](https://www.namore.app/support)
+- [Privacy policy](https://www.namore.app/privacy)
+- [Terms](https://www.namore.app/terms)
 - [App Store](https://apps.apple.com/app/id6766572995)
 - [Google Play](https://play.google.com/store/apps/details?id=com.julian.namore)
 
