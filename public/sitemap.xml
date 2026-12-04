@@ -45,31 +45,31 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.namore.app/"/>
   </url>
   <url>
-    <loc>https://www.namore.app/ai.html</loc>
+    <loc>https://www.namore.app/ai</loc>
     <lastmod>2026-10-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.namore.app/support.html</loc>
+    <loc>https://www.namore.app/support</loc>
     <lastmod>2026-10-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.namore.app/privacy.html</loc>
+    <loc>https://www.namore.app/privacy</loc>
     <lastmod>2026-10-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.namore.app/terms.html</loc>
+    <loc>https://www.namore.app/terms</loc>
     <lastmod>2026-05-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.namore.app/impressum.html</loc>
+    <loc>https://www.namore.app/impressum</loc>
     <lastmod>2026-05-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
