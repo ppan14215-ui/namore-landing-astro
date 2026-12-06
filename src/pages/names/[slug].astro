@@ -73,22 +73,28 @@ const hasLetterHub = /[A-Z]/.test(initial);
 const appStoreUrl = `https://apps.apple.com/app/id6766572995?utm_source=names_page&utm_medium=organic&utm_campaign=programmatic_seo&utm_content=${slug}`;
 const googlePlayUrl = `https://play.google.com/store/apps/details?id=com.julian.namore&utm_source=names_page&utm_medium=organic&utm_campaign=programmatic_seo&utm_content=${slug}`;
 
-// SEO title — head term + qualifier. Pattern: "Theodora — meaning, origin
-// and popularity". Stays under Google's ~55-60 char SERP truncation for
-// most names.
-const title = `${row.name} — meaning, origin and popularity`;
+// SEO title — searchers type "<name> meaning", so the meaning goes up
+// front (GSC 6 Dec 2026: name pages rank ~7-10 with 0.1-0.5% CTR under
+// the old generic "— meaning, origin and popularity" title). Longest
+// variant that fits Google's ~60 char SERP width wins.
+const genderWord = row.gender === 'F' ? 'Girl' : row.gender === 'M' ? 'Boy' : 'Unisex';
+const shortMeaning = (row.meaning_short ?? '').trim().replace(/[.\s]+$/, '');
+const shortMeaningCap = shortMeaning ? shortMeaning.charAt(0).toUpperCase() + shortMeaning.slice(1) : "";
+const titleCandidates = [
+  shortMeaning && row.origin ? `${row.name} Name Meaning: "${shortMeaningCap}" (${row.origin}, ${genderWord})` : '',
+  shortMeaning ? `${row.name} Name Meaning: "${shortMeaningCap}"` : '',
+  row.origin ? `${row.name} Name Meaning & Origin (${row.origin}, ${genderWord})` : '',
+  `${row.name} Name Meaning, Origin & Popularity`,
+].filter(Boolean);
+const title = titleCandidates.find((t) => t.length <= 60) ?? titleCandidates[titleCandidates.length - 1];
 
-// Meta description — short, factual, includes the meaning + origin.
-// Pattern: "<Name>: <meaning>. A <origin> name with <vibe>. See
-// pronunciation, nicknames, and popularity over time on Namore."
+// Meta description — leads with the meaning as a full sentence.
+// Pattern: '<Name> means "<meaning>". <Origin> girl name: pronunciation,
+// nicknames, popularity by year and similar names.'
 const descParts: string[] = [];
-descParts.push(`${row.name}:`);
-if (row.meaning_short) descParts.push(`${row.meaning_short.toLowerCase()}.`);
-if (row.origin) {
-  const article = /^[aeiou]/i.test(row.origin) ? 'an' : 'a';
-  descParts.push(`${article} ${row.origin} name${row.gender === 'F' ? ' for girls' : row.gender === 'M' ? ' for boys' : ''}.`);
-}
-descParts.push('Pronunciation, nicknames, popularity over time.');
+if (shortMeaning) descParts.push(`${row.name} means "${shortMeaning}".`);
+else descParts.push(`${row.name} name meaning and origin.`);
+descParts.push(`${row.origin ? `${row.origin} ` : ''}${genderWord.toLowerCase()} name: pronunciation, nicknames, popularity by year and similar names.`.replace(/^./, (c) => c.toUpperCase()));
 const description = descParts.join(' ').slice(0, 160);
 
 // JSON-LD: a schema.org @graph combining a BreadcrumbList (rich-result
