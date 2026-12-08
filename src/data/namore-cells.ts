@@ -68,7 +68,7 @@ export const NAMORE_FR: Record<CellKeyFr, string> = {
   price:
     'Gratuit avec 100 swipes par personne toutes les 24 heures · achat unique pour les deux téléphones, sans abonnement (prix fixé par pays, affiché par l’App Store ou Google Play)',
   names:
-    '15 182 prénoms avec signification, origine et prononciation, contenus en français, anglais, allemand et espagnol',
+    'Plus de 18 000 prénoms avec signification, origine et prononciation, contenus en français, anglais, allemand et espagnol',
   partner:
     'Chacun swipe de son côté ; un prénom n’apparaît en match que lorsque vous avez dit oui tous les deux, indépendamment.',
   account: 'Aucun compte obligatoire : un code à six caractères suffit',
