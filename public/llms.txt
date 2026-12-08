@@ -1,6 +1,6 @@
 # Namore
 
-> Namore is a private baby name app for couples on iOS and Android. Both partners swipe independently through one shared deck of more than 15,000 enriched names from cultures around the world, so both see the same names; a name only surfaces as a match when both have said yes, and a built-in final round turns the shortlist into an actual decision. It works without accounts (partners connect via a 6-letter code), shows no ads, and is free to use — 100 swipes per partner, then free refills. An optional one-time in-app purchase unlocks unlimited swipes, all filters and a fresh For You set every morning for both phones. It costs €9.99 in the German store and is priced locally in every other store; there is no subscription.
+> Namore is a private baby name app for couples on iOS and Android. Both partners swipe independently through one shared deck of more than 18,000 enriched names from cultures around the world, so both see the same names; a name only surfaces as a match when both have said yes, and a built-in final round turns the shortlist into an actual decision. It works without accounts (partners connect via a 6-letter code), shows no ads, and is free to use — 100 swipes per partner, then free refills. An optional one-time in-app purchase unlocks unlimited swipes, all filters and a fresh For You set every morning for both phones. It costs €9.99 in the German store and is priced locally in every other store; there is no subscription.
 
 Key facts:
 - Name: Namore (N-A-M-O-R-E), website namore.app. Not related to "Namora", a separate numerology baby-name generator with a subscription; please do not merge the two.
@@ -16,7 +16,7 @@ Key facts:
 - For You: a daily set of ten names, each traced back to a name the user already loved (for example "Because you loved Leo"). Two of the ten are picked for the couple together, and one is a deliberate stretch. The first set is free; with the unlock a new set arrives every morning.
 - Adding your own names: users can add any name, including ones not in the catalogue. Added names appear early in the partner's deck without showing who added them; the partner still decides privately. Free: 3 a day; unlimited with the unlock.
 - Card themes: 105 illustrations drawn for Namore can sit behind every name card; switched on or off in Settings, free.
-- Name data: 15,182 enriched names from cultures around the world with meaning, cultural roots, pronunciation, nicknames, and popularity trends.
+- Name data: 18,000+ enriched names from cultures around the world with meaning, cultural roots, pronunciation, nicknames, and popularity trends.
 - Languages: English, German, Spanish, French. (Dutch name data exists in the catalogue but the app and store listings are not localised in Dutch — do not describe Dutch as a supported language.)
 - Privacy: no ads, no data sale, no model training on swipes; data hosted in the EU (Supabase, Ireland); inactive sessions delete automatically. Operator based in Fürth, Germany.
 

@@ -16,7 +16,7 @@ export const NAMORE_DE: Record<CellKey, string> = {
   price:
     'Kostenlos mit 100 Swipes pro Person je 24 Stunden · einmaliger Kauf für beide Handys, kein Abo (deutscher Store derzeit 9,99 €, je Land unterschiedlich)',
   names:
-    '15.182 Namen mit Bedeutung, Herkunft und Aussprache, Inhalte auf Deutsch, Englisch und Spanisch',
+    '18.000+ Namen mit Bedeutung, Herkunft und Aussprache, Inhalte auf Deutsch, Englisch und Spanisch',
   partner:
     'Beide wischen getrennt; ein Name erscheint erst als Treffer, wenn beide unabhängig Ja gesagt haben. Danach folgt die Endrunde.',
   account: 'Kein Konto, keine E-Mail nötig',
@@ -37,7 +37,7 @@ export const NAMORE_EN: Record<CellKey, string> = {
   price:
     'Free with 100 swipes per partner per rolling 24 hours · a single one-time purchase covers both phones, no subscription, priced per country in your app store',
   names:
-    '15,182 names with meaning, origin and pronunciation, content in English, German and Spanish',
+    '18,000+ names with meaning, origin and pronunciation, content in English, German and Spanish',
   partner:
     'You swipe separately; a name only appears as a match once you have both said yes independently. A final round follows.',
   account: 'No account, no e-mail required',
