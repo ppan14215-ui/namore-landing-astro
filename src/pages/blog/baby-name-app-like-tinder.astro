@@ -20,19 +20,19 @@ const campaign = 'app_like_tinder';
 const faqs = [
   {
     q: 'Is there a baby name app like Tinder?',
-    a: 'Several. BabyName, Baby Name Together, Baby Name Genius, Nameberry, BabyCenter, NameHatch and Namore all work with swiping: right if you like a name, left if you do not, and a match when you both said yes. The comparison with Tinder holds up to the match; after that the apps differ a lot in what they do with your matches.',
+    a: 'Several: BabyName, Baby Name Together, Baby Name Genius, Nameberry, BabyCenter, NameHatch and Namore. Right for yes, left for no, and a match when you both said yes. They differ in what happens after the match.',
   },
   {
     q: 'What is the best baby name swipe app?',
-    a: 'It depends on what you need after the swiping. If you just want to get through a lot of names, almost any of them works. If you need to end up with one name, look at what happens after the match. In Namore a final round follows, where you each rate the mutual matches again separately until an order emerges.',
+    a: 'To get through lots of names, almost any works. To end up with one name, look at what happens after the match. In Namore you each rate your matches again in a final round and get an order.',
   },
   {
     q: 'Why does my baby name app keep showing the same names?',
-    a: 'That happens when an app loses track of already-rated names once there are a lot of them. In Namore a name you swiped away does not come back, not after a thousand swipes and not after weeks. It was the bug that cost us the most work to fix.',
+    a: 'Some apps lose track of rated names once there are many. In Namore a name you swiped away does not come back, even after a thousand swipes.',
   },
   {
     q: 'Can couples swipe baby names together?',
-    a: 'Yes, that is what these apps are built for. How you connect differs: BabyName describes pairing by shareable link or AirDrop, Baby Name Together links accounts by QR code, invitation code or link, BabyCenter uses personal codes. In Namore one of you opens a session and the other joins with a six-letter code, with no account.',
+    a: 'Yes, that is what these apps are for. In Namore one of you opens a session and the other joins with a six-letter code, no account needed.',
   },
 ];
 
@@ -83,22 +83,15 @@ const jsonLd = {
     </header>
 
     <p class="post-standfirst">
-      Yes, there are several. Right if you like the name, left if you do not, and when you both
-      swiped right on the same name, it is a match. The principle works surprisingly well, right
-      up to the point where the Tinder comparison stops carrying.
+      Yes, there are several. Right if you like the name, left if you do not, and a match when you both swiped right. It works well, up to the point where the Tinder comparison stops.
     </p>
 
     <h2>Where the Tinder comparison ends</h2>
     <p>
-      On Tinder, the match is the goal. You found each other; life takes over from there. With
-      names, the match is only the shortlist. At some point we had fourteen mutual matches and
-      stood exactly where we started, just with a shorter list to argue about.
+      On Tinder, the match is the goal. With names, it is only the shortlist. We once had fourteen mutual matches and were exactly where we started.
     </p>
     <p>
-      So the most useful question to ask a swipe app is not how nicely it swipes, but what happens
-      afterwards. And the second, underrated one: whether a name you swiped away actually stays
-      away. The moment a name you already rejected resurfaces is the moment you stop trusting an
-      app, and with hundreds of swipes per evening it is a real engineering problem.
+      So ask a swipe app what happens afterwards, and whether a name you swiped away stays away. Once a rejected name comes back, you stop trusting the app.
     </p>
 
     <h2>Which apps swipe</h2>
@@ -148,7 +141,7 @@ const jsonLd = {
     <WhyNamore
       lang="en"
       heading="What happens after the swiping, in our app"
-      only={['design', 'decision-round', 'shared-deck', 'for-you', 'countries-top', 'no-repeats', 'search-add', 'no-ads']}
+      only={['design', 'decision-round', 'shared-deck', 'for-you', 'countries-top']}
     />
 
     <p class="post-caveat">

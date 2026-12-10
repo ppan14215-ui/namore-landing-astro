@@ -25,19 +25,19 @@ const campaign = 'app_abstimmen';
 const faqs = [
   {
     q: 'Wie kann man Babynamen gemeinsam abstimmen?',
-    a: 'Mit einer App, in der beide dieselben Namen bewerten und die App die Übereinstimmungen zusammenführt. Bei Namore wischt jeder für sich, und ein Name erscheint erst als Treffer, wenn ihr beide unabhängig voneinander Ja gesagt habt. Danach folgt eine Endrunde, in der ihr die gemeinsamen Treffer noch einmal getrennt bewertet, bis eine Reihenfolge dasteht.',
+    a: 'Mit einer App, in der beide dieselben Namen bewerten. Bei Namore wischt jeder für sich, ein Treffer erscheint erst nach zwei Ja, und in der Endrunde bewertet ihr die Treffer noch einmal getrennt, bis eine Reihenfolge dasteht.',
   },
   {
     q: 'Was bedeutet ein Match bei einer Babynamen-App?',
-    a: 'Dass ihr beide denselben Namen positiv bewertet habt, ohne die Bewertung des anderen vorher gesehen zu haben. Der Sinn ist, dass niemand beeinflusst wird: Man mag einen Namen nicht mehr, weil der Partner begeistert war, und lehnt ihn nicht ab, weil man beim letzten Vorschlag nachgegeben hat.',
+    a: 'Dass ihr beide denselben Namen mögt, ohne die Bewertung des anderen vorher gesehen zu haben. So beeinflusst niemand den anderen.',
   },
   {
     q: 'Kann man auch zu dritt oder mit den Großeltern abstimmen?',
-    a: 'Bei Namore nicht: Die App ist bewusst auf zwei Personen ausgelegt. Mini Marvin bietet laut Preisseite an, weitere Personen einzuladen, im Tarif „Familie & Freunde“ für 12,99 € einmalig. Wenn ihr die Großeltern mitentscheiden lassen wollt, ist das dort die passendere Lösung.',
+    a: 'Bei Namore nicht, die App ist für zwei gebaut. Mini Marvin bietet laut Preisseite weitere Personen im Tarif „Familie & Freunde“ für 12,99 € einmalig.',
   },
   {
     q: 'Was passiert, wenn wir uns auf zu viele Namen einigen?',
-    a: 'Das ist der Normalfall und der Punkt, an dem eine reine Trefferliste nicht mehr weiterhilft. Zwölf gemeinsame Treffer sind keine Entscheidung. Namore hat dafür die Endrunde. Eine vergleichbare Stufe zwischen den beiden Partnern haben wir bei den hier verglichenen Apps nicht gefunden, mehrere bieten aber an, die Trefferliste gemeinsam weiter einzugrenzen oder Freunde und Familie abstimmen zu lassen.',
+    a: 'Das ist normal. Namore hat dafür die Endrunde. Eine vergleichbare Stufe zwischen den beiden Partnern haben wir bei den hier verglichenen Apps nicht gefunden.',
   },
 ];
 
@@ -89,18 +89,12 @@ const jsonLd = {
     </header>
 
     <p class="post-standfirst">
-      Gemeinsam abstimmen klingt nach einer Kleinigkeit und ist der ganze Trick. Wenn ihr laut über
-      Namen redet, entscheidet nicht der bessere Name, sondern der bessere Moment, wer gerade gute
-      Laune hat, wer zuletzt nachgegeben hat, wer den Vorschlag gemacht hat. Getrennt abstimmen
-      nimmt das raus.
+      Wenn ihr laut über Namen redet, entscheidet oft nicht der bessere Name, sondern der bessere Moment: wer gute Laune hat, wer zuletzt nachgegeben hat. Getrennt abstimmen nimmt das raus.
     </p>
 
     <h2>Warum getrennt abstimmen überhaupt hilft</h2>
     <p>
-      Sobald ihr wisst, was der andere denkt, verschiebt sich die eigene Bewertung. Das ist kein
-      Charakterfehler, sondern ein bekannter Effekt: Wer zuerst hört, dass der Partner einen Namen
-      liebt, bewertet ihn danach anders. Nach ein paar Wochen redet ihr nicht mehr über Namen,
-      sondern über Fairness.
+      Sobald ihr wisst, was der andere denkt, verschiebt sich die eigene Bewertung. Nach ein paar Wochen redet ihr nicht mehr über Namen, sondern über Fairness.
     </p>
     <p>
       Getrennt abzustimmen heißt, dass beide Meinungen unbeeinflusst entstehen und sich erst treffen,
@@ -143,9 +137,7 @@ const jsonLd = {
 
     <h2>Der Teil, an dem es meistens hakt</h2>
     <p>
-      Nicht das Abstimmen. Das können alle. Es hakt danach: Ihr habt zwölf gemeinsame Treffer
-      und steht damit ungefähr da, wo ihr vorher standet, nur mit einer kürzeren Liste zum
-      Streiten. Genau dafür gibt es bei uns die Endrunde.
+      Nicht das Abstimmen, das können alle. Es hakt danach: Zwölf gemeinsame Treffer sind noch kein Name. Dafür gibt es bei uns die Endrunde.
     </p>
 
     <Shot
@@ -157,7 +149,7 @@ const jsonLd = {
     <WhyNamore
       lang="de"
       heading="Wie es bei Namore weitergeht"
-      only={['decision-round', 'shared-deck', 'for-you', 'countries-top', 'design', 'no-repeats', 'search-add', 'no-account']}
+      only={['decision-round', 'shared-deck', 'for-you', 'countries-top', 'design']}
     />
 
     <p class="post-caveat">
