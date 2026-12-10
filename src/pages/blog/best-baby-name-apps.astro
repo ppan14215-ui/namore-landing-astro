@@ -27,19 +27,19 @@ const campaign = 'best_baby_name_apps_en';
 const faqs = [
   {
     q: 'What is the best baby name app for couples?',
-    a: 'Several apps let both partners swipe and show you the mutual matches, including Namore, Baby Name Together, Nameberry, Baby Name Genius, BabyCenter and NameHatch. The differences sit around that: whether you need an account, whether there are ads, and what happens after the match. Namore needs no account, shows no ads, and adds a final round that turns your matches into a ranked shortlist.',
+    a: 'Namore, Baby Name Together, Nameberry, Baby Name Genius, BabyCenter and NameHatch all show mutual matches. They differ in accounts, ads and what happens after the match. Namore needs no account, shows no ads, and turns matches into a ranked shortlist.',
   },
   {
     q: 'Are baby name apps free?',
-    a: 'All of them are free to try and each one funds itself differently. The listings of BabyName, Baby Name Together, Baby Name Genius and BabyCenter disclose advertising; NameHatch prices monthly or as a pay-once six-month plan; Nameberry starts you with 50 free swipes. Namore is free with 100 swipes per partner per rolling 24 hours, with no ads; a single one-time purchase unlocks unlimited swiping on both phones, priced per country in your app store.',
+    a: 'All are free to try. The listings of BabyName, Baby Name Together, Baby Name Genius and BabyCenter disclose ads; NameHatch and Nameberry sell paid plans. Namore gives 100 swipes per partner per 24 hours with no ads; one purchase unlocks unlimited swiping on both phones.',
   },
   {
     q: 'Is there a baby name app where neither partner sees the other one’s votes?',
-    a: 'Yes, and not only ours. Baby Name Together’s listing says you each swipe privately on your own phones, and Nameberry says you see only the names you both love. Namore works the same way and adds a decision round after the match: both partners privately rate their matches 1 to 5 and the two rankings are then shown side by side, which we did not find described in the listings compared here.',
+    a: 'Yes: Baby Name Together, Nameberry and Namore. Namore adds a round after the match where you each rate your matches and see both rankings side by side.',
   },
   {
     q: 'Do I need an account to use a baby name app?',
-    a: 'Usually yes, in some form. Baby Name Together links accounts with a QR code, an invitation code or a link, and BabyCenter uses personal codes. Namore uses no account at all: one of you opens a session and the other joins with a six-letter code.',
+    a: 'Usually yes. Namore needs none: one of you opens a session and the other joins with a six-letter code.',
   },
 ];
 
@@ -92,23 +92,14 @@ import { COMPARISON_HUBS } from '../../data/hub-alternates';
     </header>
 
     <p class="post-standfirst">
-      At some point one of you says a name and the other pulls a face. Just for half a second. But
-      the name is gone after that, not because it was bad, but because it is now stuck to that
-      reaction. That is how most names die, and no database size fixes it.
-    </p>
-    <p>
-      If you just want to browse names on the sofa, almost any of these apps will do. The
-      differences start to matter at the question of what happens when you both like the same
-      name, and what happens when you do not. Six apps, each in its own words, and after that,
-      what we make of them.
+      To browse names on the sofa, almost any of these apps will do. The differences show when you
+      both like the same name, and when you do not. Six apps, each in its own words, then our view.
     </p>
 
     <h2>The other apps, in their own words</h2>
     <p>
-      We could tell you what the other apps can and cannot do. The problem: we sell one ourselves,
-      and you have no reason to take our word for it. So here is what each vendor writes in its
-      own listing, typed out, linked, dated. Where a listing says nothing on a point, we say that
-      too. Our opinion comes afterwards.
+      We sell one of these apps ourselves, so here is what each vendor writes in its own listing,
+      linked and dated. Where a listing says nothing on a point, we say that too.
     </p>
     <CompareTableEn apps={APPS_EN} cols={['price', 'names', 'partner', 'ads']} />
     <details class="sf-details">
@@ -120,14 +111,9 @@ import { COMPARISON_HUBS } from '../../data/hub-alternates';
 
     <h2>And then there is ours</h2>
     <p>
-      Namore exists because we spent months failing to pick a name ourselves. Not for lack of
-      candidates; we had dozens. But after a few weeks we were no longer talking about names, we
-      were talking about who had given in more often.
-    </p>
-    <p>
-      So the app is built for a narrower job than "help me find names": two people deciding
-      without getting in each other's way. If you mainly want to browse, you are better served
-      elsewhere, and we say so below.
+      We built Namore after months of failing to pick a name ourselves. It does one narrower job:
+      two people deciding without getting in each other's way. If you mainly want to browse, the
+      apps above serve you better.
     </p>
 
     <Shot
@@ -139,19 +125,16 @@ import { COMPARISON_HUBS } from '../../data/hub-alternates';
     <WhyNamore
       lang="en"
       heading="What the app actually does"
-      only={['design', 'card-themes', 'decision-round', 'shared-deck', 'for-you', 'countries-top', 'search-add', 'no-repeats', 'no-account', 'privacy-price']}
+      only={['decision-round', 'shared-deck', 'for-you', 'no-account', 'privacy-price']}
     />
 
     <p class="post-caveat">
-      Where Namore is weaker: it is new. On the App Store since May 2026, on Google Play since
-      August 2026, with few ratings and no grown community. If you want the reassurance of an app
-      that millions have used, BabyName's 21K ratings or BabyCenter's 7.1K are the safer pick, and
-      if you like reading editorial articles about names alongside the data, Nameberry has years
-      of them.
+      Where Namore is weaker: it is new, on the App Store since May 2026 and on Google Play since
+      August 2026. For an app millions have used, BabyName (21K ratings) or BabyCenter (7.1K) are
+      the safer pick.
     </p>
 
     <h2>What we would recommend</h2>
-    <p>From here on it is opinion, and a vendor's opinion at that. Take it accordingly.</p>
     <ul>
       <li>You want the biggest user base and a decade of track record: <strong>BabyName</strong>, 21K ratings.</li>
       <li>You want a completely free app with no purchases at all: <strong>BabyCenter</strong>.</li>
@@ -160,9 +143,8 @@ import { COMPARISON_HUBS } from '../../data/hub-alternates';
       <li>You have twenty candidates, weeks of circular conversations, and need to actually decide: that is what we built <strong>Namore</strong> for.</li>
     </ul>
     <p>
-      And the most honest advice we have: all of these are free to try. Install two and see which
-      one your partner still opens after three days. That settles it more often than any feature
-      list, including against us.
+      All of these are free to try. Install two and see which one your partner still opens after
+      three days.
     </p>
 
     <p class="cta-row">

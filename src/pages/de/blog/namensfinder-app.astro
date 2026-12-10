@@ -30,19 +30,19 @@ const campaign = 'namensfinder';
 const faqs = [
   {
     q: 'Was ist ein Namensfinder?',
-    a: 'Ein Werkzeug, das euch Vornamen vorschlägt, statt euch eine alphabetische Liste zum Durchblättern zu geben. Die meisten arbeiten mit Filtern (Geschlecht, Herkunft, Länge, Stil), manche zusätzlich mit euren bisherigen Bewertungen, um die Vorschläge zu schärfen.',
+    a: 'Ein Werkzeug, das Vornamen vorschlägt statt einer Liste. Meist mit Filtern, manche lernen zusätzlich aus euren Bewertungen.',
   },
   {
     q: 'Gibt es einen Namensfinder mit KI?',
-    a: 'Mehrere Apps werben damit. CharliesNames schreibt im App Store wörtlich: „Meine KI lernt deinen Geschmack kennen und so schlage ich dir genau die Namen vor, die zu dir passen.“ Unser Baby Name bietet einen KI-Chat-Assistenten an. Auch Nameberry, Baby Name Genius und BabyCenter bewerben in ihren englischen Einträgen, dass die Vorschläge mit jedem Wisch besser werden. Wer euch erzählt, seine App sei die einzige mit KI, hat die anderen Einträge nicht gelesen.',
+    a: 'Mehrere werben damit, etwa CharliesNames („Meine KI lernt deinen Geschmack kennen“) und Unser Baby Name mit einem KI-Assistenten. Keine App ist die einzige mit KI, auch wir nicht.',
   },
   {
     q: 'Wie lernt Namore, welche Namen mir gefallen?',
-    a: 'Aus euren eigenen Bewertungen: Stil, Klang, Herkunft und Silbenfluss der Namen, die ihr mögt, schärfen die Auswahl. Das läuft über die gesamte Zeit, die ihr sucht, in echten Sitzungen sind das bis zu 17.000 Swipes, und die längste lief über drei Monate. Die Besonderheit ist nicht die Technik, sondern dass aus den Bewertungen beider Partner gelernt wird, ohne dass einer die Stimmen des anderen sieht.',
+    a: 'Aus euren Bewertungen: Stil, Klang und Herkunft der Namen, die ihr mögt. Es lernt aus beiden Partnern, ohne dass einer die Stimmen des anderen sieht.',
   },
   {
     q: 'Ist ein Namensfinder besser als eine Namensliste?',
-    a: 'Wenn ihr allein stöbert, tut eine gute Liste es auch. Der Unterschied wird erst zu zweit relevant: Eine Liste kann nicht dafür sorgen, dass ihr euch unbeeinflusst entscheidet, und sie kann euch am Ende nicht helfen, aus zwölf Favoriten einen zu machen.',
+    a: 'Allein tut es auch eine gute Liste. Zu zweit hilft sie weder beim unbeeinflussten Entscheiden noch dabei, aus zwölf Favoriten einen zu machen.',
   },
 ];
 
@@ -101,14 +101,10 @@ const jsonLd = {
 
     <h2>Woraus die Vorschläge entstehen</h2>
     <p>
-      Im Kern gibt es zwei Verfahren. Das erste sind <strong>Filter</strong>: Ihr sagt Geschlecht,
-      Herkunft, Länge und Stil vor, und der Finder zeigt, was passt. Das ist ehrlich, nachvollziehbar
-      und langweilig: Es findet nichts, woran ihr nicht schon gedacht habt.
+      Es gibt zwei Verfahren. <strong>Filter</strong>: Ihr gebt Geschlecht, Herkunft, Länge und Stil vor. Das ist nachvollziehbar, findet aber nichts, woran ihr nicht schon gedacht habt.
     </p>
     <p>
-      Das zweite ist <strong>Lernen aus Bewertungen</strong>. Je mehr Namen ihr mögt oder ablehnt,
-      desto genauer wird die Auswahl: nicht nur Herkunft, sondern Klang, Silbenzahl, Betonung,
-      Endungen. Das ist das, was die meisten Anbieter inzwischen KI nennen.
+      <strong>Lernen aus Bewertungen</strong>: Je mehr ihr bewertet, desto genauer wird die Auswahl, bis hin zu Klang und Endungen. Das nennen die meisten Anbieter KI.
     </p>
 
     <h2>Was hinter den KI-Versprechen steckt</h2>
@@ -125,10 +121,7 @@ const jsonLd = {
     </p>
 
     <p>
-      Dazu kommen die englischsprachigen Einträge: Dort versprechen auch Nameberry, Baby Name
-      Genius und BabyCenter jeweils, dass die Vorschläge mit jeder
-      Bewertung besser werden. Wenn euch also eine App erzählt, sie sei die einzige mit KI, dann hat
-      sie die Einträge der anderen nicht gelesen, und das gilt für uns genauso.
+      Auch Nameberry, Baby Name Genius und BabyCenter versprechen das in ihren englischen Einträgen. Keine App ist die einzige mit KI, auch wir nicht.
     </p>
     <p>
       Die nützlichere Frage ist deshalb nicht <em>ob</em> eine App lernt, sondern <em>woraus</em>.
@@ -146,15 +139,11 @@ const jsonLd = {
     <WhyNamore
       lang="de"
       heading="Was bei uns die Auswahl steuert"
-      only={['learning', 'design', 'name-depth', 'search-add', 'decision-round', 'shared-deck', 'countries-top']}
+      only={['learning', 'design', 'name-depth', 'search-add', 'decision-round']}
     />
 
     <p class="post-caveat">
-      Was wir <em>nicht</em> behaupten: dass unsere Technik besser ist als die der anderen. Das
-      können wir nicht belegen, und wir haben ihre Modelle nicht gesehen. Belegen können wir, woraus
-      unser Deck lernt und dass dabei niemand die Stimmen des anderen sieht. Und: Die App ist neu,
-      mit entsprechend wenigen Bewertungen. Wem viele Betriebsjahre und eine breite
-      Bewertungsbasis wichtig sind, für den ist CharliesNames die naheliegende Wahl.
+      Wir behaupten nicht, dass unsere Technik besser ist; das können wir nicht belegen. Belegen können wir, dass niemand die Stimmen des anderen sieht. Die App ist neu; wem viele Bewertungen wichtig sind, für den ist CharliesNames naheliegend.
     </p>
 
     <h2>Woran ihr einen brauchbaren Namensfinder erkennt</h2>

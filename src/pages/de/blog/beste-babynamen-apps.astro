@@ -30,19 +30,19 @@ const campaign = 'beste_babynamen_apps_de';
 const faqs = [
   {
     q: 'Welche Babynamen-App ist die beste für Paare?',
-    a: 'Das hängt davon ab, woran es bei euch hakt. Wenn ihr vor allem lesen und stöbern wollt, nennt CharliesNames über 15.000 Namen aus über 40 Ländern und läuft werbefrei. Wenn ihr die größte Sammlung wollt, nennt Unser Baby Name mehr als 30.000. Wenn ihr nichts installieren wollt, läuft Mini Marvin im Browser. Namore ist auf den Fall gebaut, dass ihr euch nicht einigen könnt: Beide wischen getrennt, ein Name erscheint erst, wenn er beiden gefällt, und danach bringt eine Endrunde die gemeinsamen Treffer in eine Reihenfolge.',
+    a: 'Zum Stöbern: CharliesNames, über 15.000 Namen, werbefrei. Größte Sammlung: Unser Baby Name, mehr als 30.000. Ohne Installation: Mini Marvin im Browser. Wenn ihr euch nicht einigen könnt: Namore, mit getrenntem Wischen und einer Endrunde.',
   },
   {
     q: 'Braucht man für Babynamen-Apps ein Konto?',
-    a: 'Das ist unterschiedlich und steht meist im Store-Eintrag. Unser Baby Name gibt an, dass beide Elternteile die App installieren und ihre Accounts verbinden; Mini Marvin verlangt eine kostenlose Registrierung; Kinder bietet einen Login per E-Mail an; BabyName beschreibt eine Kopplung per Link oder AirDrop. Namore braucht kein Konto, einer öffnet eine Sitzung, der andere tritt mit einem Code aus sechs Buchstaben bei.',
+    a: 'Unser Baby Name verbindet Accounts, Mini Marvin verlangt eine Registrierung, BabyName koppelt per Link oder AirDrop. Namore braucht kein Konto, nur einen Code aus sechs Buchstaben.',
   },
   {
     q: 'Sind Babynamen-Apps kostenlos?',
-    a: 'Alle sind kostenlos herunterzuladen und finanzieren sich unterschiedlich. Die Einträge von Kinder und BabyName weisen Werbung aus, CharliesNames gibt an, ohne Werbung zu laufen, und Mini Marvin zeigt Werbung nur im Gratistarif. Namore ist werbefrei mit 100 Swipes pro Person je 24 Stunden; ein einmaliger Kauf schaltet unbegrenztes Wischen und alle Filter für beide Handys frei (im deutschen Store derzeit 9,99 €; der Preis wird je Land festgelegt).',
+    a: 'Alle sind kostenlos herunterzuladen. Kinder und BabyName weisen Werbung aus, CharliesNames läuft ohne, Mini Marvin zeigt sie im Gratistarif. Namore ist werbefrei mit 100 Swipes pro Person je 24 Stunden; ein einmaliger Kauf schaltet alles für beide Handys frei (im deutschen Store derzeit 9,99 €).',
   },
   {
     q: 'Wo werden meine Daten gespeichert?',
-    a: 'Das steht bei den wenigsten Anbietern im Eintrag. Namore hostet in der EU (Irland), zeigt keine Werbung, verkauft keine Daten und trainiert keine Modelle mit euren Swipes. Inaktive Sitzungen werden automatisch gelöscht.',
+    a: 'Namore hostet in der EU (Irland), zeigt keine Werbung und verkauft keine Daten. Inaktive Sitzungen werden automatisch gelöscht.',
   },
 ];
 
@@ -96,16 +96,7 @@ import { COMPARISON_HUBS } from '../../../data/hub-alternates';
     </header>
 
     <p class="post-standfirst">
-      Irgendwann sagt einer von euch einen Namen, und der andere zieht kurz das Gesicht zusammen.
-      Nur ganz kurz. Aber der Name ist danach weg, nicht weil er schlecht war, sondern weil er jetzt
-      an dieser Reaktion klebt. So gehen die meisten Namen kaputt, und keine noch so große Datenbank
-      hilft dagegen.
-    </p>
-    <p>
-      Wenn ihr abends auf dem Sofa nur ein bisschen blättern wollt, tut es ehrlich gesagt fast jede
-      dieser Apps. Interessant wird es erst bei der Frage, was passiert, wenn euch beiden derselbe
-      Name gefällt, und was passiert, wenn nicht. Fünf Apps, jeweils mit dem, was sie selbst über
-      sich sagen, und dahinter, was wir davon halten.
+      Zum Blättern auf dem Sofa tut es fast jede dieser Apps. Interessant wird es, wenn euch beiden derselbe Name gefällt, und wenn nicht. Fünf Apps in ihren eigenen Worten, danach unsere Sicht.
     </p>
 
     <p class="post-method">
@@ -117,10 +108,7 @@ import { COMPARISON_HUBS } from '../../../data/hub-alternates';
 
     <h2>Die anderen Apps, in ihren eigenen Worten</h2>
     <p>
-      Wir könnten euch jetzt erzählen, was die anderen Apps können und was nicht. Das Problem: Wir
-      verkaufen selbst eine, und ihr habt keinen Grund, uns das abzunehmen. Deshalb steht hier, was
-      jeder Anbieter in seinem eigenen Store-Eintrag schreibt, abgetippt, verlinkt, mit Datum. Wo
-      einer zu etwas nichts sagt, steht das auch. Unsere Meinung kommt danach.
+      Wir verkaufen selbst eine dieser Apps. Deshalb steht hier, was jeder Anbieter in seinem eigenen Store-Eintrag schreibt, verlinkt und mit Datum.
     </p>
     <CompareTable apps={APPS} cols={['price', 'names', 'partner', 'ads']} />
     <details class="sf-details">
@@ -132,14 +120,7 @@ import { COMPARISON_HUBS } from '../../../data/hub-alternates';
 
     <h2>Und dann gibt es noch unsere</h2>
     <p>
-      Namore ist entstanden, weil wir selbst monatelang keinen Namen gefunden haben. Nicht weil uns
-      keiner eingefallen wäre; wir hatten Dutzende. Sondern weil wir nach ein paar Wochen nicht mehr
-      über Namen geredet haben, sondern darüber, wer wie oft nachgegeben hat.
-    </p>
-    <p>
-      Deshalb ist die App für einen engeren Fall gebaut als „hilf mir, Namen zu finden“: dass zwei
-      Menschen sich entscheiden, ohne sich gegenseitig im Weg zu stehen. Wer einfach stöbern will,
-      ist woanders besser aufgehoben, und das steht weiter unten auch so da.
+      Namore ist entstanden, weil wir selbst monatelang keinen Namen gefunden haben. Die App ist für einen engen Fall gebaut: dass zwei Menschen sich entscheiden, ohne sich im Weg zu stehen. Wer stöbern will, ist woanders besser aufgehoben.
     </p>
 
     <Shot
@@ -151,15 +132,11 @@ import { COMPARISON_HUBS } from '../../../data/hub-alternates';
     <WhyNamore
       lang="de"
       heading="Was die App tatsächlich kann"
-      only={['design', 'card-themes', 'decision-round', 'shared-deck', 'for-you', 'countries-top', 'search-add', 'no-repeats', 'no-account', 'privacy-price']}
+      only={['design', 'decision-round', 'shared-deck', 'for-you', 'countries-top']}
     />
 
     <p class="post-caveat">
-      Wo Namore schwächer ist: Sie ist neu. Seit Mai 2026 im App Store, seit August 2026 bei Google
-      Play, entsprechend wenige Bewertungen und keine gewachsene Community. Wer die Sicherheit
-      einer App will, die schon lange am Markt ist und viele Bewertungen hat, ist bei CharliesNames
-      oder Unser Baby Name besser aufgehoben. Foren, Geschenkelisten und Schwangerschafts-Tracking
-      gibt es bei uns auch nicht, und Großeltern könnt ihr nicht mit abstimmen lassen.
+      Wo Namore schwächer ist: Sie ist neu, seit Mai 2026 im App Store, seit August 2026 bei Google Play. Wer eine lange etablierte App will, ist bei CharliesNames oder Unser Baby Name besser aufgehoben. Foren und Abstimmungen mit Großeltern gibt es bei uns nicht.
     </p>
 
     <p class="cta-row">

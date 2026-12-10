@@ -28,19 +28,19 @@ const campaign = 'app_fuer_paare';
 const faqs = [
   {
     q: 'Welche Babynamen-App ist die beste für Paare?',
-    a: 'Es gibt mehrere, bei denen beide getrennt wischen und die App die gemeinsamen Treffer zeigt, unter anderem Namore, Unser Baby Name, Mini Marvin, Kinder und BabyName. Der Unterschied liegt im Drumherum: ob ein Konto nötig ist, ob Werbung läuft und ob nach dem Match noch etwas passiert. Namore braucht kein Konto, zeigt keine Werbung und hat eine Endrunde, in der ihr die gemeinsamen Treffer noch einmal getrennt bewertet, bis eine Reihenfolge dasteht.',
+    a: 'Namore, Unser Baby Name, Mini Marvin, Kinder und BabyName zeigen gemeinsame Treffer. Sie unterscheiden sich bei Konto, Werbung und dem, was nach dem Match passiert. Namore braucht kein Konto, zeigt keine Werbung und hat eine Endrunde.',
   },
   {
     q: 'Warum ist getrenntes Abstimmen für Paare wichtig?',
-    a: 'Weil man sonst nicht mehr wählt, sondern verhandelt. Sobald ihr wisst, was der andere mag, verschiebt sich die eigene Bewertung, man stimmt zu, weil der Partner begeistert war, oder lehnt ab, weil man beim letzten Namen schon nachgegeben hat. Bei Namore erscheint ein Name erst, wenn ihr beide unabhängig voneinander Ja gesagt habt.',
+    a: 'Weil man sonst verhandelt statt wählt. Bei Namore erscheint ein Name erst, wenn ihr beide unabhängig Ja gesagt habt.',
   },
   {
     q: 'Muss mein Partner dieselbe App installieren?',
-    a: 'Bei allen Apps mit Paar-Funktion ja. Unterschiedlich ist, wie aufwendig das ist: Unser Baby Name gibt an, dass beide Elternteile ihre Accounts verbinden, Mini Marvin verlangt eine kostenlose Registrierung, BabyName beschreibt eine Kopplung per Link oder AirDrop. Bei Namore öffnet einer eine Sitzung und der andere tippt einen Code aus sechs Buchstaben ein.',
+    a: 'Bei allen Apps mit Paar-Funktion ja. Bei Namore öffnet einer eine Sitzung und der andere tippt einen Code aus sechs Buchstaben ein, ohne Konto.',
   },
   {
     q: 'Was passiert, wenn wir uns auf mehrere Namen einigen?',
-    a: 'Bei den meisten Apps ist die Trefferliste das Ergebnis, und zwölf gemeinsame Treffer sind keine Entscheidung. Namore hat dafür eine Endrunde: Ihr bewertet die gemeinsamen Treffer noch einmal getrennt, und daraus entsteht eine Reihenfolge statt einer Liste. Eine vergleichbare Stufe zwischen den beiden Partnern haben wir bei den hier verglichenen Apps nicht gefunden.',
+    a: 'Namore hat dafür eine Endrunde: Ihr bewertet die Treffer noch einmal getrennt und bekommt eine Reihenfolge. Eine vergleichbare Stufe zwischen den Partnern haben wir bei den hier verglichenen Apps nicht gefunden.',
   },
 ];
 
@@ -92,18 +92,12 @@ const jsonLd = {
     </header>
 
     <p class="post-standfirst">
-      Fast jede Babynamen-App macht dasselbe: viele Namen zeigen, mit Bedeutung und Herkunft. Daran
-      scheitert kein Paar. Paare scheitern daran, dass die Meinung des anderen die eigene verändert,
-      sobald man sie kennt, und daran, dass zwölf gemeinsame Favoriten immer noch keine Entscheidung
-      sind.
+      Jede Babynamen-App zeigt viele Namen. Daran scheitert kein Paar. Paare scheitern daran, dass die Meinung des anderen die eigene verändert, und daran, dass zwölf gemeinsame Favoriten noch keine Entscheidung sind.
     </p>
 
     <h2>Das eigentliche Problem ist keine Namensliste</h2>
     <p>
-      Wer zuerst hört, dass der Partner einen Namen liebt, bewertet ihn danach anders. Wer beim
-      letzten Vorschlag nachgegeben hat, sagt beim nächsten eher Nein. Nach ein paar Wochen redet
-      ihr nicht mehr über Namen, sondern über Fairness. Deshalb ist „welche App hat die meisten
-      Namen“ für Paare die falsche Frage.
+      Wer beim letzten Vorschlag nachgegeben hat, sagt beim nächsten eher Nein. Deshalb ist „welche App hat die meisten Namen“ für Paare die falsche Frage.
     </p>
 
     <h2>Die vier Fragen, die wirklich zählen</h2>
@@ -155,7 +149,7 @@ const jsonLd = {
     <WhyNamore
       lang="de"
       heading="Was dabei hilft, wenn ihr zu zweit entscheidet"
-      only={['decision-round', 'shared-deck', 'for-you', 'countries-top', 'design', 'no-account', 'search-add', 'no-repeats']}
+      only={['decision-round', 'shared-deck', 'for-you', 'countries-top', 'design']}
     />
 
     <p class="post-caveat">
