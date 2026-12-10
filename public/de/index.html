@@ -53,7 +53,7 @@
   "description": "Namore ist eine private Babynamen-App für Paare. Beide wählen unabhängig voneinander aus mehr als 18.000 angereicherten Namen; die einzelnen Listen bleiben verborgen und nur gemeinsame Favoriten werden aufgedeckt; die eingebaute Finalrunde macht aus der Shortlist eine Entscheidung. Ein geteilter 6-stelliger Code verbindet beide Handys, ohne dass ein Account nötig ist. Namore ist mit 100 Swipes pro Partner, die sich gratis wieder auffüllen, kostenlos und werbefrei; ein optionaler Einmalkauf schaltet unbegrenzte Swipes und alle Filter für beide Handys frei.",
   "inLanguage": "de",
   "featureList": [
-    "Privates Swipen mit verdeckten Stimmen — Matches nur bei beidseitigem Ja",
+    "Privates Swipen mit verdeckten Stimmen, Matches nur bei beidseitigem Ja",
     "Funktioniert ohne Account: Partner verbinden sich über einen 6-stelligen Code",
     "18.000+ angereicherte Namen mit Bedeutung, kulturellen Wurzeln, Aussprache und Trend-Einordnung",
     "Kostenlos: 100 Swipes für beide Partner mit Gratis-Nachfüllung, nie Werbung",
@@ -61,7 +61,7 @@
     "Für dich: jeden Tag zehn Namen, jeder zurückgeführt auf einen Namen, den du liebst (erstes Set gratis, mit Unlimited jeden Morgen ein neues)",
     "Eigene Namen hinzufügen, auch solche, die nicht im Katalog sind; sie erscheinen früh im Partner-Deck, ohne zu zeigen, wer sie hinzugefügt hat",
     "Karten-Themes: 105 für Namore gezeichnete Illustrationen hinter jeder Namenskarte, in den Einstellungen an- und ausschaltbar",
-    "Einmalkauf für unbegrenzte Swipes auf beiden Handys — kein Abo; lokaler Preis im Store"
+    "Einmalkauf für unbegrenzte Swipes auf beiden Handys, kein Abo; lokaler Preis im Store"
   ],
   "offers": [
     {
@@ -676,7 +676,7 @@
   .dp-float { position: absolute; top: 27em; left: 50%; margin-left: 2.1em; color: var(--terra); opacity: 0; }
   .dp-float svg { width: 1.6em; height: 1.6em; }
 
-  /* partner phone: same deck, but blurred — you can't see their picks */
+  /* partner phone: same deck, but blurred, you can't see their picks */
   .duet-partner .dp-deck, .duet-partner .dp-actions { filter: blur(3px); }
   .dp-private { position: absolute; top: 14.6em; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: .45em; padding: .55em 1em; border-radius: 2em; background: rgba(31,27,23,.88); color: var(--paper); font-size: .78em; font-weight: 500; white-space: nowrap; z-index: 3; animation: private-pill var(--loop) infinite both; }
   .dp-private svg { width: 1.1em; height: 1.1em; }
@@ -723,7 +723,7 @@
   @keyframes press-h { 0%, 28% { transform: none; } 29.5% { transform: scale(.82); } 32% { transform: scale(1.12); } 35%, 100% { transform: none; } }
   @keyframes float-heart { 0%, 29.5% { opacity: 0; transform: translateY(0) scale(.5); } 31% { opacity: 1; transform: translateY(-.6em) scale(1); } 40%, 100% { opacity: 0; transform: translateY(-4em) scale(1.15); } }
 
-  /* card tracks (partner) — lift away without showing which way they swiped */
+  /* card tracks (partner), lift away without showing which way they swiped */
   .duet-partner .c1 { animation: pa-c1 var(--loop) infinite both; }
   .duet-partner .c2 { animation: pa-c2 var(--loop) infinite both; }
   @keyframes pa-c1 {
@@ -760,7 +760,7 @@
   @keyframes cap2 { 0%, 21% { opacity: 0; transform: translateY(.4em); } 24%, 42% { opacity: 1; transform: none; } 45%, 100% { opacity: 0; transform: translateY(-.4em); } }
   @keyframes cap3 { 0%, 44% { opacity: 0; transform: translateY(.4em); } 47%, 91% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: translateY(-.4em); } }
 
-  /* Reduced motion: one still frame that tells the whole story — the match. */
+  /* Reduced motion: one still frame that tells the whole story, the match. */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .duet *, .duet { animation: none !important; }
@@ -878,6 +878,31 @@
   }
 
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  /* ===== unslop preview (scratch branch, not live) ===== */
+  h2 em { font-style: normal; color: inherit; font-weight: inherit; }
+  .section-head h2, h2 { font-weight: 400; }
+  .how-step-num { font-family: var(--mono); font-style: normal; font-size: 12px; color: var(--ink-3); opacity: 1; margin-bottom: 12px; letter-spacing: 0; }
+  .price-label { text-transform: none; letter-spacing: 0; font-size: 13px; }
+  .lr-split { letter-spacing: 0; }
+  .founder-sig { font-family: var(--sans); font-size: 14px; color: var(--rose); margin: 0 0 32px; }
+  .founder-deleted { font-family: var(--sans); font-size: 14px; color: rgba(251,247,240,0.55); margin: 0; }
+  .hero-sub { max-width: 30rem; }
+  .hero-free { font-family: var(--sans); font-size: 13px; color: var(--ink-3); margin-top: 16px; display: flex; align-items: center; flex-wrap: wrap; gap: 3px; }
+  .kc { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 22px; padding: 0 4px; font-family: var(--mono); font-size: 12px; color: var(--ink); background: var(--paper, #FBF7F0); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; }
+  .kc:first-of-type { margin-left: 4px; } .kc:last-of-type { margin-right: 4px; }
+  .nav-get { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 10px; background: var(--ink); color: var(--paper, #FBF7F0); font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color .15s cubic-bezier(.22,1,.36,1); }
+  .nav-get:hover { background: #3a342e; }
+  .final .hero-qr { margin: 32px auto 0; justify-content: center; }
+  .final h2 { font-size: clamp(36px, 5vw, 56px); }
+  .unique-list .check { background: transparent; border: 0; color: var(--ink-3); }
+  .new-card .chip, .new-card [class*="pill"] { text-transform: none; letter-spacing: 0; }
+  @media (min-width: 981px) { .hero { min-height: calc(100vh - 64px); display: flex; align-items: center; } }
+  .new-kick, .footer-col h5, .price-label, .catalog-announcement strong { text-transform: none !important; letter-spacing: 0 !important; }
+  .new-kick { color: var(--ink-3); font-family: var(--sans); font-size: 13px; }
+  .footer-col h5 { font-family: var(--sans); font-size: 13px; }
+  th { text-transform: none !important; letter-spacing: 0 !important; }
+  .price-card::before { display: none; }
+  th[style*="mono"] { font-family: var(--sans) !important; font-size: 13px !important; }
 </style>
 </head>
 <body data-screen-label="Landing Page">
@@ -893,7 +918,7 @@
       <a href="#new">Neu</a>
       <a href="#love">Stimmen</a>
       <a href="#how">So funktioniert’s</a>
-      <a href="#why">Warum Namore</a>
+      <a href="#feature">Warum Namore</a>
       <a href="#price">Preis</a>
     </div>
     <div class="nav-cta">
@@ -906,14 +931,7 @@
           <a href="/fr/" lang="fr" hreflang="fr">FR</a>
         </div>
       </details>
-      <a href="https://apps.apple.com/de/app/id6766572995" class="btn-appstore btn-sm cta-ios cta-os" data-track="app-store-cta" data-cta-location="home_nav" data-cta-message="private_overlap" aria-label="Namore im App Store laden">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
-        <span class="ba-text"><small>Laden im</small><b>App Store</b></span>
-      </a>
-      <a href="https://play.google.com/store/apps/details?id=com.julian.namore&hl=de&gl=DE" class="btn-appstore btn-android btn-sm cta-android cta-os" data-track="google-play-cta" data-cta-location="home_nav" data-cta-message="private_overlap" aria-label="Namore bei Google Play laden">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.34a1.13 1.13 0 1 1 0-2.26 1.13 1.13 0 0 1 0 2.26zm-11.046 0a1.13 1.13 0 1 1 0-2.26 1.13 1.13 0 0 1 0 2.26zm11.452-6.02 2.254-3.9a.47.47 0 1 0-.813-.47l-2.28 3.95A14.06 14.06 0 0 0 12 7.5c-2.21 0-4.28.47-6.09 1.4l-2.28-3.95a.47.47 0 1 0-.813.47l2.254 3.9C2.094 11.04 0 13.92 0 17.25h24c0-3.33-2.094-6.21-4.071-7.93z"/></svg>
-        <span class="ba-text"><small>Laden bei</small><b>Google Play</b></span>
-      </a>
+      <a href="#get" class="nav-get">Namore holen</a>
     </div>
   </div>
 </nav>
@@ -922,9 +940,8 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <a class="eyebrow eyebrow-new" href="#new"><span class="dot"></span> <b>Neu</b> Für dich, Karten-Themes, eigene Namen <span class="arr" aria-hidden="true">→</span></a>
       <h1 class="hero-title"><span class="w" style="--i:0">Findet</span> <span class="w" style="--i:1">die</span> <span class="w" style="--i:2">Namen,</span> <span class="w" style="--i:3">die</span> <span class="w" style="--i:4">ihr</span> <em class="w both" style="--i:5">beide<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C28 3 62 3 98 6"/></svg></em> <span class="w" style="--i:6">liebt.</span></h1>
-      <p class="hero-sub">Ihr wählt getrennt auf euren Handys. Eure Listen bleiben privat; Namore zeigt nur die Namen, die ihr beide gewählt habt. Code teilen, loslegen, ganz ohne Account.</p>
+      <p class="hero-sub">Jeder swipt auf dem eigenen Handy. Namore zeigt nur die Namen, die ihr beide geliebt habt, nie die, die dein Partner weggewischt hat.</p>
       <div class="hero-ctas hero-cta-row">
         <a href="https://apps.apple.com/de/app/id6766572995" class="btn-appstore cta-ios cta-os" data-track="app-store-cta" data-cta-location="home_hero" data-cta-message="private_overlap" aria-label="Namore im App Store laden">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
@@ -934,14 +951,9 @@
           <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.34a1.13 1.13 0 1 1 0-2.26 1.13 1.13 0 0 1 0 2.26zm-11.046 0a1.13 1.13 0 1 1 0-2.26 1.13 1.13 0 0 1 0 2.26zm11.452-6.02 2.254-3.9a.47.47 0 1 0-.813-.47l-2.28 3.95A14.06 14.06 0 0 0 12 7.5c-2.21 0-4.28.47-6.09 1.4l-2.28-3.95a.47.47 0 1 0-.813.47l2.254 3.9C2.094 11.04 0 13.92 0 17.25h24c0-3.33-2.094-6.21-4.071-7.93z"/></svg>
           <span class="ba-text"><small>Laden bei</small><b>Google Play</b></span>
         </a>
-        <a href="#how" class="btn btn-ghost btn-lg hero-ghost">So funktioniert’s</a>
       </div>
       <p class="hero-alt"><a class="alt-ios" href="https://apps.apple.com/de/app/id6766572995" data-track="app-store-cta" data-cta-location="home_hero_alt" data-cta-message="private_overlap">Auch im App Store</a><a class="alt-android" href="https://play.google.com/store/apps/details?id=com.julian.namore&hl=de&gl=DE" data-track="google-play-cta" data-cta-location="home_hero_alt" data-cta-message="private_overlap">Auch bei Google Play</a></p>
-      <p class="hero-free">Kostenlos: 100 Swipes, die sich gratis auffüllen. Ohne Werbung.</p>
-      <div class="hero-qr">
-        <div class="qr"><svg viewBox="0 0 41 41" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h7v1H0zM8 0h3v1H8zM14 0h2v1H14zM18 0h1v1H18zM21 0h2v1H21zM26 0h1v1H26zM30 0h1v1H30zM32 0h1v1H32zM34 0h7v1H34zM0 1h1v1H0zM6 1h1v1H6zM12 1h1v1H12zM15 1h1v1H15zM17 1h2v1H17zM24 1h3v1H24zM28 1h3v1H28zM34 1h1v1H34zM40 1h1v1H40zM0 2h1v1H0zM2 2h3v1H2zM6 2h1v1H6zM8 2h2v1H8zM12 2h5v1H12zM18 2h4v1H18zM23 2h2v1H23zM26 2h1v1H26zM29 2h1v1H29zM32 2h1v1H32zM34 2h1v1H34zM36 2h3v1H36zM40 2h1v1H40zM0 3h1v1H0zM2 3h3v1H2zM6 3h1v1H6zM10 3h1v1H10zM12 3h1v1H12zM15 3h2v1H15zM18 3h3v1H18zM24 3h1v1H24zM26 3h5v1H26zM34 3h1v1H34zM36 3h3v1H36zM40 3h1v1H40zM0 4h1v1H0zM2 4h3v1H2zM6 4h1v1H6zM10 4h3v1H10zM15 4h4v1H15zM23 4h1v1H23zM25 4h2v1H25zM29 4h2v1H29zM34 4h1v1H34zM36 4h3v1H36zM40 4h1v1H40zM0 5h1v1H0zM6 5h1v1H6zM8 5h4v1H8zM15 5h1v1H15zM18 5h1v1H18zM20 5h3v1H20zM28 5h3v1H28zM34 5h1v1H34zM40 5h1v1H40zM0 6h7v1H0zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h1v1H14zM16 6h1v1H16zM18 6h1v1H18zM20 6h1v1H20zM22 6h1v1H22zM24 6h1v1H24zM26 6h1v1H26zM28 6h1v1H28zM30 6h1v1H30zM32 6h1v1H32zM34 6h7v1H34zM11 7h3v1H11zM15 7h2v1H15zM20 7h1v1H20zM26 7h1v1H26zM28 7h1v1H28zM30 7h2v1H30zM0 8h1v1H0zM2 8h1v1H2zM6 8h2v1H6zM9 8h3v1H9zM13 8h1v1H13zM16 8h1v1H16zM19 8h2v1H19zM23 8h2v1H23zM27 8h2v1H27zM31 8h1v1H31zM35 8h1v1H35zM38 8h1v1H38zM40 8h1v1H40zM0 9h1v1H0zM2 9h1v1H2zM4 9h1v1H4zM10 9h1v1H10zM12 9h1v1H12zM19 9h3v1H19zM23 9h1v1H23zM27 9h2v1H27zM30 9h3v1H30zM34 9h2v1H34zM38 9h1v1H38zM40 9h1v1H40zM2 10h1v1H2zM6 10h3v1H6zM10 10h1v1H10zM14 10h4v1H14zM19 10h1v1H19zM23 10h1v1H23zM26 10h3v1H26zM30 10h2v1H30zM33 10h1v1H33zM36 10h3v1H36zM40 10h1v1H40zM4 11h2v1H4zM15 11h1v1H15zM19 11h2v1H19zM22 11h1v1H22zM24 11h1v1H24zM26 11h3v1H26zM30 11h6v1H30zM37 11h1v1H37zM39 11h2v1H39zM2 12h3v1H2zM6 12h6v1H6zM14 12h1v1H14zM23 12h2v1H23zM34 12h1v1H34zM3 13h1v1H3zM8 13h4v1H8zM14 13h2v1H14zM17 13h1v1H17zM21 13h2v1H21zM24 13h1v1H24zM32 13h4v1H32zM37 13h1v1H37zM40 13h1v1H40zM2 14h5v1H2zM8 14h1v1H8zM10 14h2v1H10zM13 14h2v1H13zM16 14h1v1H16zM19 14h1v1H19zM21 14h2v1H21zM24 14h1v1H24zM26 14h2v1H26zM31 14h4v1H31zM38 14h1v1H38zM40 14h1v1H40zM0 15h5v1H0zM7 15h1v1H7zM11 15h3v1H11zM15 15h2v1H15zM18 15h1v1H18zM22 15h3v1H22zM26 15h1v1H26zM33 15h5v1H33zM39 15h1v1H39zM1 16h1v1H1zM3 16h2v1H3zM6 16h3v1H6zM11 16h1v1H11zM15 16h2v1H15zM19 16h2v1H19zM24 16h1v1H24zM27 16h1v1H27zM31 16h1v1H31zM33 16h2v1H33zM0 17h1v1H0zM2 17h1v1H2zM7 17h1v1H7zM9 17h5v1H9zM19 17h3v1H19zM23 17h2v1H23zM28 17h1v1H28zM30 17h6v1H30zM37 17h1v1H37zM39 17h2v1H39zM0 18h1v1H0zM2 18h1v1H2zM6 18h1v1H6zM11 18h1v1H11zM13 18h1v1H13zM16 18h4v1H16zM23 18h5v1H23zM29 18h1v1H29zM31 18h1v1H31zM33 18h4v1H33zM38 18h1v1H38zM40 18h1v1H40zM0 19h1v1H0zM3 19h2v1H3zM9 19h3v1H9zM13 19h2v1H13zM18 19h1v1H18zM20 19h2v1H20zM26 19h1v1H26zM28 19h1v1H28zM33 19h2v1H33zM37 19h1v1H37zM39 19h2v1H39zM0 20h3v1H0zM5 20h4v1H5zM10 20h9v1H10zM21 20h1v1H21zM23 20h1v1H23zM25 20h2v1H25zM28 20h1v1H28zM31 20h1v1H31zM34 20h2v1H34zM37 20h1v1H37zM3 21h2v1H3zM8 21h1v1H8zM10 21h1v1H10zM12 21h2v1H12zM15 21h2v1H15zM18 21h3v1H18zM23 21h6v1H23zM31 21h2v1H31zM34 21h2v1H34zM37 21h1v1H37zM40 21h1v1H40zM2 22h1v1H2zM4 22h1v1H4zM6 22h2v1H6zM9 22h1v1H9zM11 22h2v1H11zM14 22h1v1H14zM17 22h1v1H17zM19 22h5v1H19zM25 22h1v1H25zM27 22h2v1H27zM31 22h1v1H31zM37 22h2v1H37zM40 22h1v1H40zM0 23h2v1H0zM3 23h2v1H3zM12 23h3v1H12zM18 23h3v1H18zM22 23h3v1H22zM26 23h1v1H26zM28 23h1v1H28zM30 23h1v1H30zM32 23h2v1H32zM37 23h1v1H37zM39 23h2v1H39zM0 24h1v1H0zM3 24h2v1H3zM6 24h1v1H6zM8 24h2v1H8zM11 24h2v1H11zM15 24h2v1H15zM18 24h3v1H18zM24 24h1v1H24zM27 24h2v1H27zM31 24h4v1H31zM37 24h1v1H37zM39 24h1v1H39zM1 25h3v1H1zM9 25h3v1H9zM17 25h1v1H17zM19 25h1v1H19zM22 25h4v1H22zM27 25h2v1H27zM30 25h2v1H30zM33 25h3v1H33zM37 25h1v1H37zM39 25h1v1H39zM1 26h1v1H1zM6 26h1v1H6zM9 26h3v1H9zM13 26h2v1H13zM16 26h2v1H16zM19 26h6v1H19zM26 26h4v1H26zM31 26h1v1H31zM34 26h1v1H34zM36 26h3v1H36zM40 26h1v1H40zM0 27h1v1H0zM3 27h1v1H3zM8 27h3v1H8zM13 27h1v1H13zM18 27h1v1H18zM22 27h2v1H22zM26 27h3v1H26zM30 27h3v1H30zM36 27h2v1H36zM39 27h1v1H39zM0 28h1v1H0zM3 28h2v1H3zM6 28h1v1H6zM8 28h4v1H8zM13 28h1v1H13zM15 28h3v1H15zM19 28h2v1H19zM23 28h1v1H23zM28 28h1v1H28zM30 28h1v1H30zM34 28h1v1H34zM36 28h1v1H36zM40 28h1v1H40zM2 29h1v1H2zM4 29h2v1H4zM8 29h3v1H8zM13 29h6v1H13zM20 29h1v1H20zM22 29h1v1H22zM26 29h1v1H26zM28 29h1v1H28zM30 29h3v1H30zM34 29h2v1H34zM37 29h1v1H37zM40 29h1v1H40zM0 30h9v1H0zM10 30h1v1H10zM13 30h1v1H13zM15 30h1v1H15zM17 30h1v1H17zM20 30h1v1H20zM23 30h1v1H23zM25 30h2v1H25zM28 30h2v1H28zM31 30h1v1H31zM33 30h1v1H33zM36 30h3v1H36zM40 30h1v1H40zM3 31h2v1H3zM8 31h2v1H8zM12 31h4v1H12zM18 31h3v1H18zM22 31h1v1H22zM26 31h3v1H26zM30 31h3v1H30zM34 31h4v1H34zM39 31h2v1H39zM0 32h5v1H0zM6 32h2v1H6zM9 32h3v1H9zM13 32h3v1H13zM23 32h1v1H23zM28 32h1v1H28zM32 32h6v1H32zM8 33h2v1H8zM11 33h1v1H11zM15 33h1v1H15zM17 33h1v1H17zM19 33h1v1H19zM23 33h3v1H23zM27 33h2v1H27zM30 33h3v1H30zM36 33h2v1H36zM39 33h2v1H39zM0 34h7v1H0zM8 34h1v1H8zM10 34h1v1H10zM13 34h4v1H13zM19 34h5v1H19zM27 34h3v1H27zM32 34h1v1H32zM34 34h1v1H34zM36 34h5v1H36zM0 35h1v1H0zM6 35h1v1H6zM9 35h2v1H9zM12 35h4v1H12zM17 35h1v1H17zM19 35h2v1H19zM22 35h1v1H22zM24 35h2v1H24zM28 35h1v1H28zM30 35h3v1H30zM36 35h2v1H36zM39 35h2v1H39zM0 36h1v1H0zM2 36h3v1H2zM6 36h1v1H6zM9 36h1v1H9zM11 36h4v1H11zM17 36h1v1H17zM20 36h3v1H20zM24 36h2v1H24zM27 36h11v1H27zM0 37h1v1H0zM2 37h3v1H2zM6 37h1v1H6zM9 37h2v1H9zM12 37h1v1H12zM16 37h2v1H16zM19 37h1v1H19zM22 37h4v1H22zM27 37h2v1H27zM31 37h1v1H31zM35 37h3v1H35zM39 37h1v1H39zM0 38h1v1H0zM2 38h3v1H2zM6 38h1v1H6zM8 38h1v1H8zM12 38h1v1H12zM17 38h1v1H17zM19 38h6v1H19zM27 38h1v1H27zM33 38h1v1H33zM36 38h1v1H36zM38 38h1v1H38zM40 38h1v1H40zM0 39h1v1H0zM6 39h1v1H6zM10 39h2v1H10zM14 39h3v1H14zM19 39h1v1H19zM24 39h1v1H24zM26 39h1v1H26zM28 39h1v1H28zM30 39h5v1H30zM37 39h1v1H37zM0 40h7v1H0zM8 40h1v1H8zM10 40h1v1H10zM19 40h1v1H19zM23 40h1v1H23zM28 40h1v1H28zM30 40h1v1H30zM32 40h1v1H32zM36 40h1v1H36zM40 40h1v1H40z"/></svg></div>
-        <div><strong>Am Computer?</strong><span>Scannt den Code mit der Handykamera,<br/>dann landet Namore direkt dort.</span></div>
-      </div>
+      <p class="hero-free">Verbinden mit einem Code wie <span class="kc">Y</span><span class="kc">N</span><span class="kc">0</span><span class="kc">0</span><span class="kc">3</span><span class="kc">H</span> · ohne Account · kostenlos starten</p>
     </div>
 
     <div class="hero-visual">
@@ -1044,25 +1056,14 @@
   </div>
   <p class="sr-only">Jeder swipt privat auf dem eigenen Handy. Wenn ihr beide denselben Namen liebt, zeigt Namore euch das Match.</p>
     </div>
-
-    <div class="hero-after">
-      <p class="hero-deleted">Namore ist gebaut, um gelöscht zu werden.<br/>Sobald der Name feststeht, braucht ihr uns nicht mehr.</p>
-      <div class="hero-meta">
-        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 3 6v6c0 5 4 9 9 10 5-1 9-5 9-10V6l-9-4z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg> 18.000+ Namen</span>
-        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" stroke-width="1.5" fill="none"/></svg> English · Deutsch · Español · Français</span>
-        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Werbefrei. Immer.</span>
-        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 12h3l3-7 4 14 3-7h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg> Kein Account nötig</span>
-      </div>
-    </div>
-  </div>
+</div>
 </header>
 
 <!-- NEW IN NAMORE -->
 <section id="new" class="new">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Neu in Namore</div>
-      <h2>Drei Neuheiten für<br/>euren nächsten <em>Namensabend</em>.</h2>
+      <h2>Neu in der App</h2>
       <p class="section-sub">Schon in der App, auf iPhone und Android. Alle drei könnt ihr kostenlos ausprobieren.</p>
     </div>
     <div class="new-rail">
@@ -1074,7 +1075,7 @@
           </div></div>
         </div>
         <div class="new-kick">Für dich</div>
-        <h3>Zehn Namen am Tag, passend zu <em>deinem</em> Geschmack.</h3>
+        <h3>Zehn Namen am Tag, passend zu deinem Geschmack</h3>
         <p>Bei jedem Vorschlag steht, warum er da ist, etwa „Weil du Leo liebst“. Im Vollbild durchwischen und doppelt tippen, wenn’s passt.</p>
         <div class="new-tag">Ein Set gratis · mit Unlimited jeden Morgen ein neues</div>
       </article>
@@ -1086,7 +1087,7 @@
           <div class="theme-switch" aria-hidden="true">Illustrierte Hintergründe <span class="sw"><i class="nx-track"></i><b class="nx-knob"></b></span></div>
         </div>
         <div class="new-kick">Karten-Themes</div>
-        <h3>Macht das Deck zu <em>eurem</em>.</h3>
+        <h3>Macht das Deck zu eurem</h3>
         <p>105 sanfte Illustrationen, eigens für Namore gezeichnet, eine hinter jeder Namenskarte. In den Einstellungen einschalten oder lieber schlicht lassen.</p>
         <div class="new-tag">Kostenlos · in den Einstellungen an und aus</div>
       </article>
@@ -1098,7 +1099,7 @@
           </div></div>
         </div>
         <div class="new-kick">Eigene Namen</div>
-        <h3>Ihr habt schon einen Namen im Kopf? <em>Rein damit.</em></h3>
+        <h3>Ihr habt schon einen Namen im Kopf? Rein damit</h3>
         <p>Tippt einfach einen Namen ein, auch einen, den wir noch nicht kennen. Er taucht früh im Deck deines Partners auf, und niemand sieht, von wem er kommt. Entschieden wird trotzdem privat.</p>
         <div class="new-tag">3 am Tag gratis · mit Unlimited so viele ihr wollt</div>
       </article>
@@ -1123,7 +1124,7 @@
         <div class="lr-count" aria-hidden="true">100+ Bewertungen</div>
         <div class="lr-split" aria-hidden="true">App Store 4,6 · Google Play 4,9</div>
       </div>
-      <h2>Von Eltern <em>geliebt</em>.</h2>
+      <h2>Was Eltern sagen</h2>
     </div>
   </div>
   <div class="loved-marquee" role="region" aria-label="Bewertungen von Eltern" tabindex="0">
@@ -1256,8 +1257,7 @@
 <section id="how" class="how">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">So funktioniert’s</div>
-      <h2>Getrennt wählen.<br/>Nur die <em>Schnittmenge</em> sehen.</h2>
+      <h2>Getrennt wählen,<br/>nur die Schnittmenge sehen</h2>
       <p class="section-sub">Keine Listen vergleichen. Keinen Favoriten verteidigen, bevor der andere sich eine eigene Meinung gebildet hat. Gemeinsame Namen erscheinen für euch beide.</p>
     </div>
 
@@ -1277,7 +1277,7 @@
       <div class="how-step">
         <div class="how-step-num">02</div>
         <h3>Privat auswählen</h3>
-        <p>Gefällt mir oder weiter — jeder auf dem eigenen Handy. Der andere sieht keine einzelne Wahl, sodass ihr euch nicht gegenseitig beeinflusst.</p>
+        <p>Gefällt mir oder weiter, jeder auf dem eigenen Handy. Der andere sieht keine einzelne Wahl, sodass ihr euch nicht gegenseitig beeinflusst.</p>
         <div class="how-phone">
           <div class="phone-embed">
             <div class="phone-embed-inner" data-screen="swipe">
@@ -1318,8 +1318,7 @@
 <section id="feature">
   <div class="wrap unique-grid">
     <div>
-      <div class="kicker">Warum es sich anders anfühlt</div>
-      <h2>Deine Liste bleibt deine.<br/>Übereinstimmung spricht für sich.</h2>
+      <h2>Deine Liste bleibt deine</h2>
       <p class="section-sub">Ihr müsst keine langen Listen vergleichen und nicht über jedes Nein verhandeln. Jeder wählt ehrlich; Namore zeigt nur, was ihr bereits teilt.</p>
       <ul class="unique-list">
         <li>
@@ -1328,7 +1327,7 @@
           </div>
           <div>
             <strong>Matching mit verdeckten Stimmen</strong>
-            <span>Keiner sieht die einzelnen Entscheidungen des anderen. Nur Namen, die ihr beide gewählt habt, werden aufgedeckt — ohne Druck und ohne vorauseilende Zustimmung.</span>
+            <span>Keiner sieht die einzelnen Entscheidungen des anderen. Nur Namen, die ihr beide gewählt habt, werden aufgedeckt, ohne Druck und ohne vorauseilende Zustimmung.</span>
           </div>
         </li>
         <li>
@@ -1346,7 +1345,7 @@
           </div>
           <div>
             <strong>Kontext zu jedem Namen</strong>
-            <span>Bedeutung, Herkunft, Aussprache, Beliebtheit und Nachnamen-Check stehen direkt auf der Karte — genug Kontext für eine Wahl, ohne daraus ein Rechercheprojekt zu machen.</span>
+            <span>Bedeutung, Herkunft, Aussprache, Beliebtheit und Nachnamen-Check stehen direkt auf der Karte, genug Kontext für eine Wahl, ohne daraus ein Rechercheprojekt zu machen.</span>
           </div>
         </li>
         <li>
@@ -1389,82 +1388,11 @@
 </section>
 
 <!-- BENEFITS -->
-<section id="why">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Warum das funktioniert</div>
-      <h2>Zwei Meinungen.<br/>Ein ruhiger Ort.</h2>
-      <p class="section-sub">Einem Menschen einen Namen zu geben ist schwer genug – auch ohne Tabellen, Gruppenchats und spitze Kommentare am Frühstückstisch. Mit Namore fühlt sich der schwere Teil an wie ein Sonntagmorgen.</p>
-    </div>
-
-    <div class="benefits-grid">
-      <div class="benefit">
-        <div class="benefit-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" stroke="currentColor" stroke-width="1.6" fill="rgba(201,120,92,0.15)"/></svg>
-        </div>
-        <h3>Jeder für sich</h3>
-        <p>Keiner sieht, was der andere auswählt. Ihr swipet privat, ohne euch gegenseitig zu beeinflussen. Erst wenn ihr beide denselben Namen liebt, wird daraus ein Match.</p>
-      </div>
-      <div class="benefit">
-        <div class="benefit-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </div>
-        <h3>Für euch beide gemacht</h3>
-        <p>Eine Session, zwei Handys. Code teilen – und eure Decks bleiben von selbst synchron. Nichts zu verknüpfen, nichts einzurichten. Jeder Swipe kommt an, jedes Match erscheint sofort.</p>
-      </div>
-      <div class="benefit">
-        <div class="benefit-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2 3 6v6c0 5 4 9 9 10 5-1 9-5 9-10V6l-9-4z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
-        </div>
-        <h3>Wirklich privat</h3>
-        <p>Kein Account. Keine E-Mail. Kein Feed. Keine Werbung. Nur ihr beide und ein Code aus sechs Buchstaben. Eure Session gehört euch – und verschwindet, wenn ihr fertig seid. Der Name eures Kindes ist kein Trainingsmaterial.</p>
-      </div>
-      <div class="benefit">
-        <div class="benefit-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 20V10m6 10V4m6 16v-7m6 7V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </div>
-        <h3>Echter Kontext statt bloßer Listen</h3>
-        <p>Zu jedem Namen gibt’s Bedeutung, Herkunft, Aussprache, Spitznamen und eine Einordnung, wohin der Name gerade geht. Entscheidet mit Substanz, nicht nur nach Bauchgefühl.</p>
-      </div>
-      <div class="benefit">
-        <div class="benefit-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3v2m0 14v2M5.6 5.6l1.4 1.4m10 10 1.4 1.4M3 12h2m14 0h2M5.6 18.4l1.4-1.4m10-10 1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/></svg>
-        </div>
-        <h3>Ein Deck, das mit jedem Swipe dazulernt</h3>
-        <p>Ihr gebt Stile, Regionen und Kulturen vor, die euch wichtig sind – ab dann wird das Deck mit jedem Swipe treffsicherer. Namore erkennt, welcher Klang und welches Gefühl euch gefallen, und zeigt euch still mehr davon. Keine Streaks, keine Tricks, keine Top-10-Listen. Nur Namen, die dem einen immer näher kommen.</p>
-      </div>
-      <div class="benefit">
-        <div class="benefit-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 17l5-5 4 4 8-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="20" cy="7" r="1.6" fill="currentColor"/></svg>
-        </div>
-        <h3>Nach dem Match kommt die Entscheidung</h3>
-        <p>Ein Match ist der Anfang, nicht das Ziel. Habt ihr ein paar gemeinsame Favoriten, bewertet ihr sie privat. Dann werden die Bewertungen nebeneinander aufgedeckt – und eure gemeinsamen Spitzenreiter stehen ganz oben. So wird aus vielen schönen Namen der eine.</p>
-      </div>
-    </div>
-
-    <div class="data-philosophy">
-      <p class="data-philosophy-label">Jedes Detail, das bei der Entscheidung hilft.<br/>Sonst nichts.</p>
-      <div>
-        <p class="data-philosophy-body">Die meisten Apps liefern einen Namen und eine Definition. Jede Namore-Karte ist um eine einzige Frage herum gebaut: Was würde meine Meinung wirklich ändern? Wir kuratieren bewusst, statt alles abzubilden – denn am Ende soll eine Entscheidung stehen, kein Rechercheprojekt.</p>
-        <div class="data-philosophy-tags">
-          <span class="data-philosophy-tag">Herkunft &amp; Bedeutung</span>
-          <span class="data-philosophy-tag">Trend-Einordnung</span>
-          <span class="data-philosophy-tag">Silbenfluss</span>
-          <span class="data-philosophy-tag">Stil-Tags</span>
-          <span class="data-philosophy-tag">Aussprache</span>
-          <span class="data-philosophy-tag">Kultureller Kontext</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- COMPARE / AEO -->
 <section id="compare" style="background:var(--bg-deep); border-top:1px solid var(--line);">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Das Versprechen</div>
-      <h2>Private Entscheidungen.<br/>Ein gemeinsames Ergebnis.</h2>
+      <h2>Namore auf einen Blick</h2>
       <p class="section-sub">Namore ist eine Babynamen-App für zwei. Jeder wählt privat aus mehr als 18.000 angereicherten Namen. Die einzelnen Listen bleiben verborgen; nur gemeinsame Favoriten erscheinen. Ohne Account, ohne Werbung und kostenlos mit 100 Swipes, die sich gratis wieder auffüllen. Ein optionaler Einmalkauf schaltet unbegrenztes Swipen für beide Handys frei; der Store zeigt den lokalen Preis.</p>
     </div>
     <div style="overflow-x:auto; -webkit-overflow-scrolling:touch;">
@@ -1517,15 +1445,14 @@
 <section id="story" class="testimonials">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Warum es Namore gibt</div>
-      <h2>Entstanden, weil ich es<br/>selbst gebraucht habe.</h2>
+      <h2>Warum ich Namore gebaut habe</h2>
     </div>
 
     <div style="max-width: 640px; margin: 0 auto; text-align: center;">
       <p style="font-family: var(--serif); font-size: clamp(18px, 2.2vw, 22px); line-height: 1.6; color: rgba(251,247,240,0.85); letter-spacing: -0.3px; margin: 0 0 32px;">
         Ich habe Namore gebaut, damit das nächste Paar es leichter hat. Keine Listen, kein Feilschen, keiner redet dem anderen einen Namen aus, bevor man ihn überhaupt auf sich wirken lassen konnte. Nur zwei Menschen, die privat swipen – und entdecken, wo sie sich längst einig sind.
       </p>
-      <p style="font-family: var(--mono); font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--rose);">Julian, Gründer</p>
+      <p class="founder-sig">Julian, Gründer</p><p class="founder-deleted">Gebaut, um gelöscht zu werden. Sobald der Name feststeht, braucht ihr uns nicht mehr.</p>
     </div>
   </div>
 </section>
@@ -1534,8 +1461,7 @@
 <section id="price" class="pricing">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Preis</div>
-      <h2>Kostenlos.<br/>Und zwar <em>wirklich</em>.</h2>
+      <h2>Kostenlos starten,<br/>einmal zahlen für beide</h2>
       <p class="section-sub">100 Swipes für jeden Partner, die sich gratis wieder auffüllen. Ohne Werbung, ohne Testzeitraum. Wenn ihr mehr möchtet, schaltet ein Einmalkauf Unlimited für beide Handys frei; der Store zeigt euch vorher den lokalen Preis.</p>
     </div>
 
@@ -1587,8 +1513,7 @@
 <section class="faq">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Fragen</div>
-      <h2>Bevor ihr loslegt.</h2>
+      <h2>Fragen</h2>
     </div>
     <div class="faq-grid">
       <div class="faq-item open">
@@ -1633,13 +1558,8 @@
 
 <!-- FINAL CTA -->
 <section class="final">
-  <svg class="final-rings" width="700" height="500" viewBox="0 0 700 500" fill="none">
-    <circle cx="290" cy="250" r="220" stroke="var(--terra)" stroke-width="1" opacity="0.22"/>
-    <circle cx="410" cy="250" r="220" stroke="var(--ink)" stroke-width="1" opacity="0.12"/>
-  </svg>
   <div class="wrap">
-    <div class="kicker">Bereit?</div>
-    <h2>Findet den Namen,<br/>den ihr beide liebt.</h2>
+    <h2 id="get">Heute Abend auf zwei Handys starten</h2>
     <p>Kostenlos für iOS und Android. 100 Swipes pro Partner mit Gratis-Nachfüllung, ohne Werbung und ohne Account. Unlimited ist ein optionaler Einmalkauf zum lokalen Store-Preis.</p>
     <div class="hero-ctas hero-cta-row final-cta-row">
         <a href="https://apps.apple.com/de/app/id6766572995" class="btn-appstore cta-ios cta-os" data-track="app-store-cta" data-cta-location="home_final" data-cta-message="private_overlap" aria-label="Namore im App Store laden">
@@ -1650,9 +1570,12 @@
           <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.34a1.13 1.13 0 1 1 0-2.26 1.13 1.13 0 0 1 0 2.26zm-11.046 0a1.13 1.13 0 1 1 0-2.26 1.13 1.13 0 0 1 0 2.26zm11.452-6.02 2.254-3.9a.47.47 0 1 0-.813-.47l-2.28 3.95A14.06 14.06 0 0 0 12 7.5c-2.21 0-4.28.47-6.09 1.4l-2.28-3.95a.47.47 0 1 0-.813.47l2.254 3.9C2.094 11.04 0 13.92 0 17.25h24c0-3.33-2.094-6.21-4.071-7.93z"/></svg>
           <span class="ba-text"><small>Laden bei</small><b>Google Play</b></span>
         </a>
-        <a href="#how" class="btn btn-ghost btn-lg hero-ghost">So funktioniert’s</a>
       </div>
-      <p class="hero-alt"><a class="alt-ios" href="https://apps.apple.com/de/app/id6766572995" data-track="app-store-cta" data-cta-location="home_final_alt" data-cta-message="private_overlap">Auch im App Store</a><a class="alt-android" href="https://play.google.com/store/apps/details?id=com.julian.namore&hl=de&gl=DE" data-track="google-play-cta" data-cta-location="home_final_alt" data-cta-message="private_overlap">Auch bei Google Play</a></p>
+      <div class="hero-qr">
+        <div class="qr"><svg viewBox="0 0 41 41" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h7v1H0zM8 0h3v1H8zM14 0h2v1H14zM18 0h1v1H18zM21 0h2v1H21zM26 0h1v1H26zM30 0h1v1H30zM32 0h1v1H32zM34 0h7v1H34zM0 1h1v1H0zM6 1h1v1H6zM12 1h1v1H12zM15 1h1v1H15zM17 1h2v1H17zM24 1h3v1H24zM28 1h3v1H28zM34 1h1v1H34zM40 1h1v1H40zM0 2h1v1H0zM2 2h3v1H2zM6 2h1v1H6zM8 2h2v1H8zM12 2h5v1H12zM18 2h4v1H18zM23 2h2v1H23zM26 2h1v1H26zM29 2h1v1H29zM32 2h1v1H32zM34 2h1v1H34zM36 2h3v1H36zM40 2h1v1H40zM0 3h1v1H0zM2 3h3v1H2zM6 3h1v1H6zM10 3h1v1H10zM12 3h1v1H12zM15 3h2v1H15zM18 3h3v1H18zM24 3h1v1H24zM26 3h5v1H26zM34 3h1v1H34zM36 3h3v1H36zM40 3h1v1H40zM0 4h1v1H0zM2 4h3v1H2zM6 4h1v1H6zM10 4h3v1H10zM15 4h4v1H15zM23 4h1v1H23zM25 4h2v1H25zM29 4h2v1H29zM34 4h1v1H34zM36 4h3v1H36zM40 4h1v1H40zM0 5h1v1H0zM6 5h1v1H6zM8 5h4v1H8zM15 5h1v1H15zM18 5h1v1H18zM20 5h3v1H20zM28 5h3v1H28zM34 5h1v1H34zM40 5h1v1H40zM0 6h7v1H0zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h1v1H14zM16 6h1v1H16zM18 6h1v1H18zM20 6h1v1H20zM22 6h1v1H22zM24 6h1v1H24zM26 6h1v1H26zM28 6h1v1H28zM30 6h1v1H30zM32 6h1v1H32zM34 6h7v1H34zM11 7h3v1H11zM15 7h2v1H15zM20 7h1v1H20zM26 7h1v1H26zM28 7h1v1H28zM30 7h2v1H30zM0 8h1v1H0zM2 8h1v1H2zM6 8h2v1H6zM9 8h3v1H9zM13 8h1v1H13zM16 8h1v1H16zM19 8h2v1H19zM23 8h2v1H23zM27 8h2v1H27zM31 8h1v1H31zM35 8h1v1H35zM38 8h1v1H38zM40 8h1v1H40zM0 9h1v1H0zM2 9h1v1H2zM4 9h1v1H4zM10 9h1v1H10zM12 9h1v1H12zM19 9h3v1H19zM23 9h1v1H23zM27 9h2v1H27zM30 9h3v1H30zM34 9h2v1H34zM38 9h1v1H38zM40 9h1v1H40zM2 10h1v1H2zM6 10h3v1H6zM10 10h1v1H10zM14 10h4v1H14zM19 10h1v1H19zM23 10h1v1H23zM26 10h3v1H26zM30 10h2v1H30zM33 10h1v1H33zM36 10h3v1H36zM40 10h1v1H40zM4 11h2v1H4zM15 11h1v1H15zM19 11h2v1H19zM22 11h1v1H22zM24 11h1v1H24zM26 11h3v1H26zM30 11h6v1H30zM37 11h1v1H37zM39 11h2v1H39zM2 12h3v1H2zM6 12h6v1H6zM14 12h1v1H14zM23 12h2v1H23zM34 12h1v1H34zM3 13h1v1H3zM8 13h4v1H8zM14 13h2v1H14zM17 13h1v1H17zM21 13h2v1H21zM24 13h1v1H24zM32 13h4v1H32zM37 13h1v1H37zM40 13h1v1H40zM2 14h5v1H2zM8 14h1v1H8zM10 14h2v1H10zM13 14h2v1H13zM16 14h1v1H16zM19 14h1v1H19zM21 14h2v1H21zM24 14h1v1H24zM26 14h2v1H26zM31 14h4v1H31zM38 14h1v1H38zM40 14h1v1H40zM0 15h5v1H0zM7 15h1v1H7zM11 15h3v1H11zM15 15h2v1H15zM18 15h1v1H18zM22 15h3v1H22zM26 15h1v1H26zM33 15h5v1H33zM39 15h1v1H39zM1 16h1v1H1zM3 16h2v1H3zM6 16h3v1H6zM11 16h1v1H11zM15 16h2v1H15zM19 16h2v1H19zM24 16h1v1H24zM27 16h1v1H27zM31 16h1v1H31zM33 16h2v1H33zM0 17h1v1H0zM2 17h1v1H2zM7 17h1v1H7zM9 17h5v1H9zM19 17h3v1H19zM23 17h2v1H23zM28 17h1v1H28zM30 17h6v1H30zM37 17h1v1H37zM39 17h2v1H39zM0 18h1v1H0zM2 18h1v1H2zM6 18h1v1H6zM11 18h1v1H11zM13 18h1v1H13zM16 18h4v1H16zM23 18h5v1H23zM29 18h1v1H29zM31 18h1v1H31zM33 18h4v1H33zM38 18h1v1H38zM40 18h1v1H40zM0 19h1v1H0zM3 19h2v1H3zM9 19h3v1H9zM13 19h2v1H13zM18 19h1v1H18zM20 19h2v1H20zM26 19h1v1H26zM28 19h1v1H28zM33 19h2v1H33zM37 19h1v1H37zM39 19h2v1H39zM0 20h3v1H0zM5 20h4v1H5zM10 20h9v1H10zM21 20h1v1H21zM23 20h1v1H23zM25 20h2v1H25zM28 20h1v1H28zM31 20h1v1H31zM34 20h2v1H34zM37 20h1v1H37zM3 21h2v1H3zM8 21h1v1H8zM10 21h1v1H10zM12 21h2v1H12zM15 21h2v1H15zM18 21h3v1H18zM23 21h6v1H23zM31 21h2v1H31zM34 21h2v1H34zM37 21h1v1H37zM40 21h1v1H40zM2 22h1v1H2zM4 22h1v1H4zM6 22h2v1H6zM9 22h1v1H9zM11 22h2v1H11zM14 22h1v1H14zM17 22h1v1H17zM19 22h5v1H19zM25 22h1v1H25zM27 22h2v1H27zM31 22h1v1H31zM37 22h2v1H37zM40 22h1v1H40zM0 23h2v1H0zM3 23h2v1H3zM12 23h3v1H12zM18 23h3v1H18zM22 23h3v1H22zM26 23h1v1H26zM28 23h1v1H28zM30 23h1v1H30zM32 23h2v1H32zM37 23h1v1H37zM39 23h2v1H39zM0 24h1v1H0zM3 24h2v1H3zM6 24h1v1H6zM8 24h2v1H8zM11 24h2v1H11zM15 24h2v1H15zM18 24h3v1H18zM24 24h1v1H24zM27 24h2v1H27zM31 24h4v1H31zM37 24h1v1H37zM39 24h1v1H39zM1 25h3v1H1zM9 25h3v1H9zM17 25h1v1H17zM19 25h1v1H19zM22 25h4v1H22zM27 25h2v1H27zM30 25h2v1H30zM33 25h3v1H33zM37 25h1v1H37zM39 25h1v1H39zM1 26h1v1H1zM6 26h1v1H6zM9 26h3v1H9zM13 26h2v1H13zM16 26h2v1H16zM19 26h6v1H19zM26 26h4v1H26zM31 26h1v1H31zM34 26h1v1H34zM36 26h3v1H36zM40 26h1v1H40zM0 27h1v1H0zM3 27h1v1H3zM8 27h3v1H8zM13 27h1v1H13zM18 27h1v1H18zM22 27h2v1H22zM26 27h3v1H26zM30 27h3v1H30zM36 27h2v1H36zM39 27h1v1H39zM0 28h1v1H0zM3 28h2v1H3zM6 28h1v1H6zM8 28h4v1H8zM13 28h1v1H13zM15 28h3v1H15zM19 28h2v1H19zM23 28h1v1H23zM28 28h1v1H28zM30 28h1v1H30zM34 28h1v1H34zM36 28h1v1H36zM40 28h1v1H40zM2 29h1v1H2zM4 29h2v1H4zM8 29h3v1H8zM13 29h6v1H13zM20 29h1v1H20zM22 29h1v1H22zM26 29h1v1H26zM28 29h1v1H28zM30 29h3v1H30zM34 29h2v1H34zM37 29h1v1H37zM40 29h1v1H40zM0 30h9v1H0zM10 30h1v1H10zM13 30h1v1H13zM15 30h1v1H15zM17 30h1v1H17zM20 30h1v1H20zM23 30h1v1H23zM25 30h2v1H25zM28 30h2v1H28zM31 30h1v1H31zM33 30h1v1H33zM36 30h3v1H36zM40 30h1v1H40zM3 31h2v1H3zM8 31h2v1H8zM12 31h4v1H12zM18 31h3v1H18zM22 31h1v1H22zM26 31h3v1H26zM30 31h3v1H30zM34 31h4v1H34zM39 31h2v1H39zM0 32h5v1H0zM6 32h2v1H6zM9 32h3v1H9zM13 32h3v1H13zM23 32h1v1H23zM28 32h1v1H28zM32 32h6v1H32zM8 33h2v1H8zM11 33h1v1H11zM15 33h1v1H15zM17 33h1v1H17zM19 33h1v1H19zM23 33h3v1H23zM27 33h2v1H27zM30 33h3v1H30zM36 33h2v1H36zM39 33h2v1H39zM0 34h7v1H0zM8 34h1v1H8zM10 34h1v1H10zM13 34h4v1H13zM19 34h5v1H19zM27 34h3v1H27zM32 34h1v1H32zM34 34h1v1H34zM36 34h5v1H36zM0 35h1v1H0zM6 35h1v1H6zM9 35h2v1H9zM12 35h4v1H12zM17 35h1v1H17zM19 35h2v1H19zM22 35h1v1H22zM24 35h2v1H24zM28 35h1v1H28zM30 35h3v1H30zM36 35h2v1H36zM39 35h2v1H39zM0 36h1v1H0zM2 36h3v1H2zM6 36h1v1H6zM9 36h1v1H9zM11 36h4v1H11zM17 36h1v1H17zM20 36h3v1H20zM24 36h2v1H24zM27 36h11v1H27zM0 37h1v1H0zM2 37h3v1H2zM6 37h1v1H6zM9 37h2v1H9zM12 37h1v1H12zM16 37h2v1H16zM19 37h1v1H19zM22 37h4v1H22zM27 37h2v1H27zM31 37h1v1H31zM35 37h3v1H35zM39 37h1v1H39zM0 38h1v1H0zM2 38h3v1H2zM6 38h1v1H6zM8 38h1v1H8zM12 38h1v1H12zM17 38h1v1H17zM19 38h6v1H19zM27 38h1v1H27zM33 38h1v1H33zM36 38h1v1H36zM38 38h1v1H38zM40 38h1v1H40zM0 39h1v1H0zM6 39h1v1H6zM10 39h2v1H10zM14 39h3v1H14zM19 39h1v1H19zM24 39h1v1H24zM26 39h1v1H26zM28 39h1v1H28zM30 39h5v1H30zM37 39h1v1H37zM0 40h7v1H0zM8 40h1v1H8zM10 40h1v1H10zM19 40h1v1H19zM23 40h1v1H23zM28 40h1v1H28zM30 40h1v1H30zM32 40h1v1H32zM36 40h1v1H36zM40 40h1v1H40z"/></svg></div>
+        <div><strong>Am Computer?</strong><span>Scannt den Code mit der Handykamera,<br/>dann landet Namore direkt dort.</span></div>
+      </div>
+<p class="hero-alt"><a class="alt-ios" href="https://apps.apple.com/de/app/id6766572995" data-track="app-store-cta" data-cta-location="home_final_alt" data-cta-message="private_overlap">Auch im App Store</a><a class="alt-android" href="https://play.google.com/store/apps/details?id=com.julian.namore&hl=de&gl=DE" data-track="google-play-cta" data-cta-location="home_final_alt" data-cta-message="private_overlap">Auch bei Google Play</a></p>
   </div>
 </section>
 
@@ -1670,7 +1593,7 @@
       <div class="footer-col">
         <h5>Produkt</h5>
         <a href="#how">So funktioniert’s</a>
-        <a href="#why">Warum Namore</a>
+        <a href="#feature">Warum Namore</a>
         <a href="#price">Preis</a>
         <a href="/de/vornamen">Vornamen mit Bedeutung</a>
         <a href="/de/blog/beste-babynamen-apps">Babynamen-Apps im Vergleich</a>
@@ -1816,7 +1739,7 @@
   })();
 </script>
 <script>
-/* Namore landing — motion layer (2026-09 preview).
+/* Namore landing, motion layer (2026-09 preview).
    1) Scroll reveals for below-the-fold content (never hides what's already on screen).
    2) The hero duet: swaps names on each 6 s loop and pauses when off-screen. */
 (function () {
