@@ -903,6 +903,17 @@
   th { text-transform: none !important; letter-spacing: 0 !important; }
   .price-card::before { display: none; }
   th[style*="mono"] { font-family: var(--sans) !important; font-size: 13px !important; }
+  @media (min-width: 901px) {
+    .new-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .new-card { padding: 26px 20px 24px; }
+    .new-stage { margin: -6px -20px 20px; }
+    .new-phone.phone-embed { width: 200px; height: 433px; border-radius: 30px; }
+    .new-phone .phone-embed-inner { transform: scale(.5128); }
+    .new-card h3 { font-size: 22px; }
+  }
+  .new-phone img.nx-static { height: auto; object-fit: initial; }
+  .new-card.is-soon .phone-embed-inner { background: #FBF7F0; }
+  .new-tag-soon { color: var(--ink); border-color: rgba(42,38,34,.18); }
 </style>
 </head>
 <body data-screen-label="Landing Page">
@@ -1064,7 +1075,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Neu in der App</h2>
-      <p class="section-sub">Schon in der App, auf iPhone und Android. Alle drei könnt ihr kostenlos ausprobieren.</p>
+      <p class="section-sub">Drei schon kostenlos auf iPhone und Android, eins kommt bald</p>
     </div>
     <div class="new-rail">
       <article class="new-card">
@@ -1103,8 +1114,19 @@
         <p>Tippt einfach einen Namen ein, auch einen, den wir noch nicht kennen. Er taucht früh im Deck deines Partners auf, und niemand sieht, von wem er kommt. Entschieden wird trotzdem privat.</p>
         <div class="new-tag">3 am Tag gratis · mit Unlimited so viele ihr wollt</div>
       </article>
+    <article class="new-card is-soon">
+        <div class="new-stage">
+          <div class="new-phone phone-embed"><div class="phone-embed-inner">
+            <img class="nx-static" src="/screenshots/2026-09/pronounce.webp" alt="Eine Namore-Namenskarte für Luca mit Lautsprecher-Knopf neben der Aussprache" width="780" height="769" loading="lazy" decoding="async">
+          </div></div>
+        </div>
+        <div class="new-kick">Aussprache</div>
+        <h3>Hört, wie jeder Name klingt</h3>
+        <p>Tippt auf den Lautsprecher neben dem Namen und hört ihn ausgesprochen, damit ihr ihn beide gleich sagt.</p>
+        <div class="new-tag new-tag-soon">Bald verfügbar</div>
+      </article>
     </div>
-    <div class="new-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <div class="new-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
   </div>
 </section>
 
