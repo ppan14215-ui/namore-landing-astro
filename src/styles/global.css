@@ -929,3 +929,49 @@ q:lang(fr), .storefacts q:lang(fr) { quotes: "«\00A0" "\00A0»" "“" "”"; }
 .os-ios .nav-cta .store-android,
 .os-android .nav-cta .store-ios { display: none; }
 .os-ios .nav-cta .store-ios { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* ── Unslop pass (Dec 2026) ───────────────────────────────────────────────
+   Quiet chrome: no shouted uppercase labels, terra italic only where it
+   names the product idea, callouts without side stripes, capability list
+   instead of an equal card grid. The name card and swipe deck stay the
+   one rich moment on each page. */
+.page-eyebrow, .deck-eyebrow { display: none; }
+.section-label, .meta, .related-meta, .post-kicker, .cmp th, .storefacts dt, .sf-details > summary {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.section-label, .cmp th, .storefacts dt { font-family: var(--sans); font-size: 13px; }
+.post-kicker { font-family: var(--sans); font-size: 14px; color: var(--ink-3); }
+.trend-pill {
+  background: transparent !important;
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  font-size: 12px;
+}
+h2 em, h3 em, .narrative h2 em, .cta h2 em { font-style: normal; color: inherit; }
+.post-caveat {
+  background: transparent;
+  border-left: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 16px 0 0;
+}
+.cmp tr.is-ours { background: rgba(42, 38, 34, 0.035); }
+.cmp tr.is-ours td:first-child { box-shadow: none; font-weight: 500; }
+.why-grid { display: block; border-top: 1px solid var(--line); }
+@media (min-width: 700px) { .why-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
+.why-item, .why-item.is-distinct {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 1rem 0;
+}
+.disclosure {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
