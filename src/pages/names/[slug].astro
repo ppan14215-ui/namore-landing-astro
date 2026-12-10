@@ -1,6 +1,6 @@
 ---
 /**
- * /names/[slug] — one static HTML page per name in the Supabase `names`
+ * /names/[slug], one static HTML page per name in the Supabase `names`
  * table. 15K+ pages total (English-only v1).
  *
  * Build flow:
@@ -54,13 +54,13 @@ const { row, related, hasOriginHub } = Astro.props as PageProps;
 const slug = nameToSlug(row.name);
 const canonical = `https://www.namore.app/names/${slug}`;
 
-// "Up" links to the hub pages — gives each name page a path back to the
+// "Up" links to the hub pages, gives each name page a path back to the
 // browse hubs so the internal-link graph is bidirectional (hubs link down,
 // names link up). This is what turns thousands of orphan pages into a crawlable set.
 const initial = nameInitial(row.name);
 const hasLetterHub = /[A-Z]/.test(initial);
 
-// Install CTA URL — tagged with UTMs so when the click event fires in
+// Install CTA URL, tagged with UTMs so when the click event fires in
 // PostHog (via analytics.js's click handler on apps.apple.com/app/id…
 // links), the params land in the event properties and we can attribute
 // install funnel traffic back to the specific name page that drove it.
@@ -73,7 +73,7 @@ const hasLetterHub = /[A-Z]/.test(initial);
 const appStoreUrl = `https://apps.apple.com/app/id6766572995?utm_source=names_page&utm_medium=organic&utm_campaign=programmatic_seo&utm_content=${slug}`;
 const googlePlayUrl = `https://play.google.com/store/apps/details?id=com.julian.namore&utm_source=names_page&utm_medium=organic&utm_campaign=programmatic_seo&utm_content=${slug}`;
 
-// SEO title — searchers type "<name> meaning", so the meaning goes up
+// SEO title, searchers type "<name> meaning", so the meaning goes up
 // front (GSC 6 Dec 2026: name pages rank ~7-10 with 0.1-0.5% CTR under
 // the old generic "— meaning, origin and popularity" title). Longest
 // variant that fits Google's ~60 char SERP width wins.
@@ -88,7 +88,7 @@ const titleCandidates = [
 ].filter(Boolean);
 const title = titleCandidates.find((t) => t.length <= 60) ?? titleCandidates[titleCandidates.length - 1];
 
-// Meta description — leads with the meaning as a full sentence.
+// Meta description, leads with the meaning as a full sentence.
 // Pattern: '<Name> means "<meaning>". <Origin> girl name: pronunciation,
 // nicknames, popularity by year and similar names.'
 const descParts: string[] = [];
@@ -98,11 +98,11 @@ descParts.push(`${row.origin ? `${row.origin} ` : ''}${genderWord.toLowerCase()}
 const description = descParts.join(' ').slice(0, 160);
 
 // JSON-LD: a schema.org @graph combining a BreadcrumbList (rich-result
-// eligible — Google renders the Home > Baby Names > <Name> trail in the SERP)
+// eligible, Google renders the Home > Baby Names > <Name> trail in the SERP)
 // with a DefinedTerm describing the name as a glossary entry. BaseLayout
 // JSON.stringify()s whatever object it's handed, so a @graph slots in cleanly.
 // (Fixes an earlier bug where inLanguage was set to the ORIGIN, e.g.
-// "Germanic", which is not a language code — origin now rides on termCode.)
+// "Germanic", which is not a language code, origin now rides on termCode.)
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -122,7 +122,7 @@ const jsonLd = {
         name: 'Namore baby names',
         url: 'https://www.namore.app/names',
       },
-      description: row.meaning || row.meaning_short || `${row.name} — a ${row.origin ?? ''} name.`.trim(),
+      description: row.meaning || row.meaning_short || `${row.name}, a ${row.origin ?? ''} name.`.trim(),
       inLanguage: 'en',
       ...(row.origin ? { termCode: row.origin } : {}),
       url: canonical,
@@ -138,12 +138,12 @@ function describePopularity(name: NameRow): string | null {
   const first = name.popularity_history[0];
   const last = name.popularity_history[name.popularity_history.length - 1];
   if (last > first * 1.5) {
-    return `${name.name}'s popularity has grown sharply over the past five decades — from a relative score of ${first} in the 1970s to ${last} in the most recent decade tracked.`;
+    return `${row.name}'s popularity has grown sharply over the past five decades, from a relative score of ${first} in the 1970s to ${last} in the most recent decade tracked.`;
   }
   if (last < first * 0.7) {
-    return `${name.name} has been on a long arc of decline — peaking around the ${name.peak_decade ?? 'mid-century'} and tapering to a relative score of ${last} in recent years.`;
+    return `${row.name} has been on a long arc of decline, peaking around the ${name.peak_decade ?? 'mid-century'} and tapering to a relative score of ${last} in recent years.`;
   }
-  return `${name.name} has held a steady cultural position across the decades, with relative popularity scores ranging from ${Math.min(...name.popularity_history)} to ${Math.max(...name.popularity_history)} since the 1970s.`;
+  return `${row.name} has held a steady cultural position across the decades, with relative popularity scores ranging from ${Math.min(...name.popularity_history)} to ${Math.max(...name.popularity_history)} since the 1970s.`;
 }
 
 const popularityNarrative = describePopularity(row);
@@ -176,21 +176,21 @@ const relatedIntro = describeRelation(row, related);
 
     {row.longevity_read && (
       <section class="narrative" aria-label={`Longevity reading for ${row.name}`}>
-        <h2>How it <em>ages</em>.</h2>
+        <h2>How {row.name} ages</h2>
         <p>{row.longevity_read}</p>
       </section>
     )}
 
     {row.trend_context && (
       <section class="narrative" aria-label={`Trend context for ${row.name}`}>
-        <h2>The <em>cultural moment</em>.</h2>
+        <h2>Where {row.name} stands now</h2>
         <p>{row.trend_context}</p>
       </section>
     )}
 
     {popularityNarrative && (
       <section class="narrative" aria-label={`Popularity history for ${row.name}`}>
-        <h2>Popularity, <em>over time</em>.</h2>
+        <h2>Popularity over time</h2>
         <p>{popularityNarrative}</p>
         {row.peak_count && (
           <p>
@@ -232,7 +232,7 @@ const relatedIntro = describeRelation(row, related);
     </nav>
 
     <aside class="cta" aria-label="Install Namore">
-      <h2>Reveal the <em>overlap</em>.</h2>
+      <h2>Swipe {row.name} with your partner</h2>
       <p>
         Choose separately on your own phones. Your lists stay private, only the
         names you both picked appear, and the final round helps you decide.
@@ -240,7 +240,6 @@ const relatedIntro = describeRelation(row, related);
       <div class="cta-buttons">
         <a class="btn btn-ink btn-lg" href={appStoreUrl} data-cta-location="name_page_bottom" data-cta-message="private_overlap">Get for iPhone</a>
         <a class="btn btn-ink btn-lg" href={googlePlayUrl} data-cta-location="name_page_bottom" data-cta-message="private_overlap">Get for Android</a>
-        <a class="btn btn-ghost btn-lg" href="https://www.namore.app/">Learn more</a>
       </div>
     </aside>
   </main>
@@ -271,7 +270,7 @@ const relatedIntro = describeRelation(row, related);
     .name-top :global(.deck-sub) { display: none; }
     .name-top :global(.phone) { width: 360px; margin-left: auto; margin-right: auto; }
   }
-  /* Up-links to the browse hubs. Mono, understated — a navigational footer
+  /* Up-links to the browse hubs. Mono, understated, a navigational footer
      to the name narrative, not a CTA. */
   .browse {
     margin: 2.5rem 0 0;
