@@ -120,7 +120,7 @@ export const FEATURES: Feature[] = [
     },
     en: {
       title: 'It does not stop at the match',
-      body: 'Twelve mutual matches are not a decision. In the final round you each rate the mutual matches again, separately, and what comes out is an order rather than a list. That is where couples usually get stuck. We did not find a comparable stage between the two partners in the apps compared here; several do offer to narrow the match list together, or to let friends and family vote.',
+      body: 'Twelve matches are not a decision. In the final round you each rate your matches again, separately, and get an order instead of a list. We did not find this stage between the two partners in the apps compared here.',
     },
     es: {
       title: 'No termina en el match',
@@ -140,7 +140,7 @@ export const FEATURES: Feature[] = [
     },
     en: {
       title: 'One deck for both of you',
-      body: 'You swipe the same deck in the same order, built from the countries whose names you want. A name one of you likes reaches the other too, so matches come sooner. What your partner passes on still stays hidden.',
+      body: 'You both swipe the same deck in the same order, so matches come sooner. What your partner passes on stays hidden.',
     },
     es: {
       title: 'Un solo mazo para los dos',
@@ -160,7 +160,7 @@ export const FEATURES: Feature[] = [
     },
     en: {
       title: 'Names from your countries, with their real rank',
-      body: 'You pick which countries your names should come from, say the US and Italy. The order follows those countries’ official birth statistics, and every name shows its rank there. Filtering by trend, from rising to rare, is free; showing only the Top 100 or Top 500 comes with the one-time unlock.',
+      body: 'Pick the countries your names should come from. Every name shows its rank in their official birth statistics. Trend filters are free; Top 100 and Top 500 come with the one-time unlock.',
     },
     es: {
       title: 'Nombres de vuestros países, con su puesto real',
@@ -180,7 +180,7 @@ export const FEATURES: Feature[] = [
     },
     en: {
       title: 'No account, no e-mail',
-      body: 'One of you opens a session, the other joins with a six-letter code. It sounds minor, and it is usually the point where one partner quietly drops out: someone who has to register first often does not bother on the sofa at night.',
+      body: 'One of you opens a session, the other joins with a six-letter code. Nobody has to register.',
     },
     es: {
       title: 'Sin cuenta y sin correo',
@@ -200,7 +200,7 @@ export const FEATURES: Feature[] = [
     },
     en: {
       title: 'No ads, not even on the free tier',
-      body: 'The free version shows no advertising at all. Instead you get 100 swipes per partner per 24 hours. Most of the other apps here fund their free tier with ads. BabyName even sells removing them as a $0.99 purchase.',
+      body: 'The free version shows no ads. Instead you get 100 swipes per partner per 24 hours.',
     },
     es: {
       title: 'Sin publicidad, tampoco en la versión gratuita',
@@ -220,7 +220,7 @@ export const FEATURES: Feature[] = [
     },
     en: {
       title: 'Every name carries more than a meaning',
-      body: 'All 18,000+ names come with meaning, origin, pronunciation, syllable count, style and vibe traits, real rank positions in several countries, a trend read and an assessment of whether the name lasts, written as a sentence, not a tag. Complete in English, German and Spanish. Nicknames exist for a little over half the names.',
+      body: 'All 18,000+ names come with meaning, origin, pronunciation, rank in several countries, a trend read and whether the name lasts, written out in English, German and Spanish.',
     },
     es: {
       title: 'Cada nombre lleva más que un significado',
@@ -239,8 +239,8 @@ export const FEATURES: Feature[] = [
       body: 'Jeder Swipe schärft die Auswahl: Stil, Klang, Herkunft, Silbenfluss. Das läuft über die gesamte Zeit, die ihr sucht, nicht nur über einen Abend: In echten Sitzungen sind das bis zu 17.000 Swipes, und die längste lief über drei Monate. Der Unterschied zu anderen Apps mit KI-Versprechen liegt nicht in der Technik, sondern darin, dass gelernt wird, ohne dass einer von euch die Stimmen des anderen sieht.',
     },
     en: {
-      title: 'The deck learns, from both of you, without exposing either',
-      body: 'Every swipe sharpens what comes next: style, sound, origin, syllable flow. It runs across the whole time you are searching, not one evening, real sessions reach 17,000 votes, and the longest ran for three months. The difference from other apps promising AI is not the technique, it is that the learning happens without either of you seeing the other’s votes.',
+      title: 'The deck learns from both of you',
+      body: 'Every swipe sharpens what comes next: style, sound, origin. It learns from both of you without either of you seeing the other’s votes.',
     },
     es: {
       title: 'El mazo aprende, de los dos, sin delatar a ninguno',
@@ -260,7 +260,7 @@ export const FEATURES: Feature[] = [
     },
     en: {
       title: 'For You: ten names a day, each with a reason',
-      body: 'Namore puts together ten names for you, each traced back to one you already love, for example “Because you loved Leo”. Swipe through them full screen and double-tap the ones that fit. Two of the ten are picked for the two of you together, and one is a deliberate stretch. The first set is free; with Unlimited a fresh set arrives every morning.',
+      body: 'Ten names a day, each traced back to one you already love, like “Because you loved Leo”. The first set is free; with Unlimited a fresh set arrives every morning.',
     },
     es: {
       title: 'Para ti: diez nombres al día, cada uno con su motivo',
@@ -280,7 +280,7 @@ export const FEATURES: Feature[] = [
     },
     en: {
       title: 'No name comes back',
-      body: 'Anything you have swiped away stays away, after a thousand swipes, after weeks. That sounds obvious and is not: it was the single bug that cost us the most work to get right.',
+      body: 'Anything you have swiped away stays away, even after a thousand swipes or weeks of searching.',
     },
     es: {
       title: 'Ningún nombre se repite',
@@ -299,8 +299,8 @@ export const FEATURES: Feature[] = [
       body: 'Ihr könnt nach Stil, Herkunft, Länge und Klang filtern, Favoriten mit einem Super-Like markieren und euch zu einem Match erklären lassen, warum er zu euch beiden passt.',
     },
     en: {
-      title: 'Filters, search, your own names, AI insight on a match',
-      body: 'Filter by style, origin, length and sound, search directly, add your own names so they appear in your partner’s deck, mark a favourite with a super like, and on a match get an explanation of why it fits you both.',
+      title: 'Filters, search and an explanation on a match',
+      body: 'Filter by style, origin, length and sound, search or add your own names, super-like favourites, and on a match see why it fits you both.',
     },
     es: {
       title: 'Filtros, búsqueda, vuestros nombres y contexto con IA',
@@ -320,7 +320,7 @@ export const FEATURES: Feature[] = [
     },
     en: {
       title: 'Search, and add your own names',
-      body: 'When a name occurs to you that was never in the deck, from a grandmother, a book, out of nowhere, you can search for it or add it yourself. It then appears early in your partner\u2019s deck, without showing who added it, and you only find out what they think when it matches. No asking, no "so… what do you reckon?" Three a day are free.',
+      body: 'Thought of a name that was never in the deck? Search for it or add it. It shows up in your partner’s deck without saying who added it. Three a day are free.',
     },
     es: {
       title: 'Buscar, y añadir vuestros propios nombres',
@@ -339,8 +339,8 @@ export const FEATURES: Feature[] = [
       body: 'Andere Apps bieten mehr Oberflächensprachen als wir, Kinder etwa 23. Bei uns sind dafür nicht nur die Knöpfe übersetzt: Bedeutung, Herkunft, Trend-Einordnung und die Einschätzung, ob ein Name Bestand hat, sind auf Deutsch, Englisch und Spanisch jeweils vollständig geschrieben. Alle 18.000+ Namen, dreimal. Kein englischer Datensatz mit deutscher Beschriftung.',
     },
     en: {
-      title: 'Three languages, of the content, not the buttons',
-      body: 'Other apps offer more interface languages than we do; Kinder lists 23. What we have instead is written material: meaning, origin, trend read and the assessment of whether a name lasts, complete in English, German and Spanish. All 18,000+ names, three times over, not an English dataset with translated labels.',
+      title: 'Three languages, fully written',
+      body: 'Meaning, origin, trend read and whether a name lasts are written out in English, German and Spanish for all 18,000+ names, not just translated buttons.',
     },
     es: {
       title: 'Tres idiomas, del contenido, no de los botones',
@@ -362,8 +362,8 @@ export const FEATURES: Feature[] = [
       body: 'Namen aussuchen ist etwas, das ihr abends auf dem Sofa macht, nicht am Schreibtisch. Also haben wir eine App gebaut, die sich danach anfühlt: eine Karte nach der anderen, ruhige Farben, große Typografie, nichts blinkt, nichts drängelt, keine Werbung dazwischen. Kein Formular, keine Trefferliste, kein Karussell aus Freischalt-Angeboten. Schaut euch die Bildschirmfotos im App Store an und entscheidet in zwei Minuten selbst.',
     },
     en: {
-      title: 'A modern interface, and that is not decoration',
-      body: 'Choosing a name is something you do on the sofa in the evening, not at a desk. So we built an app that feels like that: one card at a time, quiet colours, large type, nothing flashing, nothing nagging, no ads in between. No forms, no results list, no carousel of unlock offers. Look at the screenshots in the App Store and decide for yourself in two minutes.',
+      title: 'A calm, modern interface',
+      body: 'One card at a time, quiet colours, large type, nothing flashing, no ads in between. Look at the App Store screenshots and decide for yourself.',
     },
     es: {
       title: 'Diseño moderno, y no como adorno',
@@ -383,7 +383,7 @@ export const FEATURES: Feature[] = [
     },
     en: {
       title: 'Card themes, if you like',
-      body: '105 soft illustrations, drawn for Namore, can sit behind every name card. Switch them on or off in Settings, free. If you prefer plain cards, leave them off.',
+      body: '105 soft illustrations drawn for Namore can sit behind every name card. Switch them on or off in Settings, free.',
     },
     es: {
       title: 'Temas de tarjeta, si os apetece',
@@ -403,7 +403,7 @@ export const FEATURES: Feature[] = [
     },
     en: {
       title: 'One price, once, for both, and EU hosting',
-      body: 'A single purchase unlocks unlimited swiping, every filter and a fresh For You set each morning on both phones. No subscription, nothing recurring. The price is set per country, the store shows what applies to you before you buy. Hosted in Ireland, no data sold, no model trained on your swipes.',
+      body: 'One purchase unlocks unlimited swiping, every filter and a daily For You set on both phones. No subscription. The store shows your local price before you buy. Hosted in Ireland, no data sold.',
     },
     es: {
       title: 'Un precio, una vez, para los dos, y datos en la UE',

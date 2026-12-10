@@ -22,19 +22,19 @@ const campaign = 'app_for_couples';
 const faqs = [
   {
     q: 'What is the best baby name app for couples?',
-    a: 'Several apps are built for two people: Namore, Baby Name Together, Nameberry, Baby Name Genius, BabyCenter and NameHatch all match partners on mutual likes. The real differences are how you connect (account, email, code), whether the free tier carries ads, and what happens once you have a pile of matches. Namore connects with a six-letter code instead of an account, shows no ads, and adds a final round that turns matches into a ranked shortlist.',
+    a: 'Namore, Baby Name Together, Nameberry, Baby Name Genius, BabyCenter and NameHatch all match partners on mutual likes. They differ in how you connect, whether the free tier has ads, and what happens after the match. Namore uses a six-letter code instead of an account, shows no ads, and turns matches into a ranked shortlist.',
   },
   {
     q: 'How do couples match on baby names in an app?',
-    a: 'Both partners swipe through the same pool of names, each on their own phone. When you both like the same name, the app shows it as a match. In Namore neither of you sees the other one’s votes at any point before the match, so nobody anchors or vetoes anyone.',
+    a: 'You each swipe the same names on your own phone. When you both like one, it shows up as a match. In Namore neither of you sees the other one’s votes before that.',
   },
   {
     q: 'Can my partner see which names I rejected?',
-    a: 'It depends on the app, and most listings do not say. Baby Name Together’s listing states that each partner swipes privately on their own phone, and Nameberry says you see only the names you both love. Namore works the same way: your passes stay yours.',
+    a: 'Most listings do not say. Baby Name Together and Nameberry state that you only see shared likes. In Namore your passes stay yours.',
   },
   {
     q: 'What happens when we match on too many names?',
-    a: 'That is the normal case, and the point where a match list on its own stops helping. Twelve matches are not a decision. Namore adds a final round: you each rate the mutual matches again, separately, and out of that comes an order instead of a list. We did not find a comparable stage between the two partners in the apps compared here.',
+    a: 'That is normal. Namore adds a final round: you each rate your matches again, separately, and get an order instead of a list. We did not find this stage between partners in the apps compared here.',
   },
 ];
 
@@ -85,25 +85,17 @@ const jsonLd = {
     </header>
 
     <p class="post-standfirst">
-      Almost every baby name app does the same first job: show you lots of names with meanings and
-      origins. No couple fails at that part. Couples fail because knowing what your partner thinks
-      changes what you think, and because twelve shared favourites are still not a name.
-    </p>
-
-    <h2>The real problem is not a list</h2>
-    <p>
-      Whoever hears first that their partner loves a name rates it differently from then on.
-      Whoever gave in on the last suggestion is more likely to say no to the next one. A few weeks
-      in, you are no longer discussing names; you are keeping score. That is why "which app has
-      the most names" is the wrong question for couples.
+      Every baby name app shows you lots of names. Couples rarely get stuck there. They get stuck
+      because knowing what your partner thinks changes what you think, and because twelve shared
+      favourites are still not a name. So "which app has the most names" is the wrong question.
     </p>
 
     <h2>The four questions that count</h2>
     <ul>
-      <li><strong>Do you swipe separately?</strong> And does a name only appear once you both like it, or can you see where your partner stands along the way?</li>
-      <li><strong>How much setup does it take?</strong> If both of you have to register first, one of you often never gets started, in our experience.</li>
-      <li><strong>What happens after the match?</strong> Ask whether the app does anything at all once you have matches.</li>
-      <li><strong>What does it really cost?</strong> Subscription or one-time, with or without ads, and does a purchase cover one phone or both?</li>
+      <li><strong>Do you swipe separately?</strong> Or can you see where your partner stands along the way?</li>
+      <li><strong>How much setup does it take?</strong> If both of you have to register, one of you often never starts.</li>
+      <li><strong>What happens after the match?</strong> Most apps stop there.</li>
+      <li><strong>What does it cost?</strong> Subscription or one-time, ads or not, one phone or both.</li>
     </ul>
 
     <h2>What the vendors say about swiping together</h2>
@@ -127,9 +119,8 @@ const jsonLd = {
       </table>
     </div>
     <p class="post-caveat">
-      Worth noting openly: hidden-until-match voting is not unique to us. Baby Name Together and
-      Nameberry both state it in their own listings, quoted above. What we did not find in the
-      apps compared here is the stage after the match, and that is where the next section starts.
+      Hidden-until-match voting is not unique to us; Baby Name Together and Nameberry state it too.
+      What we did not find is a stage after the match.
     </p>
 
     <h2>How Namore handles it</h2>
@@ -142,7 +133,7 @@ const jsonLd = {
     <WhyNamore
       lang="en"
       heading="What helps when two people decide"
-      only={['decision-round', 'shared-deck', 'for-you', 'countries-top', 'design', 'no-account', 'search-add', 'no-repeats']}
+      only={['decision-round', 'shared-deck', 'no-account', 'search-add', 'no-repeats']}
     />
 
     <p class="post-caveat">
