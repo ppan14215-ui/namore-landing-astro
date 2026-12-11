@@ -13,8 +13,10 @@
 //     answer is { ok:false } and the page stays generic.
 //   - First word of each name only, letters only, max 20 chars.
 //   - The service-role key stays in this function. Nothing else leaves.
-// Any failure answers { ok:false } with status 200: the page then keeps its
-// generic text, so this endpoint can never break a join.
+// Any failure answers { ok:false, why } with status 200: the page then keeps
+// its generic text, so this endpoint can never break a join. `why` is a fixed
+// word for our own measurement (no_key, bad_code, http_401, not_found,
+// joined, error); it carries no data about the invite.
 
 const FALLBACK_URL = 'https://uonadiozmdtrrgicsvyu.supabase.co';
 // Placeholders the app stores when no real name was typed (inviteMessage.ts).
@@ -43,11 +45,11 @@ export function firstName(raw) {
 
 export async function onRequestGet({ request, env }) {
   const code = (new URL(request.url).searchParams.get('code') || '').toUpperCase();
-  if (!/^[A-Z0-9]{4,10}$/.test(code)) return json({ ok: false });
+  if (!/^[A-Z0-9]{4,10}$/.test(code)) return json({ ok: false, why: 'bad_code' });
 
   const base = env.SUPABASE_URL || FALLBACK_URL;
   const key = env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!key) return json({ ok: false });
+  if (!key) return json({ ok: false, why: 'no_key' });
   const headers = { apikey: key, Authorization: `Bearer ${key}` };
 
   try {
@@ -56,9 +58,10 @@ export async function onRequestGet({ request, env }) {
         '&select=id,partner_a_id,partner_b_id,partner_a_name,partner_b_name&limit=1',
       { headers },
     );
-    if (!sRes.ok) return json({ ok: false });
+    if (!sRes.ok) return json({ ok: false, why: 'http_' + sRes.status });
     const s = (await sRes.json())[0];
-    if (!s || !s.partner_a_id || s.partner_b_id) return json({ ok: false });
+    if (!s || !s.partner_a_id) return json({ ok: false, why: 'not_found' });
+    if (s.partner_b_id) return json({ ok: false, why: 'joined' });
 
     let likes = 0;
     const vRes = await fetch(
@@ -70,6 +73,6 @@ export async function onRequestGet({ request, env }) {
 
     return json({ ok: true, a: firstName(s.partner_a_name), b: firstName(s.partner_b_name), likes });
   } catch (e) {
-    return json({ ok: false });
+    return json({ ok: false, why: 'error' });
   }
 }
