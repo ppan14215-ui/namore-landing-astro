@@ -263,6 +263,63 @@
   body.no-deck .join-row .code-row{height:40px;}
   body.no-deck .bar-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.2px;}
 
+
+  /* ── Personal invite (2026-12-11) ───────────────────────────────────
+     When /api/join-info knows the invite, the page says who invited you and
+     how many names they already love — a count, never which names. The
+     visual mirrors the app's invite screen ("two places, one empty"): the
+     inviter's stack of loved names lies face down, your place is still empty.
+     Same 196px box as .nd-visual, so nothing below moves.
+     Storyboard (ms after the page is revealed):
+       0    headline + both places rise in (as before)
+       260  two more cards slide out from under the inviter's card: a stack
+       420  the count runs 0 → N (900ms, ease-out), then holds
+       1320 ink pill "How many will you both love?" fades up. Nothing loops. */
+  body.hold #intro, body.hold .nd-visual, body.hold .pv{opacity:0;}
+  #intro,.nd-visual,.pv{transition:opacity .28s cubic-bezier(.23,1,.32,1);}
+  .pv{display:none;position:relative;height:196px;margin:26px 0 8px;}
+  body.personal-count .pv{display:block;}
+  body.personal-count .nd-visual{display:none;}
+  .pv-card{position:absolute;top:10px;width:142px;height:164px;border-radius:20px;
+    padding:16px 16px 30px;display:flex;flex-direction:column;}
+  .pv-stack{left:50%;margin-left:-150px;}
+  .pv-back,.pv-top{background:var(--paper);border:1px solid var(--line);}
+  .pv-back{box-shadow:0 8px 18px rgba(var(--shadow-brown),0.08);}
+  .pv-back.b1{transform:rotate(-13deg) translate(-12px,4px);}
+  .pv-back.b2{transform:rotate(-1deg) translate(9px,-6px);}
+  .pv-top{transform:rotate(-7deg);box-shadow:0 22px 44px rgba(var(--shadow-brown),0.16);}
+  .pv-seat{left:50%;margin-left:8px;transform:rotate(6deg);
+    border:1.5px dashed rgba(42,38,34,0.26);background:rgba(251,247,240,0.45);}
+  .pv-who{padding-right:22px;font-family:var(--mono);font-size:9.5px;letter-spacing:1.3px;
+    text-transform:uppercase;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pv-num{font-family:var(--serif);font-size:58px;letter-spacing:-2px;line-height:.95;margin-top:auto;
+    color:var(--ink);font-variant-numeric:tabular-nums;}
+  .pv-num.long{font-size:40px;letter-spacing:-1.4px;}
+  .pv-seat .pv-num{color:rgba(42,38,34,0.22);}
+  .pv-cap{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--ink2);margin-top:6px;white-space:nowrap;}
+  .pv-seat .pv-cap{color:var(--ink3);}
+  .pv-heart{position:absolute;top:13px;right:14px;width:18px;height:18px;fill:var(--terra);}
+  .pv-seat .pv-heart{fill:none;stroke:rgba(42,38,34,0.28);stroke-width:1.6;stroke-dasharray:3 3;}
+  .pv-pill{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 15px 9px 12px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;
+    box-shadow:0 10px 24px rgba(31,27,23,.22);}
+  .pv-pill i{width:8px;height:8px;border-radius:50%;background:var(--terra);display:block;}
+  @media (prefers-reduced-motion:no-preference){
+    body.personal-count.go .pv-top{animation:nd-in-a .7s cubic-bezier(.23,1,.32,1) .08s both;}
+    body.personal-count.go .pv-seat{animation:nd-in-b .7s cubic-bezier(.23,1,.32,1) .16s both;}
+    body.personal-count.go .pv-back.b1{animation:pv-fan1 .6s cubic-bezier(.23,1,.32,1) .26s both;}
+    body.personal-count.go .pv-back.b2{animation:pv-fan2 .6s cubic-bezier(.23,1,.32,1) .32s both;}
+    body.personal-count.go .pv-pill{animation:pv-rise .45s cubic-bezier(.23,1,.32,1) 1.32s both;}
+  }
+  @keyframes pv-fan1{from{opacity:0;transform:rotate(-7deg);}to{opacity:1;transform:rotate(-13deg) translate(-12px,4px);}}
+  @keyframes pv-fan2{from{opacity:0;transform:rotate(-7deg);}to{opacity:1;transform:rotate(-1deg) translate(9px,-6px);}}
+  @keyframes pv-rise{from{opacity:0;transform:translateX(-50%) translateY(8px);}to{opacity:1;transform:translateX(-50%);}}
+  @media (max-width:360px){
+    .pv-card{width:126px;height:150px;} .pv-stack{margin-left:-134px;} .pv-num{font-size:50px;}
+    .pv-who{font-size:8.5px;letter-spacing:1px;} .pv-pill{font-size:9.5px;letter-spacing:.8px;}
+  }
   @media (prefers-reduced-motion:no-preference){
     body.no-deck .nd-card-a{animation:nd-in-a .7s cubic-bezier(.23,1,.32,1) .08s both;}
     body.no-deck .nd-card-b{animation:nd-in-b .7s cubic-bezier(.23,1,.32,1) .16s both;}
@@ -337,6 +394,13 @@
       <div class="nd-card nd-card-a"><svg class="nd-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.9-9.6-9.2C.7 8.4 2.3 4.8 5.7 4.1c2-.4 3.9.5 4.9 2.1l1.4 2.2 1.4-2.2c1-1.6 2.9-2.5 4.9-2.1 3.4.7 5 4.3 3.3 7.7C19.5 16.1 12 21 12 21z"/></svg><span class="nd-who" data-i18n="you">You</span><span class="nd-name">Clara</span><span class="nd-mean" data-i18n="claraMeaning">Clear, bright</span></div>
       <div class="nd-card nd-card-b"><svg class="nd-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.9-9.6-9.2C.7 8.4 2.3 4.8 5.7 4.1c2-.4 3.9.5 4.9 2.1l1.4 2.2 1.4-2.2c1-1.6 2.9-2.5 4.9-2.1 3.4.7 5 4.3 3.3 7.7C19.5 16.1 12 21 12 21z"/></svg><span class="nd-who" data-i18n="partner">Your partner</span><span class="nd-name">Clara</span><span class="nd-mean" data-i18n="claraMeaning">Clear, bright</span></div>
       <div class="nd-match"><i></i><span data-i18n="match">You both loved it</span></div>
+    </div>
+    <div class="pv" id="pv" role="img" aria-label="">
+      <div class="pv-card pv-stack pv-back b1"></div>
+      <div class="pv-card pv-stack pv-back b2"></div>
+      <div class="pv-card pv-stack pv-top"><svg class="pv-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.9-9.6-9.2C.7 8.4 2.3 4.8 5.7 4.1c2-.4 3.9.5 4.9 2.1l1.4 2.2 1.4-2.2c1-1.6 2.9-2.5 4.9-2.1 3.4.7 5 4.3 3.3 7.7C19.5 16.1 12 21 12 21z"/></svg><span class="pv-who" id="pv-who-a"></span><span class="pv-num" id="pv-num">0</span><span class="pv-cap" data-i18n="pLoved">names loved</span></div>
+      <div class="pv-card pv-seat"><svg class="pv-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.9-9.6-9.2C.7 8.4 2.3 4.8 5.7 4.1c2-.4 3.9.5 4.9 2.1l1.4 2.2 1.4-2.2c1-1.6 2.9-2.5 4.9-2.1 3.4.7 5 4.3 3.3 7.7C19.5 16.1 12 21 12 21z"/></svg><span class="pv-who" id="pv-who-b"></span><span class="pv-num">0</span><span class="pv-cap" data-i18n="pEmpty">your turn</span></div>
+      <div class="pv-pill"><i></i><span data-i18n="pPill">How many will you both love?</span></div>
     </div>
     <ol class="nd-steps">
       <li><span class="nd-n">01</span><div><h3 data-i18n="s1h">Get Namore</h3><p data-i18n="s1p">Free on iPhone and Android. The buttons are below.</p></div></li>
@@ -494,7 +558,8 @@
     })();
   }
   var STR={
-    en:{title:'Join your partner — Namore',
+    en:{pEyebrow:'{a} invited you',pEyebrowB:'{b}, {a} invited you',pH1a:'{a} already loves ',pH1aAnon:'Your partner already loves ',pH1em:'{n} names',pH1b:'',pNameH1a:'{a} started a ',pSub:'Which ones stays secret. Swipe on your own and you only see the names you both love.',pLoved:'names loved',pEmpty:'your turn',pPill:'How many will you both love?',pAlt:'{a} already loves {n} names. Your place is still empty.',
+      title:'Join your partner — Namore',
       eyebrow:"You've been invited",h1a:'Your partner started a ',h1em:'name list',h1b:'',
       sub:'Join them in Namore and find the names you both love.',
       you:'You',partner:'Your partner',claraMeaning:'Clear, bright',match:'You both loved it',
@@ -510,7 +575,8 @@
       hintAndroid:'Your code is filled in after installing.',
       hintDesktop:'Open this link on your phone to join.',
       noCode:'This link has no invite code. Ask your partner to send it again.'},
-    de:{title:'Mach mit deinem Partner mit — Namore',
+    de:{pEyebrow:'{a} hat dich eingeladen',pEyebrowB:'{b}, {a} hat dich eingeladen',pH1a:'{a} liebt schon ',pH1aAnon:'Dein Partner liebt schon ',pH1em:'{n} Namen',pH1b:'',pNameH1a:'{a} hat eine ',pSub:'Welche, bleibt geheim. Swipe selbst, dann seht ihr nur die Namen, die ihr beide liebt.',pLoved:'geliebte Namen',pEmpty:'du fehlst noch',pPill:'Wie viele liebt ihr beide?',pAlt:'{a} liebt schon {n} Namen. Dein Platz ist noch leer.',
+      title:'Mach mit deinem Partner mit — Namore',
       eyebrow:'Du wurdest eingeladen',h1a:'Dein Partner hat eine ',h1em:'Namensliste',h1b:' gestartet',
       sub:'Mach in Namore mit und findet die Namen, die ihr beide liebt.',
       you:'Du',partner:'Dein Partner',claraMeaning:'Klar, hell',match:'Ihr liebt ihn beide',
@@ -526,7 +592,8 @@
       hintAndroid:'Nach der Installation ist dein Code schon eingetragen.',
       hintDesktop:'Öffne diesen Link auf deinem Handy, um mitzumachen.',
       noCode:'In diesem Link fehlt der Einladungscode. Bitte deinen Partner, ihn noch mal zu schicken.'},
-    es:{title:'Únete a tu pareja — Namore',
+    es:{pEyebrow:'{a} te ha invitado',pEyebrowB:'{b}, {a} te ha invitado',pH1a:'A {a} ya le encantan ',pH1aAnon:'A tu pareja ya le encantan ',pH1em:'{n} nombres',pH1b:'',pNameH1a:'{a} ha empezado una ',pSub:'Cuáles, es secreto. Desliza por tu cuenta y solo veréis los nombres que os encantan a los dos.',pLoved:'nombres favoritos',pEmpty:'faltas tú',pPill:'¿Cuántos os gustarán a los dos?',pAlt:'A {a} ya le encantan {n} nombres. Tu sitio sigue vacío.',
+      title:'Únete a tu pareja — Namore',
       eyebrow:'Te han invitado',h1a:'Tu pareja ha empezado una ',h1em:'lista de nombres',h1b:'',
       sub:'Únete en Namore y encontrad los nombres que os encantan a los dos.',
       you:'Tú',partner:'Tu pareja',claraMeaning:'Clara, luminosa',match:'Os encantó a los dos',
@@ -542,7 +609,8 @@
       hintAndroid:'Tras instalarla, tu código ya estará puesto.',
       hintDesktop:'Abre este enlace en tu móvil para unirte.',
       noCode:'Este enlace no tiene código de invitación. Pide a tu pareja que te lo envíe otra vez.'},
-    fr:{title:'Rejoins ton/ta partenaire — Namore',
+    fr:{pEyebrow:'{a} t’a invité·e',pEyebrowB:'{b}, {a} t’a invité·e',pH1a:'{a} aime déjà ',pH1aAnon:'Ton/ta partenaire aime déjà ',pH1em:'{n} prénoms',pH1b:'',pNameH1a:'{a} a commencé une ',pSub:'Lesquels ? C’est secret. Swipe de ton côté : vous ne voyez que vos prénoms en commun.',pLoved:'prénoms aimés',pEmpty:'à ton tour',pPill:'Combien en aimerez-vous à deux ?',pAlt:'{a} aime déjà {n} prénoms. Ta place est encore vide.',
+      title:'Rejoins ton/ta partenaire — Namore',
       eyebrow:'Tu as été invité·e',h1a:'Ton/ta partenaire a commencé une ',h1em:'liste de prénoms',h1b:'',
       sub:'Rejoins-le/la sur Namore et trouvez les prénoms que vous aimez tous les deux.',
       you:'Toi',partner:'Ton/ta partenaire',claraMeaning:'Claire, lumineuse',match:'Vous l’avez aimé tous les deux',
@@ -827,7 +895,8 @@
         if(joinLink&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(joinLink).catch(function(){});}
         track('join_store_clicked',{store:x[1],source:x[2],copied:'link',
           platform:isAndroid?'android':(isIOS?'ios':'desktop'),
-          swiped:idx,liked:liked.length,code_present:!!code});
+          swiped:idx,liked:liked.length,code_present:!!code,
+          personal_arm:personal.arm,personal_mode:personal.mode});
       });
     });
 
@@ -855,13 +924,86 @@
      visitors who swiped the preview to the end joined 44% of the time vs
      84% for those who never swiped it; the deck read as the destination
      instead of the app. Kept in the file (render()) so it can come back. */
+
+  /* ── Personal invite (2026-12-11) ──────────────────────────────────
+     Half of all invite codes (stable per code, so a couple always sees the
+     same page) ask /api/join-info who invited them. The other half is the
+     control: the page as it was. Compare join_store_clicked and the app's
+     partner_joined_session by join_personal_arm.
+     The intro stays invisible for at most 800ms while the answer is on its
+     way; if it is late or fails, the generic page shows and never swaps. */
+  var PERSONAL_SHARE=0.5, PERSONAL_MIN_LIKES=3, personal={arm:'control',mode:'none'};
+  function codeBucket(c){var h=0;for(var i=0;i<c.length;i++)h=(h*31+c.charCodeAt(i))>>>0;return (h%100)/100;}
+  function fill(t,o){return t.replace('{a}',o.a||'').replace('{b}',o.b||'').replace('{n}',o.n==null?'':o.n);}
+  function setI18n(key,text){var n=document.querySelector('[data-i18n="'+key+'"]');if(n){n.textContent=text;n.removeAttribute('data-i18n');}}
+  function showPersonal(d){
+    var a=d.a, b=d.b, n=d.likes, count=n>=PERSONAL_MIN_LIKES;
+    if(!a&&!count) return 'none';
+    var who=a||T('partner');
+    setI18n('eyebrow',a?fill(T(b?'pEyebrowB':'pEyebrow'),{a:a,b:b}):T('eyebrow'));
+    if(count){
+      setI18n('h1a',a?fill(T('pH1a'),{a:a}):T('pH1aAnon'));
+      setI18n('h1em',fill(T('pH1em'),{n:n}));
+      setI18n('h1b',T('pH1b'));
+      setI18n('sub',T('pSub'));
+      document.getElementById('pv-who-a').textContent=who;
+      document.getElementById('pv-who-b').textContent=b||T('you');
+      document.getElementById('pv').setAttribute('aria-label',fill(T('pAlt'),{a:who,n:n}));
+      document.body.classList.add('personal-count');
+      var num=document.getElementById('pv-num');
+      if(n>=1000)num.classList.add('long');
+      var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+      if(still||!window.requestAnimationFrame){num.textContent=n;}
+      else{
+        var t0=null,DELAY=420,DUR=900;
+        var step=function(ts){
+          if(t0===null)t0=ts;
+          var k=Math.min(1,Math.max(0,(ts-t0-DELAY)/DUR));
+          num.textContent=Math.round(n*(1-Math.pow(1-k,3)));
+          if(k<1)requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+      return 'count';
+    }
+    setI18n('h1a',fill(T('pNameH1a'),{a:a}));
+    var cards=document.querySelectorAll('.nd-card .nd-who');
+    if(cards[1]){cards[1].textContent=a;cards[1].removeAttribute('data-i18n');}
+    if(b&&cards[0]){cards[0].textContent=b;cards[0].removeAttribute('data-i18n');}
+    return 'name';
+  }
+  function reveal(){
+    document.body.classList.remove('hold');document.body.classList.add('go');
+    try{ if(window.posthog&&window.posthog.register) window.posthog.register({join_personal_arm:personal.arm,join_personal_mode:personal.mode}); }catch(e){}
+    track('join_personal_resolved',{arm:personal.arm,mode:personal.mode,ms:personal.ms||0,
+      likes_bucket:personal.likes==null?null:(personal.likes>=50?'50+':personal.likes>=20?'20-49':personal.likes>=PERSONAL_MIN_LIKES?'3-19':'0-2'),
+      has_inviter_name:!!personal.a,has_partner_name:!!personal.b});
+  }
+  function startPersonal(){
+    if(!code||codeBucket(code)>=PERSONAL_SHARE||!window.fetch){reveal();return;}
+    personal.arm='personal';
+    var done=false,t0=Date.now();
+    document.body.classList.add('hold');
+    var timer=setTimeout(function(){if(!done){done=true;personal.mode='timeout';reveal();}},800);
+    fetch('/api/join-info?code='+encodeURIComponent(code),{credentials:'omit'})
+      .then(function(r){return r.ok?r.json():{ok:false};})
+      .then(function(d){
+        if(done)return; done=true; clearTimeout(timer); personal.ms=Date.now()-t0;
+        if(d&&d.ok){personal.a=d.a;personal.b=d.b;personal.likes=d.likes|0;
+          personal.mode=showPersonal({a:d.a,b:d.b,likes:d.likes|0});fitToBar();}
+        else personal.mode='unknown';
+        reveal();
+      })
+      .catch(function(){if(done)return;done=true;clearTimeout(timer);personal.mode='error';reveal();});
+  }
   document.body.classList.add('no-deck');
   deckEl.classList.add('hidden');
   actionsEl.classList.add('hidden');
   progressEl.classList.add('hidden');
   track('join_page_viewed',{code_present:!!code,
-    platform:isAndroid?'android':(isIOS?'ios':'desktop'),deck_size:0,variant:'no_deck',page_version:'i18n_2026-09-29',
+    platform:isAndroid?'android':(isIOS?'ios':'desktop'),deck_size:0,variant:'no_deck',page_version:'personal_2026-12-11',
     lang:LANG,lang_source:L.source});
+  startPersonal();
 })();
 </script>
 </body>
