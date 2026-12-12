@@ -1,0 +1,212 @@
+---
+/**
+ * /blog/how-to-agree-on-a-baby-name
+ *
+ * Added 2026-12-13 (SEO/GEO mandate). Answers the relationship cluster:
+ * "we can't agree on a baby name", "husband hates every name I like", "how to
+ * choose a baby name together", "how to narrow down a baby name list".
+ * SERP check 12 Dec (Firecrawl, US): Reddit, BabyCenter, SheKnows, Mumsnet,
+ * Quora, Bounty; advice is generic and none gives a repeatable method or a
+ * tool. This page gives one method in order and links the working ranker.
+ * No statistics on purpose: we have none we could verify.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AGREE_ALTERNATES, RANKER_PATHS } from '../../data/growth-alternates';
+
+const canonical = 'https://www.namore.app/blog/how-to-agree-on-a-baby-name';
+const utm = 'utm_source=blog&utm_medium=organic&utm_campaign=agree_guide';
+const appStore = `https://apps.apple.com/app/id6766572995?${utm}`;
+const play = `https://play.google.com/store/apps/details?id=com.julian.namore&${utm}`;
+
+const faqs = [
+  {
+    q: 'What do you do when you and your partner can’t agree on a baby name?',
+    a: 'Stop debating single names. Agree on a few ground rules first, then each make a private list, keep only the names on both lists, give each other a small number of vetoes, and rank what is left separately. Talk about the name with the biggest gap last, not first.',
+  },
+  {
+    q: 'My partner hates every name I suggest. What now?',
+    a: 'Switch from suggesting to collecting. Each of you notes every name you like for a week without sharing, then you compare. A name that turns up on both lists is not a concession for either of you, which takes the sting out of the no’s.',
+  },
+  {
+    q: 'Should the mother get the final say on the baby’s name?',
+    a: 'Some couples agree on that, but it often leaves the other parent feeling the name was decided for them. A rule like “two yeses or it’s a no” keeps the decision shared, and middle names can hold names that matter to one of you.',
+  },
+  {
+    q: 'How do we narrow down a long list of baby names?',
+    a: 'Cut every name that fails your shared rules, keep only names you would both accept, then rank the rest separately and add up the places. Most couples end up with two or three serious names; living with those for a week usually settles it.',
+  },
+  {
+    q: 'Is it okay to wait until the baby is born to decide?',
+    a: 'Yes. Plenty of parents want to meet the baby first. Check your local registration deadline, though, and go in with a final two so you are choosing between names, not starting again.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'How to agree on a baby name when you can’t',
+      description: 'A step-by-step method for couples who can’t agree on a baby name: shared rules, private lists, vetoes, separate ranking and what to do with the biggest gap.',
+      inLanguage: 'en',
+      datePublished: '2026-12-13',
+      dateModified: '2026-12-13',
+      author: { '@type': 'Person', name: 'Julian Ziegler' },
+      publisher: { '@type': 'Organization', name: 'Namore', logo: { '@type': 'ImageObject', url: 'https://www.namore.app/logo@2x.png' } },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="How to Agree on a Baby Name When You Can't: a 6-Step Method | Namore"
+  description="Can't agree on a baby name? A step-by-step method for couples: shared rules, private lists, a few vetoes, separate ranking, and how to handle the name you disagree on most."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={AGREE_ALTERNATES}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-kicker">Guide · updated 13 December 2026</p>
+      <h1>How to agree on a baby name when you can’t</h1>
+    </header>
+
+    <div class="post-answer">
+      <p>
+        <strong>The short answer:</strong> stop arguing about single names. Agree on a few rules
+        first, then each of you collects names privately. Keep only the names that appear on both
+        lists, give each other a couple of vetoes, and rank the rest separately before you talk.
+        The disagreement that is left is usually one name, and that is a conversation you can have.
+      </p>
+      <p class="post-disclosure">
+        Written by Namore. We make a baby name app for couples, so we have an interest here. The
+        method below works with a pen and paper, and the free <a href={RANKER_PATHS.en}>ranker
+        for two</a> does the last step on one phone.
+      </p>
+    </div>
+
+    <h2>Why couples get stuck</h2>
+    <p>
+      Naming feels like it should be fun, and for a while it is. Then a pattern sets in: one
+      person suggests, the other vetoes, and after a few weeks it is no longer about names. It is
+      about who keeps saying no, whose family gets a say, and who gives in first.
+    </p>
+    <p>
+      The trap is the order of things. When you share a name before your partner has formed their
+      own view, you are asking them to react, not to choose. Reactions are fast and mostly
+      negative. The method below changes the order: private first, shared later.
+    </p>
+
+    <h2>1. Agree on the rules before you discuss any names</h2>
+    <p>
+      Fifteen minutes, no names allowed. Decide what a name has to do. Typical rules:
+    </p>
+    <ul>
+      <li>Works with our last name (say it out loud, check the initials).</li>
+      <li>Easy to spell and say in the languages our families speak.</li>
+      <li>Not in the top 10 where we live, or the opposite, a name people know.</li>
+      <li>No names of exes, pets or anyone we work with.</li>
+      <li>Whether a family name is welcome, as a first or a middle name.</li>
+    </ul>
+    <p>
+      Rules are easier to agree on than names, and every name you later reject because of a rule
+      is a rule saying no, not your partner.
+    </p>
+
+    <h2>2. Collect names privately for a week</h2>
+    <p>
+      Each of you keeps your own list: a note on your phone is enough. Add every name you like,
+      even half-likes. Do not share, do not hint. Browse whatever you enjoy, from name lists
+      sorted by <a href="/names/origin">origin</a> to <a href="/names/popular">popular names</a>
+      to the credits of a film.
+    </p>
+    <p>
+      This is the step most couples skip, and it matters most. A name both of you came up with on
+      your own is not a compromise for either of you.
+    </p>
+
+    <h2>3. Keep only the names that are on both lists</h2>
+    <p>
+      Compare. The rule is simple: two yeses or it is a no. Names that only one of you has stay
+      private for now, which also spares you the “how can you not like that one?” moment.
+    </p>
+    <p>
+      If the overlap is empty, do not panic. Read each other’s lists and mark every name you could
+      live with, still without discussing. You will usually find three to five.
+    </p>
+
+    <h2>4. Give each other a few vetoes</h2>
+    <p>
+      Before ranking, each of you gets a small number of vetoes for the shared list, say three. A
+      veto needs no explanation and is final. Because vetoes are scarce, nobody spends one on a
+      name they merely find so-so, and the names that survive are names you can both say out loud.
+    </p>
+
+    <h2>5. Rank the shortlist separately</h2>
+    <p>
+      Now each of you puts the remaining names in order without seeing the other’s list. Add the
+      two places for each name: the lowest sum is your strongest shared name. On a tie, prefer the
+      name that neither of you placed low.
+    </p>
+    <p>
+      Choosing between two names at a time is easier than ordering ten at once. The
+      <a href={RANKER_PATHS.en}>baby name ranker for two</a> does exactly this on one phone, keeps
+      each partner’s order hidden, and shows your strongest name, how much you agree and where the
+      biggest gap is. Nothing you type is stored.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-ink" href={RANKER_PATHS.en}>Rank your shortlist together</a>
+    </p>
+
+    <h2>6. Talk about the biggest gap, then live with the top two</h2>
+    <p>
+      Only now talk, and start with the name you disagree on most. Ask what it means to the person
+      who loves it. Often it carries a person, a place or a memory. That reason can live on as a
+      middle name, which frees the first name for something you both love.
+    </p>
+    <p>
+      Then take your top two for a test drive for a week. Say them with your last name. Call them
+      across the flat. Use one for a coffee order. Write it on a birthday card in your head. Rank
+      again at the end of the week; if the same name wins twice, you have your answer.
+    </p>
+
+    <h2>What usually makes it worse</h2>
+    <ul>
+      <li><strong>Taking turns choosing names for the list.</strong> It turns the list into a scoreboard.</li>
+      <li><strong>Campaigning.</strong> Leaving a name on the fridge or asking friends to vote on it puts pressure on, it does not persuade.</li>
+      <li><strong>Telling family early.</strong> Once grandparents have an opinion, you are deciding among four people.</li>
+      <li><strong>Deciding in a tired moment.</strong> A name agreed at midnight to end an argument tends to come back.</li>
+    </ul>
+
+    <h2>If you would rather do this on your phones</h2>
+    <p>
+      Steps 2, 3 and 5 are what Namore is built for. Each of you swipes through the same names on
+      your own phone, your likes stay hidden, only names you both picked become matches, and a
+      final round lets you rate the matches separately before you see them side by side. It is
+      free to start, needs no account and shows no ads.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-ink" href={appStore} data-cta-location="agree_guide" data-cta-message="private_overlap">Get Namore for iPhone</a>
+      <a class="btn btn-ghost" href={play} data-cta-location="agree_guide" data-cta-message="private_overlap">Get it on Google Play</a>
+    </p>
+
+    <h2>Common questions</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <nav class="post-foot" aria-label="More from Namore">
+      <p><a href={RANKER_PATHS.en}>Baby name ranker for two</a> · <a href="/blog/baby-name-app-for-couples">Baby name app for couples</a> · <a href="/blog/best-baby-name-apps">Best baby name apps</a> · <a href="/names">Browse baby names</a> · <a href="/de/blog/babynamen-einigen" lang="de">Auf Deutsch</a></p>
+    </nav>
+  </article>
+</BaseLayout>

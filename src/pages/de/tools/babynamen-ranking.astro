@@ -1,0 +1,133 @@
+---
+/**
+ * /de/tools/babynamen-ranking: Namensliste zu zweit ranken (DE).
+ * Gleiches Werkzeug wie /tools/baby-name-ranker, auf Deutsch geschrieben, nicht
+ * übersetzt. Zielt auf "wir können uns nicht einigen", "Namensliste eingrenzen",
+ * "zwischen zwei Namen entscheiden" (docs/growth/KEYWORD_MAP.csv).
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ShortlistRanker from '../../../components/ShortlistRanker.astro';
+import { RANKER_ALTERNATES, AGREE_PATHS } from '../../../data/growth-alternates';
+
+const canonical = 'https://www.namore.app/de/tools/babynamen-ranking';
+
+const faqs = [
+  {
+    q: 'Wie grenzen wir unsere Namensliste ein?',
+    a: 'Behaltet nur Namen, mit denen ihr beide leben könntet, und bringt sie dann getrennt in eine Reihenfolge, damit keiner den anderen beeinflusst. Addiert pro Name beide Plätze: Die kleinste Summe ist euer stärkster gemeinsamer Name. Dieses Werkzeug macht genau das auf einem Handy in wenigen Minuten.',
+  },
+  {
+    q: 'Warum getrennt ranken statt einfach darüber reden?',
+    a: 'Sobald du weißt, welchen Namen dein Partner liebt, verschiebt sich dein eigenes Urteil, und aus dem Gespräch wird eine Verhandlung. Wer zuerst getrennt sortiert und dann vergleicht, sieht, wo ihr euch längst einig seid und wo der eigentliche Streitpunkt liegt.',
+  },
+  {
+    q: 'Wie viele Namen sollten auf der Liste stehen?',
+    a: 'Zwischen 3 und 12. Bei 12 Namen trifft jeder etwa 30 schnelle Entscheidungen. Eine längere Liste heißt meistens: Ihr sucht noch und entscheidet noch nicht.',
+  },
+  {
+    q: 'Wird gespeichert, was wir eingeben?',
+    a: 'Nein. Namen, Nachname und beide Reihenfolgen bleiben in diesem Browser-Tab und sind weg, sobald ihr ihn schließt. Wir zählen nur, dass das Werkzeug benutzt wurde und wie viele Namen auf der Liste standen.',
+  },
+  {
+    q: 'Und wenn unsere Favoriten völlig verschieden sind?',
+    a: 'Sprecht zuerst über den Namen mit dem größten Unterschied und fragt euch, was er dem anderen bedeutet. Oft hängt an einem Namen eine Person oder ein Ort, und das kann als zweiter Vorname weiterleben.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://www.namore.app/de/' },
+        { '@type': 'ListItem', position: 2, name: 'Babynamen zu zweit ranken', item: canonical },
+      ],
+    },
+    {
+      '@type': 'WebApplication',
+      name: 'Babynamen zu zweit ranken',
+      url: canonical,
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Alle (Webbrowser)',
+      inLanguage: 'de-DE',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      description: 'Beide Eltern bringen dieselbe Namensliste getrennt in eine Reihenfolge, immer zwei Namen auf einmal. Das Werkzeug fügt beide Reihenfolgen zusammen und zeigt, wo ihr euch einig seid.',
+      publisher: { '@type': 'Organization', name: 'Namore', url: 'https://www.namore.app/' },
+    },
+    {
+      '@type': 'FAQPage',
+      inLanguage: 'de-DE',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang="de"
+  title="Babynamen zu zweit ranken: Namensliste fair entscheiden | Namore"
+  description="Ihr könnt euch nicht zwischen euren Lieblingsnamen entscheiden? Jeder sortiert die Liste für sich, immer zwei Namen auf einmal. Ihr seht euren stärksten gemeinsamen Namen. Kostenlos, ohne Anmeldung."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={RANKER_ALTERNATES}
+>
+  <article class="post" lang="de">
+    <header class="post-head">
+      <p class="post-kicker">Kostenloses Werkzeug · auf einem Handy</p>
+      <h1>Eure Namensliste zu zweit ranken</h1>
+      <p class="post-standfirst">
+        Jeder bringt dieselbe Liste in eine Reihenfolge, immer zwei Namen auf einmal, ohne die
+        Entscheidungen des anderen zu sehen. Danach seht ihr, welcher Name bei euch beiden oben
+        liegt und bei welchem Namen ihr wirklich auseinanderliegt.
+      </p>
+    </header>
+
+    <ShortlistRanker lang="de" />
+
+    <h2>Warum das besser klappt als die zehnte Diskussion</h2>
+    <p>
+      Die meisten Paare reden Namen laut durch. Das Problem: Die erste Meinung im Raum gibt den Ton
+      vor. Wenn du weißt, dass dein Partner Ella liebt, misst du jeden anderen Namen an Ella, und
+      irgendwann geht es nur noch darum, wer nachgibt. Getrennt sortieren hält beide Meinungen
+      ehrlich, bis ihr sie nebeneinanderlegt.
+    </p>
+    <p>
+      Zwischen zwei Namen zu wählen ist außerdem viel leichter, als zwölf Namen auf einmal zu
+      ordnen. Ihr müsst nie die ganze Liste im Kopf haben, und kleine Vorlieben, die ihr nicht in
+      Worte fassen könntet, landen trotzdem im Ergebnis.
+    </p>
+
+    <h2>So lest ihr das Ergebnis</h2>
+    <ul>
+      <li><strong>Stärkster gemeinsamer Name:</strong> der Name mit dem besten gemeinsamen Platz. Bei Gleichstand gewinnt der Name, den keiner von euch weit unten hatte.</li>
+      <li><strong>Übereinstimmung:</strong> von allen Namenspaaren, wie viele ihr beide gleich sortiert habt. Je höher, desto mehr geht es nur noch um die Reihenfolge ganz oben.</li>
+      <li><strong>Größter Unterschied:</strong> der Name, den einer liebt und der andere nicht. Über diesen zuerst reden und fragen, was er dem anderen bedeutet.</li>
+    </ul>
+    <p>
+      Noch nicht so weit? Sagt die ersten beiden eine Woche lang laut mit eurem Nachnamen, beim
+      Bäcker, im Auto, quer durch die Wohnung. Dann noch einmal ranken. Gewinnt zweimal derselbe
+      Name, habt ihr eure Antwort.
+    </p>
+    <p>
+      Liegt ihr weit auseinander? Unser Ratgeber <a href={AGREE_PATHS.de}>Babynamen: Wenn ihr euch
+      nicht einigen könnt</a> zeigt die ganze Methode, von getrennten Listen bis zu Veto und
+      Zweitnamen.
+    </p>
+
+    <h2>Häufige Fragen</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <nav class="post-foot" aria-label="Mehr von Namore">
+      <p><a href={AGREE_PATHS.de}>Wenn ihr euch nicht einigen könnt</a> · <a href="/de/blog/babyname-passend-zum-nachnamen">Vorname passend zum Nachnamen</a> · <a href="/de/vornamen">Vornamen-Listen</a> · <a href="/tools/baby-name-ranker" lang="en">In English</a></p>
+    </nav>
+  </article>
+</BaseLayout>

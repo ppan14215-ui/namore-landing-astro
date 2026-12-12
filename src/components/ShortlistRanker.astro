@@ -1,0 +1,563 @@
+---
+/**
+ * ShortlistRanker: "rank your baby name shortlist for two" (EN + DE).
+ *
+ * Built 2026-12-13 as the first organic acquisition tool (SEO/GEO mandate,
+ * Julian 12 Dec). SERPs for "we can't agree on a baby name" / "wir können uns
+ * nicht einigen" are forums and generic tip lists, no tool; this answers the
+ * question with a working method on one phone.
+ *
+ * How it works (all in the browser, nothing leaves the device):
+ *   1. The couple types their shortlist (3 to 12 names).
+ *   2. Partner 1 picks between two names at a time (binary insertion sort,
+ *      about n·log2(n) picks: 12 names ≈ 30 taps). Their order stays hidden.
+ *   3. The phone goes to partner 2, same names, fresh random order.
+ *   4. Result: combined order by summed rank (ties: the lower worst rank wins,
+ *      so a name one of you dislikes cannot sneak to the top), agreement as the
+ *      share of head-to-heads you decided the same way, and the biggest gap.
+ *
+ * Analytics: tool_started / tool_step / tool_completed with counts only.
+ * NEVER send names, the surname or either ranking (privacy rule, Julian).
+ */
+export interface Props {
+  lang: 'en' | 'de';
+}
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    setupTitle: 'Your shortlist',
+    setupHint: 'Add 3 to 12 names you are both still considering. Press Enter after each.',
+    inputLabel: 'Add a name',
+    inputPlaceholder: 'e.g. Mila',
+    add: 'Add',
+    surnameLabel: 'Last name (optional, so you hear the full name)',
+    surnamePlaceholder: 'e.g. Becker',
+    example: 'Try it with an example list',
+    exampleNames: ['Mila', 'Ella', 'Clara', 'Ida', 'Nora', 'Frieda', 'Lena'],
+    start: 'Start with partner 1',
+    needMore: (n: number) => `Add ${n} more name${n === 1 ? '' : 's'} to start`,
+    tooMany: 'That is the maximum of 12. Cut one you are least sure about.',
+    dup: 'Already on the list.',
+    remove: (n: string) => `Remove ${n}`,
+    p1: 'Partner 1',
+    p2: 'Partner 2',
+    duelQ: 'Which name would you rather give your child?',
+    duelKeys: 'Tap a name, or use ← and →',
+    progress: (i: number, n: number) => `Pick ${i} of about ${n}`,
+    undo: 'Undo last pick',
+    handTitle: 'Now hand the phone over',
+    handText: "Partner 1's order is hidden. Partner 2 ranks the same names, in a new order, without seeing any of the picks.",
+    handBtn: "I'm partner 2, start",
+    resultTitle: 'Where you meet',
+    topLabel: 'Your strongest shared name',
+    agreeLabel: (p: number, a: number, t: number) => `You put ${a} of ${t} name pairs in the same order (${p}%).`,
+    gapLabel: (name: string, a: number, b: number) => `Biggest gap: ${name}, partner 1 put it at #${a}, partner 2 at #${b}. Talk about this one first.`,
+    noGap: 'You ranked every name within one place of each other.',
+    legend1: 'Partner 1',
+    legend2: 'Partner 2',
+    rowLabel: (name: string, a: number, b: number, c: number) => `${name}: combined #${c}, partner 1 #${a}, partner 2 #${b}`,
+    how: 'How this is calculated',
+    howText: 'Each name gets its two places added up; the smallest sum leads. On a tie, the name whose worse place is better wins, so a name one of you dislikes cannot win on the other’s enthusiasm alone. Nothing you typed leaves this phone.',
+    again: 'Rank again',
+    edit: 'Change the list',
+    ctaTitle: 'Where did your shortlist come from?',
+    ctaText: 'In Namore you each swipe on your own phone through 18,500+ names. Your likes stay hidden, only names you both picked become matches, and a final round ranks them like this. Free to start, no account, no ads.',
+    ios: 'Get for iPhone',
+    android: 'Get for Android',
+    live: (name: string) => `Chosen: ${name}`,
+  },
+  de: {
+    setupTitle: 'Eure Namensliste',
+    setupHint: 'Tragt 3 bis 12 Namen ein, die noch im Rennen sind. Nach jedem Namen Enter.',
+    inputLabel: 'Namen hinzufügen',
+    inputPlaceholder: 'z. B. Mila',
+    add: 'Hinzufügen',
+    surnameLabel: 'Nachname (optional, damit ihr den ganzen Namen hört)',
+    surnamePlaceholder: 'z. B. Becker',
+    example: 'Mit einer Beispielliste ausprobieren',
+    exampleNames: ['Mila', 'Ella', 'Clara', 'Ida', 'Nora', 'Frieda', 'Lena'],
+    start: 'Los geht’s mit Person 1',
+    needMore: (n: number) => `Noch ${n} Namen hinzufügen`,
+    tooMany: 'Mehr als 12 geht nicht. Streicht den, bei dem ihr am wenigsten sicher seid.',
+    dup: 'Steht schon auf der Liste.',
+    remove: (n: string) => `${n} entfernen`,
+    p1: 'Person 1',
+    p2: 'Person 2',
+    duelQ: 'Welchen Namen würdest du eurem Kind lieber geben?',
+    duelKeys: 'Namen antippen oder ← und → drücken',
+    progress: (i: number, n: number) => `Entscheidung ${i} von etwa ${n}`,
+    undo: 'Letzte Wahl zurück',
+    handTitle: 'Jetzt das Handy weitergeben',
+    handText: 'Die Reihenfolge von Person 1 bleibt verdeckt. Person 2 bekommt dieselben Namen in neuer Reihenfolge und sieht keine der Entscheidungen.',
+    handBtn: 'Ich bin Person 2, los',
+    resultTitle: 'Hier trefft ihr euch',
+    topLabel: 'Euer stärkster gemeinsamer Name',
+    agreeLabel: (p: number, a: number, t: number) => `${a} von ${t} Namenspaaren habt ihr gleich sortiert (${p} %).`,
+    gapLabel: (name: string, a: number, b: number) => `Größter Unterschied: ${name}, bei Person 1 auf Platz ${a}, bei Person 2 auf Platz ${b}. Sprecht zuerst über diesen Namen.`,
+    noGap: 'Ihr liegt bei jedem Namen höchstens einen Platz auseinander.',
+    legend1: 'Person 1',
+    legend2: 'Person 2',
+    rowLabel: (name: string, a: number, b: number, c: number) => `${name}: gemeinsam Platz ${c}, Person 1 Platz ${a}, Person 2 Platz ${b}`,
+    how: 'So wird gerechnet',
+    howText: 'Pro Name werden beide Plätze addiert; die kleinste Summe führt. Bei Gleichstand gewinnt der Name, dessen schlechterer Platz besser ist. So kann ein Name, den einer von euch nicht mag, nicht allein durch die Begeisterung des anderen gewinnen. Nichts von dem, was ihr eingebt, verlässt dieses Handy.',
+    again: 'Nochmal ranken',
+    edit: 'Liste ändern',
+    ctaTitle: 'Und woher kommt eure Liste?',
+    ctaText: 'In Namore wischt jeder auf dem eigenen Handy durch über 18.500 Namen. Eure Likes bleiben verdeckt, nur Namen, die ihr beide gewählt habt, werden zum Treffer, und eine Endrunde rankt sie genau so. Kostenlos starten, ohne Konto, ohne Werbung.',
+    ios: 'Für iPhone laden',
+    android: 'Für Android laden',
+    live: (name: string) => `Gewählt: ${name}`,
+  },
+}[lang];
+
+const cc = lang === 'de' ? 'de/' : '';
+const utm = 'utm_source=tool&utm_medium=organic&utm_campaign=shortlist_ranker&utm_content=' + lang;
+const appStoreUrl = `https://apps.apple.com/${cc}app/id6766572995?${utm}`;
+const playUrl = `https://play.google.com/store/apps/details?id=com.julian.namore${lang === 'de' ? '&hl=de&gl=DE' : ''}&${utm}`;
+
+// Strings the client script needs. Functions are rebuilt client-side from templates.
+const clientStrings = {
+  lang,
+  needMore: T.needMore(1).replace('1', '{n}'),
+  needMorePlural: T.needMore(2).replace('2', '{n}'),
+  tooMany: T.tooMany,
+  dup: T.dup,
+  remove: T.remove('{name}'),
+  progress: T.progress(111, 222).replace('111', '{i}').replace('222', '{n}'),
+  agree: T.agreeLabel(333, 111, 222).replace('333', '{p}').replace('111', '{a}').replace('222', '{t}'),
+  gap: T.gapLabel('{name}', 111, 222).replace('111', '{a}').replace('222', '{b}'),
+  noGap: T.noGap,
+  rowLabel: T.rowLabel('{name}', 111, 222, 333).replace('111', '{a}').replace('222', '{b}').replace('333', '{c}'),
+  live: T.live('{name}'),
+  start: T.start,
+  p1: T.p1,
+  p2: T.p2,
+  example: T.exampleNames,
+};
+---
+
+<section class="ranker" id="ranker" data-strings={JSON.stringify(clientStrings)} aria-label={T.setupTitle}>
+  <!-- Step 1: list -->
+  <div class="rk-step" data-step="setup">
+    <h2 class="rk-title">{T.setupTitle}</h2>
+    <p class="rk-hint">{T.setupHint}</p>
+    <form class="rk-add" data-add>
+      <label class="rk-sr" for={`rk-input-${lang}`}>{T.inputLabel}</label>
+      <input id={`rk-input-${lang}`} class="rk-input" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder={T.inputPlaceholder} data-input />
+      <button class="btn btn-ghost rk-addbtn" type="submit">{T.add}</button>
+    </form>
+    <p class="rk-msg" data-msg role="status" aria-live="polite"></p>
+    <ul class="rk-chips" data-chips aria-label={T.setupTitle}></ul>
+    <button class="rk-link" type="button" data-example>{T.example}</button>
+    <label class="rk-surname-label" for={`rk-surname-${lang}`}>{T.surnameLabel}</label>
+    <input id={`rk-surname-${lang}`} class="rk-input rk-surname" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder={T.surnamePlaceholder} data-surname />
+    <button class="btn btn-ink rk-primary" type="button" data-start disabled>{T.needMore(3)}</button>
+  </div>
+
+  <!-- Step 2/4: duel -->
+  <div class="rk-step" data-step="duel" hidden>
+    <div class="rk-duelhead">
+      <span class="rk-who" data-who></span>
+      <span class="rk-progress-text" data-progress-text></span>
+    </div>
+    <div class="rk-bar" aria-hidden="true"><span data-bar></span></div>
+    <p class="rk-q" id={`rk-q-${lang}`}>{T.duelQ}</p>
+    <div class="rk-duel" role="group" aria-labelledby={`rk-q-${lang}`}>
+      <button class="rk-card" type="button" data-side="0"><span class="rk-first"></span><span class="rk-last"></span></button>
+      <span class="rk-or" aria-hidden="true">{lang === 'de' ? 'oder' : 'or'}</span>
+      <button class="rk-card" type="button" data-side="1"><span class="rk-first"></span><span class="rk-last"></span></button>
+    </div>
+    <p class="rk-keys">{T.duelKeys}</p>
+    <button class="rk-link" type="button" data-undo disabled>{T.undo}</button>
+    <p class="rk-sr" aria-live="polite" data-live></p>
+  </div>
+
+  <!-- Step 3: hand over -->
+  <div class="rk-step rk-hand" data-step="hand" hidden>
+    <div class="rk-handicon" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="64" height="64"><rect x="20" y="8" width="24" height="44" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 40c6 0 8-4 14-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M54 24c-6 0-8 4-14 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </div>
+    <h2 class="rk-title">{T.handTitle}</h2>
+    <p class="rk-hint">{T.handText}</p>
+    <button class="btn btn-ink rk-primary" type="button" data-p2>{T.handBtn}</button>
+  </div>
+
+  <!-- Step 5: result -->
+  <div class="rk-step" data-step="result" hidden>
+    <p class="rk-toplabel">{T.topLabel}</p>
+    <p class="rk-topname" data-topname></p>
+    <p class="rk-agree" data-agree></p>
+    <h2 class="rk-title rk-meet">{T.resultTitle}</h2>
+    <p class="rk-legend"><span class="rk-dot rk-dot-a"></span>{T.legend1} <span class="rk-dot rk-dot-b"></span>{T.legend2}</p>
+    <ol class="rk-rows" data-rows></ol>
+    <p class="rk-gap" data-gap></p>
+    <details class="rk-how">
+      <summary>{T.how}</summary>
+      <p>{T.howText}</p>
+    </details>
+    <div class="rk-actions">
+      <button class="btn btn-ghost" type="button" data-again>{T.again}</button>
+      <button class="btn btn-ghost" type="button" data-edit>{T.edit}</button>
+    </div>
+    <aside class="rk-cta">
+      <h3>{T.ctaTitle}</h3>
+      <p>{T.ctaText}</p>
+      <div class="rk-cta-btns">
+        <a class="btn btn-ink btn-lg store-ios-btn" href={appStoreUrl} data-cta-location="tool_shortlist_ranker" data-cta-message="private_overlap">{T.ios}</a>
+        <a class="btn btn-ink btn-lg store-android-btn" href={playUrl} data-cta-location="tool_shortlist_ranker" data-cta-message="private_overlap">{T.android}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  type S = {
+    lang: string; needMore: string; needMorePlural: string; tooMany: string; dup: string; remove: string;
+    progress: string; agree: string; gap: string; noGap: string; rowLabel: string; live: string; start: string; p1: string; p2: string;
+    example: string[];
+  };
+
+  const MIN = 3, MAX = 12;
+  const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+  const track = (event: string, props: Record<string, unknown>) => {
+    try {
+      const ph = (window as any).posthog;
+      // Counts and step names only. Never names, surname or rankings.
+      if (ph && typeof ph.capture === 'function') ph.capture(event, { tool: 'shortlist_ranker', ...props });
+    } catch { /* analytics must never break the tool */ }
+  };
+  const shuffle = <X,>(a: X[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const estimate = (n: number) => { let c = 0; for (let k = 1; k < n; k++) c += Math.ceil(Math.log2(k + 1)); return c; };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function init(root: HTMLElement) {
+    const s: S = JSON.parse(root.dataset.strings || '{}');
+    const q = <E extends Element = HTMLElement>(sel: string) => root.querySelector(sel) as unknown as E;
+    const steps = root.querySelectorAll<HTMLElement>('.rk-step');
+    const show = (name: string) => {
+      steps.forEach((el) => { el.hidden = el.dataset.step !== name; });
+      const first = root.querySelector<HTMLElement>(`[data-step="${name}"] .rk-title, [data-step="${name}"] .rk-who, [data-step="${name}"] .rk-toplabel`);
+      if (first && name !== 'setup') { first.setAttribute('tabindex', '-1'); first.focus({ preventScroll: true }); }
+      const top = root.getBoundingClientRect().top + window.scrollY - 80;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+    };
+
+    let names: string[] = [];
+    let surname = '';
+
+    // ---------- setup ----------
+    const input = q<HTMLInputElement>('[data-input]');
+    const chips = q('[data-chips]');
+    const msg = q('[data-msg]');
+    const startBtn = q<HTMLButtonElement>('[data-start]');
+    const surnameEl = q<HTMLInputElement>('[data-surname]');
+
+    const renderChips = () => {
+      chips.innerHTML = '';
+      names.forEach((n, i) => {
+        const li = document.createElement('li');
+        li.className = 'rk-chip';
+        const span = document.createElement('span'); span.textContent = n;
+        const x = document.createElement('button');
+        x.type = 'button'; x.className = 'rk-x'; x.setAttribute('aria-label', fill(s.remove, { name: n })); x.textContent = '×';
+        x.addEventListener('click', () => { names.splice(i, 1); renderChips(); input.focus(); });
+        li.append(span, x); chips.append(li);
+      });
+      const missing = MIN - names.length;
+      startBtn.disabled = missing > 0;
+      startBtn.textContent = missing > 0 ? fill(missing === 1 ? s.needMore : s.needMorePlural, { n: missing }) : s.start;
+    };
+    const tidy = (v: string) => v.replace(/\s+/g, ' ').trim().replace(/^./, (c) => c.toLocaleUpperCase(s.lang));
+    const addName = (raw: string) => {
+      // Allow pasting "Mila, Ella; Ida" in one go.
+      const parts = raw.split(/[,;\n]+/).map(tidy).filter(Boolean);
+      for (const v of parts) {
+        if (names.length >= MAX) { msg.textContent = s.tooMany; break; }
+        if (names.some((n) => n.toLocaleLowerCase() === v.toLocaleLowerCase())) { msg.textContent = s.dup; continue; }
+        names.push(v); msg.textContent = '';
+      }
+      renderChips();
+    };
+    q('[data-add]').addEventListener('submit', (e) => { e.preventDefault(); if (input.value.trim()) addName(input.value); input.value = ''; input.focus(); });
+    input.addEventListener('paste', (e) => {
+      const text = (e as ClipboardEvent).clipboardData?.getData('text') || '';
+      if (/[,;\n]/.test(text)) { e.preventDefault(); addName(text); }
+    });
+    q('[data-example]').addEventListener('click', () => { names = s.example.slice(); msg.textContent = ''; renderChips(); track('tool_example_used', { lang: s.lang }); });
+    renderChips();
+
+    // ---------- duel engine (binary insertion, as a generator) ----------
+    type Pair = [string, string];
+    function* sorter(items: string[]): Generator<Pair, string[], boolean> {
+      const sorted: string[] = [];
+      for (const item of items) {
+        let lo = 0, hi = sorted.length;
+        while (lo < hi) {
+          const mid = (lo + hi) >> 1;
+          const itemWins: boolean = yield [item, sorted[mid]];
+          if (itemWins) hi = mid; else lo = mid + 1;
+        }
+        sorted.splice(lo, 0, item);
+      }
+      return sorted;
+    }
+
+    let partner = 0;               // 0 or 1
+    const rankings: string[][] = [];
+    let answers: boolean[] = [];   // replay log for undo
+    let order: string[] = [];
+    let gen: Generator<Pair, string[], boolean>;
+    let pair: Pair | null = null;
+    let flip = false;
+    let busy = false;
+    const cards = root.querySelectorAll<HTMLButtonElement>('.rk-card');
+    const undoBtn = q<HTMLButtonElement>('[data-undo]');
+    const live = q('[data-live]');
+    const total = () => estimate(order.length);
+
+    const paint = () => {
+      if (!pair) return;
+      const shown = flip ? [pair[1], pair[0]] : pair;
+      cards.forEach((c, i) => {
+        (c.querySelector('.rk-first') as HTMLElement).textContent = shown[i];
+        (c.querySelector('.rk-last') as HTMLElement).textContent = surname;
+        c.setAttribute('aria-label', surname ? `${shown[i]} ${surname}` : shown[i]);
+        c.classList.remove('is-picked', 'is-dropped');
+      });
+      const done = answers.length;
+      q('[data-progress-text]').textContent = fill(s.progress, { i: done + 1, n: Math.max(total(), done + 1) });
+      (q('[data-bar]') as HTMLElement).style.width = `${Math.min(100, (done / Math.max(total(), 1)) * 100)}%`;
+      undoBtn.disabled = done === 0;
+    };
+
+    const replay = () => {
+      gen = sorter(order);
+      let r = gen.next();
+      for (const a of answers) r = gen.next(a);
+      return r;
+    };
+    const advance = (r: IteratorResult<Pair, string[]>) => {
+      if (r.done) { finishPartner(r.value); return; }
+      pair = r.value; flip = Math.random() < 0.5; paint();
+    };
+
+    const startPartner = (p: number) => {
+      partner = p; answers = []; order = shuffle(names);
+      q('[data-who]').textContent = p === 0 ? s.p1 : s.p2;
+      root.dataset.partner = String(p);
+      show('duel');
+      advance(replay());
+    };
+
+    const pick = (side: number) => {
+      if (!pair || busy) return;
+      busy = true;
+      const shownWinner = side;                         // 0 = left/top, 1 = right/bottom
+      const winner = flip ? pair[1 - shownWinner] : pair[shownWinner];
+      const itemWins = winner === pair[0];
+      cards[shownWinner].classList.add('is-picked');
+      cards[1 - shownWinner].classList.add('is-dropped');
+      if (navigator.vibrate) { try { navigator.vibrate(8); } catch { /* ignore */ } }
+      live.textContent = fill(s.live, { name: winner });
+      setTimeout(() => {
+        answers.push(itemWins);
+        busy = false;
+        advance(gen.next(itemWins));
+      }, reduce ? 0 : 230);
+    };
+    cards.forEach((c, i) => c.addEventListener('click', () => pick(i)));
+    root.addEventListener('keydown', (e) => {
+      if (root.querySelector<HTMLElement>('[data-step="duel"]')!.hidden) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); pick(0); }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); pick(1); }
+    });
+    undoBtn.addEventListener('click', () => { if (!answers.length || busy) return; answers.pop(); advance(replay()); });
+
+    const finishPartner = (ranking: string[]) => {
+      rankings[partner] = ranking;
+      if (partner === 0) { track('tool_step', { lang: s.lang, step: 'partner1_done', n_names: names.length, picks: answers.length }); show('hand'); }
+      else renderResult();
+    };
+
+    q('[data-start]').addEventListener('click', () => {
+      if (names.length < MIN) return;
+      surname = tidy(surnameEl.value || '');
+      track('tool_started', { lang: s.lang, n_names: names.length, surname_given: !!surname });
+      startPartner(0);
+    });
+    q('[data-p2]').addEventListener('click', () => { track('tool_step', { lang: s.lang, step: 'partner2_started', n_names: names.length }); startPartner(1); });
+
+    // ---------- result ----------
+    function renderResult() {
+      const [A, B] = rankings;
+      const n = names.length;
+      const rows = names.map((nm) => {
+        const a = A.indexOf(nm) + 1, b = B.indexOf(nm) + 1;
+        return { nm, a, b, sum: a + b, worst: Math.max(a, b) };
+      }).sort((x, y) => x.sum - y.sum || x.worst - y.worst || x.nm.localeCompare(y.nm));
+
+      // Agreement: share of all name pairs both partners ordered the same way.
+      let agree = 0, pairs = 0;
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        const x = names[i], y = names[j];
+        pairs++;
+        if ((A.indexOf(x) < A.indexOf(y)) === (B.indexOf(x) < B.indexOf(y))) agree++;
+      }
+      const pct = Math.round((agree / pairs) * 100);
+
+      q('[data-topname]').textContent = surname ? `${rows[0].nm} ${surname}` : rows[0].nm;
+      q('[data-agree]').textContent = fill(s.agree, { p: pct, a: agree, t: pairs });
+
+      const list = q('[data-rows]');
+      list.innerHTML = '';
+      const pos = (r: number) => (n === 1 ? 0 : ((r - 1) / (n - 1)) * 100);
+      rows.forEach((r, i) => {
+        const li = document.createElement('li');
+        li.className = 'rk-row' + (i === 0 ? ' is-top' : '');
+        li.setAttribute('aria-label', fill(s.rowLabel, { name: r.nm, a: r.a, b: r.b, c: i + 1 }));
+        const lo = Math.min(pos(r.a), pos(r.b)), hi = Math.max(pos(r.a), pos(r.b));
+        li.innerHTML = `<span class="rk-rank" aria-hidden="true">${i + 1}</span><span class="rk-name" aria-hidden="true"></span>`
+          + `<span class="rk-track" aria-hidden="true"><span class="rk-span" style="left:${lo}%;width:${hi - lo}%"></span>`
+          + `<span class="rk-dot rk-dot-a" style="left:${pos(r.a)}%"></span><span class="rk-dot rk-dot-b" style="left:${pos(r.b)}%"></span></span>`;
+        (li.querySelector('.rk-name') as HTMLElement).textContent = r.nm;
+        li.style.setProperty('--i', String(i));
+        list.append(li);
+      });
+
+      const gapRow = rows.slice().sort((x, y) => Math.abs(y.a - y.b) - Math.abs(x.a - x.b))[0];
+      q('[data-gap]').textContent = Math.abs(gapRow.a - gapRow.b) > 1 ? fill(s.gap, { name: gapRow.nm, a: gapRow.a, b: gapRow.b }) : s.noGap;
+
+      track('tool_completed', { lang: s.lang, n_names: n, agreement_pct: pct, surname_given: !!surname });
+      root.classList.add('has-result');
+      show('result');
+    }
+
+    q('[data-again]').addEventListener('click', () => { rankings.length = 0; root.classList.remove('has-result'); startPartner(0); });
+    q('[data-edit]').addEventListener('click', () => { rankings.length = 0; root.classList.remove('has-result'); show('setup'); input.focus(); });
+  }
+
+  document.querySelectorAll<HTMLElement>('.ranker').forEach(init);
+</script>
+
+<style is:global>
+  /* Global on purpose: chips and result rows are created by the script, so
+     Astro's scoped attributes would miss them. Every selector is .rk-/.ranker. */
+  .ranker {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(20px, 5vw, 36px);
+    margin: 28px 0 40px;
+    box-shadow: 0 1px 0 rgba(42, 38, 34, 0.04), 0 18px 40px -28px rgba(42, 38, 34, 0.35);
+  }
+  .ranker .rk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ranker .rk-title { font-family: var(--serif); font-size: clamp(24px, 4vw, 30px); font-weight: 500; letter-spacing: -0.4px; margin: 0 0 8px; }
+  .ranker .rk-title:focus, .ranker .rk-who:focus, .ranker .rk-toplabel:focus { outline: none; }
+  .ranker .rk-hint { color: var(--ink-2); margin: 0 0 18px; font-size: 16px; line-height: 1.6; }
+
+  .ranker .rk-add { display: flex; gap: 8px; }
+  .ranker .rk-input {
+    flex: 1; min-width: 0; height: 48px; padding: 0 16px; font: 500 17px/1 var(--sans); color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+  }
+  .ranker .rk-input:focus-visible { outline: 2px solid var(--terra); outline-offset: 1px; }
+  .ranker .rk-addbtn { height: 48px; }
+  .ranker .rk-msg { min-height: 20px; margin: 6px 0 4px; font-size: 14px; color: var(--terra-deep); }
+
+  .ranker .rk-chips { list-style: none; padding: 0; margin: 4px 0 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ranker .rk-chip {
+    display: inline-flex; align-items: center; gap: 2px; padding: 0 4px 0 14px; height: 40px;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 999px;
+    font-family: var(--serif); font-size: 18px;
+  }
+  .ranker .rk-x { width: 36px; height: 36px; border: 0; background: none; border-radius: 50%; font-size: 20px; color: var(--ink-3); cursor: pointer; }
+  .ranker .rk-x:hover { color: var(--terra-deep); background: var(--bg-deep); }
+  .ranker .rk-x:focus-visible, .ranker .rk-link:focus-visible, .ranker .rk-card:focus-visible, .ranker .btn:focus-visible, .ranker .rk-how summary:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+
+  .ranker .rk-link { background: none; border: 0; padding: 10px 0; font: 500 14.5px var(--sans); color: var(--terra-deep); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .ranker .rk-link:disabled { color: var(--ink-3); opacity: 0.5; cursor: default; text-decoration: none; }
+  .ranker .rk-surname-label { display: block; margin: 14px 0 6px; font-size: 14px; color: var(--ink-2); }
+  .ranker .rk-surname { width: 100%; flex: none; }
+  .ranker .rk-primary { margin-top: 20px; width: 100%; height: 52px; font-size: 16px; border-radius: 14px; }
+  .ranker .rk-primary:disabled { background: var(--bg-deep); color: var(--ink-3); cursor: default; transform: none; }
+
+  /* duel */
+  .ranker .rk-duelhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .ranker .rk-who { font-family: var(--serif); font-size: 20px; }
+  [data-partner="0"] .rk-who { color: var(--terra-deep); }
+  .ranker .rk-progress-text { font-size: 13.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .ranker .rk-bar { height: 4px; background: var(--bg-deep); border-radius: 4px; margin: 10px 0 22px; overflow: hidden; }
+  .ranker .rk-bar span { display: block; height: 100%; width: 0; background: var(--terra); transition: width 0.3s ease; }
+  [data-partner="1"] .rk-bar span { background: var(--ink); }
+  .ranker .rk-q { font-size: 16px; color: var(--ink-2); margin: 0 0 14px; text-align: center; }
+  .ranker .rk-duel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+  .ranker .rk-or { font-family: var(--serif); font-style: italic; color: var(--ink-3); }
+  .ranker .rk-card {
+    min-height: 168px; padding: 20px 12px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: 0 10px 24px -18px rgba(42, 38, 34, 0.5);
+    transition: transform 0.18s cubic-bezier(.2,.8,.2,1), box-shadow 0.18s ease, opacity 0.2s ease, border-color 0.18s ease;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .ranker .rk-card:hover { transform: translateY(-3px); border-color: var(--rose); box-shadow: 0 16px 30px -18px rgba(42, 38, 34, 0.55); }
+  .ranker .rk-card:active { transform: scale(0.97); }
+  .ranker .rk-first { font-family: var(--serif); font-size: clamp(30px, 8vw, 44px); line-height: 1.05; letter-spacing: -0.5px; overflow-wrap: anywhere; }
+  .ranker .rk-last { font-size: 14px; color: var(--ink-3); min-height: 1em; }
+  .ranker .rk-card.is-picked { transform: scale(1.04); border-color: var(--terra); box-shadow: 0 0 0 3px rgba(201, 120, 92, 0.25), 0 18px 34px -18px rgba(42, 38, 34, 0.55); }
+  .ranker .rk-card.is-dropped { opacity: 0.35; transform: scale(0.96); }
+  .ranker .rk-keys { text-align: center; font-size: 13px; color: var(--ink-3); margin: 14px 0 0; }
+  .ranker .rk-duel + .rk-keys + .rk-link { display: block; margin: 4px auto 0; }
+  @media (hover: none) { .rk-keys { display: none; } }
+  @media (max-width: 520px) {
+    .rk-duel { grid-template-columns: 1fr; gap: 8px; }
+    .rk-card { min-height: 128px; }
+    .rk-or { text-align: center; }
+  }
+
+  /* hand over */
+  .ranker .rk-hand { text-align: center; padding: 12px 0; }
+  .ranker .rk-handicon { color: var(--terra); margin: 0 auto 12px; }
+
+  /* result */
+  .ranker .rk-toplabel { margin: 0; font-size: 14px; color: var(--ink-2); }
+  .ranker .rk-topname { font-family: var(--serif); font-size: clamp(44px, 11vw, 72px); line-height: 1; letter-spacing: -1px; margin: 8px 0 14px; color: var(--ink); overflow-wrap: anywhere; }
+  .ranker .rk-agree { font-size: 16px; color: var(--ink-2); margin: 0 0 26px; }
+  .ranker .rk-meet { font-size: 22px; margin-bottom: 4px; }
+  .ranker .rk-legend { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-2); margin: 0 0 10px; }
+  .ranker .rk-legend .rk-dot { position: static; transform: none; margin-left: 6px; }
+  .ranker .rk-rows { list-style: none; padding: 0; margin: 0; }
+  .ranker .rk-row {
+    display: grid; grid-template-columns: 22px minmax(84px, 34%) 1fr; align-items: center; gap: 12px;
+    padding: 10px 0; border-top: 1px solid var(--line);
+    animation: rk-in 0.4s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 45ms);
+  }
+  .ranker .rk-row.is-top .rk-name { color: var(--terra-deep); }
+  .ranker .rk-rank { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .ranker .rk-name { font-family: var(--serif); font-size: 19px; overflow-wrap: anywhere; }
+  .ranker .rk-track { position: relative; height: 18px; margin: 0 9px; }
+  .ranker .rk-track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line); }
+  .ranker .rk-span { position: absolute; top: 50%; height: 3px; margin-top: -1.5px; background: rgba(201, 120, 92, 0.35); border-radius: 3px; }
+  .ranker .rk-dot { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); display: inline-block; }
+  .ranker .rk-dot-a { background: var(--terra); }
+  .ranker .rk-dot-b { background: transparent; border: 2.5px solid var(--ink); }
+  .ranker .rk-gap { margin: 18px 0 8px; font-size: 15.5px; line-height: 1.6; }
+  .ranker .rk-how { margin: 8px 0 18px; font-size: 15px; color: var(--ink-2); }
+  .ranker .rk-how summary { cursor: pointer; color: var(--terra-deep); padding: 8px 0; }
+  .ranker .rk-how p { margin: 6px 0 0; font-size: 15px !important; line-height: 1.65; color: var(--ink-2); }
+  .ranker .rk-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .ranker .rk-actions .btn { height: 44px; }
+  .ranker .rk-cta { margin-top: 28px; padding: 22px; border-radius: 16px; background: var(--bg); border-left: 4px solid var(--terra); }
+  .ranker .rk-cta h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; margin: 0 0 8px; }
+  .ranker .rk-cta p { font-size: 15.5px !important; color: var(--ink-2); margin: 0 0 16px !important; line-height: 1.6; }
+  .ranker .rk-cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .ranker .rk-cta-btns .btn { height: 48px; padding: 0 20px; font-size: 15px; }
+  .os-ios .ranker .store-android-btn, .os-android .ranker .store-ios-btn { display: none; }
+
+  @keyframes rk-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rk-row { animation: none; }
+    .rk-card, .ranker .rk-bar span { transition: none; }
+  }
+</style>
