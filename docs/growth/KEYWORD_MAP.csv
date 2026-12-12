@@ -1,0 +1,170 @@
+query,lang,cluster,intent,namore_coverage_2026-12-13,target_url,format,priority,geo_prompt,serp_note
+how to choose a baby name,en,A general discovery,informational,none,/blog/how-to-choose-a-baby-name (planned),guide + style quiz,P1,,
+how do we find the perfect baby name,en,A general discovery,informational,none,/blog/how-to-choose-a-baby-name (planned),guide + style quiz,P1,yes,
+what should we name our baby,en,A general discovery,informational,none,/blog/how-to-choose-a-baby-name (planned),guide + style quiz,P1,,
+how to pick a baby name,en,A general discovery,informational,none,/blog/how-to-choose-a-baby-name (planned),guide + style quiz,P1,,
+tips for choosing a baby name,en,A general discovery,informational,none,/blog/how-to-choose-a-baby-name (planned),guide + style quiz,P1,,
+how to choose a baby name together,en,A general discovery,informational,none,/blog/how-to-choose-a-baby-name (planned),guide + style quiz,P1,yes,
+how do parents choose a baby name,en,A general discovery,informational,none,/blog/how-to-choose-a-baby-name (planned),guide + style quiz,P1,,
+baby name ideas,en,A general discovery,informational,none,/blog/how-to-choose-a-baby-name (planned),guide + style quiz,P1,,
+how to come up with a baby name,en,A general discovery,informational,none,/blog/how-to-choose-a-baby-name (planned),guide + style quiz,P1,,
+things to consider when naming a baby,en,A general discovery,informational,none,/blog/how-to-choose-a-baby-name (planned),guide + style quiz,P1,,
+baby naming rules,en,A general discovery,informational,none,/blog/how-to-choose-a-baby-name (planned),guide + style quiz,P1,,
+how to choose a baby name you won't regret,en,A general discovery,informational,none,/blog/how-to-choose-a-baby-name (planned),guide + style quiz,P1,,
+wie finde ich den richtigen babynamen,de,A general discovery,informational,none,/de/blog/babynamen-finden (planned),Ratgeber + Stil-Test,P1,,"DE SERP 12 Dec: Rossmann/babelli generators, dm Ratgeber, familie.de + familienleben quizzes"
+wie finden wir einen namen für unser kind,de,A general discovery,informational,none,/de/blog/babynamen-finden (planned),Ratgeber + Stil-Test,P1,,"DE SERP 12 Dec: Rossmann/babelli generators, dm Ratgeber, familie.de + familienleben quizzes"
+wie finden wir den richtigen namen für unser kind,de,A general discovery,informational,none,/de/blog/babynamen-finden (planned),Ratgeber + Stil-Test,P1,yes,"DE SERP 12 Dec: Rossmann/babelli generators, dm Ratgeber, familie.de + familienleben quizzes"
+wie finde ich den passenden babynamen,de,A general discovery,informational,none,/de/blog/babynamen-finden (planned),Ratgeber + Stil-Test,P1,yes,"DE SERP 12 Dec: Rossmann/babelli generators, dm Ratgeber, familie.de + familienleben quizzes"
+wie sollen wir unser baby nennen,de,A general discovery,informational,none,/de/blog/babynamen-finden (planned),Ratgeber + Stil-Test,P1,,"DE SERP 12 Dec: Rossmann/babelli generators, dm Ratgeber, familie.de + familienleben quizzes"
+babynamen finden tipps,de,A general discovery,informational,none,/de/blog/babynamen-finden (planned),Ratgeber + Stil-Test,P1,,"DE SERP 12 Dec: Rossmann/babelli generators, dm Ratgeber, familie.de + familienleben quizzes"
+vorname finden,de,A general discovery,informational,none,/de/blog/babynamen-finden (planned),Ratgeber + Stil-Test,P1,,"DE SERP 12 Dec: Rossmann/babelli generators, dm Ratgeber, familie.de + familienleben quizzes"
+namensfindung baby,de,A general discovery,informational,none,/de/blog/babynamen-finden (planned),Ratgeber + Stil-Test,P1,,"DE SERP 12 Dec: Rossmann/babelli generators, dm Ratgeber, familie.de + familienleben quizzes"
+vornamen finden test,de,A general discovery,informational,none,/de/blog/babynamen-finden (planned),Ratgeber + Stil-Test,P1,,"DE SERP 12 Dec: Rossmann/babelli generators, dm Ratgeber, familie.de + familienleben quizzes"
+namensgenerator baby,de,A general discovery,informational,none,/de/blog/babynamen-finden (planned),Ratgeber + Stil-Test,P1,,"DE SERP 12 Dec: Rossmann/babelli generators, dm Ratgeber, familie.de + familienleben quizzes"
+babynamen generator,de,A general discovery,informational,none,/de/blog/babynamen-finden (planned),Ratgeber + Stil-Test,P1,,"DE SERP 12 Dec: Rossmann/babelli generators, dm Ratgeber, familie.de + familienleben quizzes"
+welcher name passt zu meinem kind,de,A general discovery,informational,none,/de/blog/babynamen-finden (planned),Ratgeber + Stil-Test,P1,,"DE SERP 12 Dec: Rossmann/babelli generators, dm Ratgeber, familie.de + familienleben quizzes"
+we can't agree on a baby name,en,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/blog/how-to-agree-on-a-baby-name + /tools/baby-name-ranker,guide + tool,P0 (shipped),yes,"SERP: reddit, BabyCenter, SheKnows, Mumsnet, Quora; no tool"
+my husband hates every baby name i like,en,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/blog/how-to-agree-on-a-baby-name + /tools/baby-name-ranker,guide + tool,P0 (shipped),,"SERP: reddit, BabyCenter, SheKnows, Mumsnet, Quora; no tool"
+my wife doesn't like any baby names,en,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/blog/how-to-agree-on-a-baby-name + /tools/baby-name-ranker,guide + tool,P0 (shipped),,"SERP: reddit, BabyCenter, SheKnows, Mumsnet, Quora; no tool"
+how to agree on a baby name,en,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/blog/how-to-agree-on-a-baby-name + /tools/baby-name-ranker,guide + tool,P0 (shipped),,"SERP: reddit, BabyCenter, SheKnows, Mumsnet, Quora; no tool"
+how to narrow down baby names,en,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/blog/how-to-agree-on-a-baby-name + /tools/baby-name-ranker,guide + tool,P0 (shipped),,"SERP: reddit, BabyCenter, SheKnows, Mumsnet, Quora; no tool"
+how to narrow down a baby name list,en,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/blog/how-to-agree-on-a-baby-name + /tools/baby-name-ranker,guide + tool,P0 (shipped),yes,"SERP: reddit, BabyCenter, SheKnows, Mumsnet, Quora; no tool"
+how to choose between two baby names,en,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/blog/how-to-agree-on-a-baby-name + /tools/baby-name-ranker,guide + tool,P0 (shipped),,"SERP: reddit, BabyCenter, SheKnows, Mumsnet, Quora; no tool"
+baby name shortlist,en,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/blog/how-to-agree-on-a-baby-name + /tools/baby-name-ranker,guide + tool,P0 (shipped),,"SERP: reddit, BabyCenter, SheKnows, Mumsnet, Quora; no tool"
+rank baby names,en,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/blog/how-to-agree-on-a-baby-name + /tools/baby-name-ranker,guide + tool,P0 (shipped),,"SERP: reddit, BabyCenter, SheKnows, Mumsnet, Quora; no tool"
+baby name ranking tool,en,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/blog/how-to-agree-on-a-baby-name + /tools/baby-name-ranker,guide + tool,P0 (shipped),,"SERP: reddit, BabyCenter, SheKnows, Mumsnet, Quora; no tool"
+baby name decider,en,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/blog/how-to-agree-on-a-baby-name + /tools/baby-name-ranker,guide + tool,P0 (shipped),,"SERP: reddit, BabyCenter, SheKnows, Mumsnet, Quora; no tool"
+partner vetoes every baby name,en,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/blog/how-to-agree-on-a-baby-name + /tools/baby-name-ranker,guide + tool,P0 (shipped),,"SERP: reddit, BabyCenter, SheKnows, Mumsnet, Quora; no tool"
+who gets to name the baby,en,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/blog/how-to-agree-on-a-baby-name + /tools/baby-name-ranker,guide + tool,P0 (shipped),,"SERP: reddit, BabyCenter, SheKnows, Mumsnet, Quora; no tool"
+baby name veto rule,en,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/blog/how-to-agree-on-a-baby-name + /tools/baby-name-ranker,guide + tool,P0 (shipped),,"SERP: reddit, BabyCenter, SheKnows, Mumsnet, Quora; no tool"
+can't decide between two baby names,en,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/blog/how-to-agree-on-a-baby-name + /tools/baby-name-ranker,guide + tool,P0 (shipped),,"SERP: reddit, BabyCenter, SheKnows, Mumsnet, Quora; no tool"
+wir können uns nicht auf einen babynamen einigen,de,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/de/blog/babynamen-einigen + /de/tools/babynamen-ranking,Ratgeber + Werkzeug,P0 (shipped),yes,"SERP: reddit, hipp, fr.de, urbia, anwaltonline; no tool"
+können uns auf keinen namen einigen,de,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/de/blog/babynamen-einigen + /de/tools/babynamen-ranking,Ratgeber + Werkzeug,P0 (shipped),,"SERP: reddit, hipp, fr.de, urbia, anwaltonline; no tool"
+mein partner lehnt alle babynamen ab,de,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/de/blog/babynamen-einigen + /de/tools/babynamen-ranking,Ratgeber + Werkzeug,P0 (shipped),,"SERP: reddit, hipp, fr.de, urbia, anwaltonline; no tool"
+mein mann mag keinen namen,de,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/de/blog/babynamen-einigen + /de/tools/babynamen-ranking,Ratgeber + Werkzeug,P0 (shipped),,"SERP: reddit, hipp, fr.de, urbia, anwaltonline; no tool"
+uns gefällt kein einziger babyname,de,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/de/blog/babynamen-einigen + /de/tools/babynamen-ranking,Ratgeber + Werkzeug,P0 (shipped),,"SERP: reddit, hipp, fr.de, urbia, anwaltonline; no tool"
+babynamen einigen,de,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/de/blog/babynamen-einigen + /de/tools/babynamen-ranking,Ratgeber + Werkzeug,P0 (shipped),,"SERP: reddit, hipp, fr.de, urbia, anwaltonline; no tool"
+keine einigung babyname,de,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/de/blog/babynamen-einigen + /de/tools/babynamen-ranking,Ratgeber + Werkzeug,P0 (shipped),,"SERP: reddit, hipp, fr.de, urbia, anwaltonline; no tool"
+zwischen zwei namen entscheiden baby,de,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/de/blog/babynamen-einigen + /de/tools/babynamen-ranking,Ratgeber + Werkzeug,P0 (shipped),,"SERP: reddit, hipp, fr.de, urbia, anwaltonline; no tool"
+namensliste eingrenzen,de,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/de/blog/babynamen-einigen + /de/tools/babynamen-ranking,Ratgeber + Werkzeug,P0 (shipped),,"SERP: reddit, hipp, fr.de, urbia, anwaltonline; no tool"
+babynamen entscheiden,de,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/de/blog/babynamen-einigen + /de/tools/babynamen-ranking,Ratgeber + Werkzeug,P0 (shipped),,"SERP: reddit, hipp, fr.de, urbia, anwaltonline; no tool"
+wer entscheidet den namen des kindes,de,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/de/blog/babynamen-einigen + /de/tools/babynamen-ranking,Ratgeber + Werkzeug,P0 (shipped),,"SERP: reddit, hipp, fr.de, urbia, anwaltonline; no tool"
+vorname nach der geburt festlegen frist,de,B decision / conflict,informational,"page shipped 13 Dec (PR #24), no ranking yet",/de/blog/babynamen-einigen + /de/tools/babynamen-ranking,Ratgeber + Werkzeug,P0 (shipped),,"SERP: reddit, hipp, fr.de, urbia, anwaltonline; no tool"
+baby names that go with last name,en,C personalized,informational/tool,none,/tools/surname-fit (planned),tool + guide,P1,,
+first name that goes with last name,en,C personalized,informational/tool,none,/tools/surname-fit (planned),tool + guide,P1,,
+does this name go with my last name,en,C personalized,informational/tool,none,/tools/surname-fit (planned),tool + guide,P1,,
+baby name and surname compatibility,en,C personalized,informational/tool,none,/tools/surname-fit (planned),tool + guide,P1,,
+names that flow with last name,en,C personalized,informational/tool,none,/tools/surname-fit (planned),tool + guide,P1,,
+middle name generator,en,C personalized,informational/tool,none,/tools/surname-fit (planned),tool + guide,P1,,
+welcher vorname passt zu unserem nachnamen,de,C personalized,informational/tool,"page exists, not visible in 12 Dec checks",/de/blog/babyname-passend-zum-nachnamen (exists) + /de/tools/vorname-nachname (planned),Werkzeug,P1,yes,
+vorname passend zum nachnamen,de,C personalized,informational/tool,"page exists, not visible in 12 Dec checks",/de/blog/babyname-passend-zum-nachnamen (exists) + /de/tools/vorname-nachname (planned),Werkzeug,P1,,
+vorname nachname kombination test,de,C personalized,informational/tool,"page exists, not visible in 12 Dec checks",/de/blog/babyname-passend-zum-nachnamen (exists) + /de/tools/vorname-nachname (planned),Werkzeug,P1,,
+passt der vorname zum nachnamen,de,C personalized,informational/tool,"page exists, not visible in 12 Dec checks",/de/blog/babyname-passend-zum-nachnamen (exists) + /de/tools/vorname-nachname (planned),Werkzeug,P1,,
+zweitname finden,de,C personalized,informational/tool,"page exists, not visible in 12 Dec checks",/de/blog/babyname-passend-zum-nachnamen (exists) + /de/tools/vorname-nachname (planned),Werkzeug,P1,,
+vorname zu langem nachnamen,de,C personalized,informational/tool,"page exists, not visible in 12 Dec checks",/de/blog/babyname-passend-zum-nachnamen (exists) + /de/tools/vorname-nachname (planned),Werkzeug,P1,,
+sibling name generator,en,C sibling,informational/tool,none,/tools/sibling-names (planned),tool,P2,,
+names that go with sibling,en,C sibling,informational/tool,none,/tools/sibling-names (planned),tool,P2,,
+brother name for,en,C sibling,informational/tool,none,/tools/sibling-names (planned),tool,P2,,
+sister name for,en,C sibling,informational/tool,none,/tools/sibling-names (planned),tool,P2,,
+sibling names that go together,en,C sibling,informational/tool,none,/tools/sibling-names (planned),tool,P2,,
+twin names,en,C sibling,informational/tool,none,/tools/sibling-names (planned),tool,P2,,
+welcher name passt zum geschwisterkind,de,C sibling,informational/tool,none,/de/tools/geschwisternamen (planned),Werkzeug,P2,,
+geschwisternamen die zusammenpassen,de,C sibling,informational/tool,none,/de/tools/geschwisternamen (planned),Werkzeug,P2,,
+geschwisternamen generator,de,C sibling,informational/tool,none,/de/tools/geschwisternamen (planned),Werkzeug,P2,,
+zwillingsnamen,de,C sibling,informational/tool,none,/de/tools/geschwisternamen (planned),Werkzeug,P2,,
+bruder für emma name,de,C sibling,informational/tool,none,/de/tools/geschwisternamen (planned),Werkzeug,P2,,
+schwester für paul name,de,C sibling,informational/tool,none,/de/tools/geschwisternamen (planned),Werkzeug,P2,,
+names similar to olivia,en,C similar,informational,partly: /names pages,/names/<slug> similar-names block (Tool 5),name page section,P1,,each served by existing /names pages once similar-names block is stronger
+names like emma,en,C similar,informational,partly: /names pages,/names/<slug> similar-names block (Tool 5),name page section,P1,,each served by existing /names pages once similar-names block is stronger
+names like oliver,en,C similar,informational,partly: /names pages,/names/<slug> similar-names block (Tool 5),name page section,P1,,each served by existing /names pages once similar-names block is stronger
+names similar to mila,en,C similar,informational,partly: /names pages,/names/<slug> similar-names block (Tool 5),name page section,P1,,each served by existing /names pages once similar-names block is stronger
+names like theo,en,C similar,informational,partly: /names pages,/names/<slug> similar-names block (Tool 5),name page section,P1,,each served by existing /names pages once similar-names block is stronger
+names similar to luna,en,C similar,informational,partly: /names pages,/names/<slug> similar-names block (Tool 5),name page section,P1,,each served by existing /names pages once similar-names block is stronger
+alternatives to amelia,en,C similar,informational,partly: /names pages,/names/<slug> similar-names block (Tool 5),name page section,P1,,each served by existing /names pages once similar-names block is stronger
+names like isla,en,C similar,informational,partly: /names pages,/names/<slug> similar-names block (Tool 5),name page section,P1,,each served by existing /names pages once similar-names block is stronger
+namen ähnlich wie emilia,de,C similar,informational,partly: /names pages,/names/<slug> + DE lists,name page section,P2,,
+namen wie mila,de,C similar,informational,partly: /names pages,/names/<slug> + DE lists,name page section,P2,,
+ähnliche namen wie emma,de,C similar,informational,partly: /names pages,/names/<slug> + DE lists,name page section,P2,,
+namen ähnlich wie noah,de,C similar,informational,partly: /names pages,/names/<slug> + DE lists,name page section,P2,,
+alternativen zu sophia,de,C similar,informational,partly: /names pages,/names/<slug> + DE lists,name page section,P2,,
+baby name style quiz,en,C taste,informational/tool,none,/tools/baby-name-style-quiz (planned),quiz,P1,,
+what baby name should i choose quiz,en,C taste,informational/tool,none,/tools/baby-name-style-quiz (planned),quiz,P1,,
+baby name quiz,en,C taste,informational/tool,none,/tools/baby-name-style-quiz (planned),quiz,P1,,
+baby names based on my taste,en,C taste,informational/tool,none,/tools/baby-name-style-quiz (planned),quiz,P1,,
+baby name personality quiz,en,C taste,informational/tool,none,/tools/baby-name-style-quiz (planned),quiz,P1,,
+find my baby naming style,en,C taste,informational/tool,none,/tools/baby-name-style-quiz (planned),quiz,P1,,
+babynamen test,de,C taste,informational/tool,none,/de/tools/namens-stil-test (planned),Quiz,P1,,familie.de + familienleben.ch quizzes rank
+welcher vorname passt zu uns test,de,C taste,informational/tool,none,/de/tools/namens-stil-test (planned),Quiz,P1,,familie.de + familienleben.ch quizzes rank
+babynamen quiz,de,C taste,informational/tool,none,/de/tools/namens-stil-test (planned),Quiz,P1,,familie.de + familienleben.ch quizzes rank
+namens test baby,de,C taste,informational/tool,none,/de/tools/namens-stil-test (planned),Quiz,P1,,familie.de + familienleben.ch quizzes rank
+vornamen stil,de,C taste,informational/tool,none,/de/tools/namens-stil-test (planned),Quiz,P1,,familie.de + familienleben.ch quizzes rank
+best baby name app,en,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/blog/best-baby-name-apps, /blog/baby-name-app-for-couples, /blog/baby-name-app-like-tinder",comparison,P1 (exists),,12 Dec: Namore absent top10 Firecrawl web for couples + tinder
+best baby name app for couples,en,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/blog/best-baby-name-apps, /blog/baby-name-app-for-couples, /blog/baby-name-app-like-tinder",comparison,P1 (exists),yes,12 Dec: Namore absent top10 Firecrawl web for couples + tinder
+baby name app for couples,en,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/blog/best-baby-name-apps, /blog/baby-name-app-for-couples, /blog/baby-name-app-like-tinder",comparison,P1 (exists),,12 Dec: Namore absent top10 Firecrawl web for couples + tinder
+tinder for baby names,en,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/blog/best-baby-name-apps, /blog/baby-name-app-for-couples, /blog/baby-name-app-like-tinder",comparison,P1 (exists),yes,12 Dec: Namore absent top10 Firecrawl web for couples + tinder
+baby name app like tinder,en,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/blog/best-baby-name-apps, /blog/baby-name-app-for-couples, /blog/baby-name-app-like-tinder",comparison,P1 (exists),,12 Dec: Namore absent top10 Firecrawl web for couples + tinder
+baby name app without ads,en,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/blog/best-baby-name-apps, /blog/baby-name-app-for-couples, /blog/baby-name-app-like-tinder",comparison,P1 (exists),,12 Dec: Namore absent top10 Firecrawl web for couples + tinder
+free baby name matching app,en,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/blog/best-baby-name-apps, /blog/baby-name-app-for-couples, /blog/baby-name-app-like-tinder",comparison,P1 (exists),,12 Dec: Namore absent top10 Firecrawl web for couples + tinder
+baby name swipe app,en,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/blog/best-baby-name-apps, /blog/baby-name-app-for-couples, /blog/baby-name-app-like-tinder",comparison,P1 (exists),,12 Dec: Namore absent top10 Firecrawl web for couples + tinder
+baby name app no subscription,en,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/blog/best-baby-name-apps, /blog/baby-name-app-for-couples, /blog/baby-name-app-like-tinder",comparison,P1 (exists),,12 Dec: Namore absent top10 Firecrawl web for couples + tinder
+baby name app to use with partner,en,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/blog/best-baby-name-apps, /blog/baby-name-app-for-couples, /blog/baby-name-app-like-tinder",comparison,P1 (exists),,12 Dec: Namore absent top10 Firecrawl web for couples + tinder
+baby name matching app,en,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/blog/best-baby-name-apps, /blog/baby-name-app-for-couples, /blog/baby-name-app-like-tinder",comparison,P1 (exists),,12 Dec: Namore absent top10 Firecrawl web for couples + tinder
+app to choose baby name with partner,en,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/blog/best-baby-name-apps, /blog/baby-name-app-for-couples, /blog/baby-name-app-like-tinder",comparison,P1 (exists),,12 Dec: Namore absent top10 Firecrawl web for couples + tinder
+babynamen app für paare,de,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/de/blog/beste-babynamen-apps, /de/blog/babynamen-app-fuer-paare, /de/blog/babynamen-app-wie-tinder",Vergleich,P1 (exists),yes,
+beste babynamen app,de,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/de/blog/beste-babynamen-apps, /de/blog/babynamen-app-fuer-paare, /de/blog/babynamen-app-wie-tinder",Vergleich,P1 (exists),,
+babynamen swipen mit partner,de,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/de/blog/beste-babynamen-apps, /de/blog/babynamen-app-fuer-paare, /de/blog/babynamen-app-wie-tinder",Vergleich,P1 (exists),,
+babynamen app wie tinder,de,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/de/blog/beste-babynamen-apps, /de/blog/babynamen-app-fuer-paare, /de/blog/babynamen-app-wie-tinder",Vergleich,P1 (exists),,
+babynamen app kostenlos,de,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/de/blog/beste-babynamen-apps, /de/blog/babynamen-app-fuer-paare, /de/blog/babynamen-app-wie-tinder",Vergleich,P1 (exists),,
+babynamen app ohne werbung,de,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/de/blog/beste-babynamen-apps, /de/blog/babynamen-app-fuer-paare, /de/blog/babynamen-app-wie-tinder",Vergleich,P1 (exists),,
+babynamen app ohne abo,de,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/de/blog/beste-babynamen-apps, /de/blog/babynamen-app-fuer-paare, /de/blog/babynamen-app-wie-tinder",Vergleich,P1 (exists),,
+vornamen app,de,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/de/blog/beste-babynamen-apps, /de/blog/babynamen-app-fuer-paare, /de/blog/babynamen-app-wie-tinder",Vergleich,P1 (exists),,
+namensfinder app,de,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/de/blog/beste-babynamen-apps, /de/blog/babynamen-app-fuer-paare, /de/blog/babynamen-app-wie-tinder",Vergleich,P1 (exists),,
+babynamen app match,de,D app discovery,commercial,"page exists, not visible in 12 Dec checks","/de/blog/beste-babynamen-apps, /de/blog/babynamen-app-fuer-paare, /de/blog/babynamen-app-wie-tinder",Vergleich,P1 (exists),,
+application prénom bébé couple,fr,D app discovery,commercial,"page exists, not visible in 12 Dec checks",/fr/blog/* (exists),comparaison,P3,,
+appli prénom bébé tinder,fr,D app discovery,commercial,"page exists, not visible in 12 Dec checks",/fr/blog/* (exists),comparaison,P3,,
+meilleure application prénom bébé,fr,D app discovery,commercial,"page exists, not visible in 12 Dec checks",/fr/blog/* (exists),comparaison,P3,,
+application prénom bébé gratuite,fr,D app discovery,commercial,"page exists, not visible in 12 Dec checks",/fr/blog/* (exists),comparaison,P3,,
+app nombres de bebé para parejas,es,D app discovery,commercial,none,/es/ (home),landing,P3,,12 Dec: Namore #6 for ES couples query
+aplicación para elegir nombre de bebé en pareja,es,D app discovery,commercial,none,/es/ (home),landing,P3,,12 Dec: Namore #6 for ES couples query
+tinder de nombres de bebé,es,D app discovery,commercial,none,/es/ (home),landing,P3,,12 Dec: Namore #6 for ES couples query
+mejor app nombres de bebé,es,D app discovery,commercial,none,/es/ (home),landing,P3,,12 Dec: Namore #6 for ES couples query
+rare but familiar baby names,en,E style / cultural,informational,partly: /names pages,"/names/origin/*, /names/popular, planned quality-gated collections",collection,P2,,
+timeless short girl names,en,E style / cultural,informational,partly: /names pages,"/names/origin/*, /names/popular, planned quality-gated collections",collection,P2,,
+strong uncommon boy names,en,E style / cultural,informational,partly: /names pages,"/names/origin/*, /names/popular, planned quality-gated collections",collection,P2,,
+international baby names,en,E style / cultural,informational,partly: /names pages,"/names/origin/*, /names/popular, planned quality-gated collections",collection,P2,,
+names that work in german and english,en,E style / cultural,informational,partly: /names pages,"/names/origin/*, /names/popular, planned quality-gated collections",collection,P2,,
+names that work in multiple languages,en,E style / cultural,informational,partly: /names pages,"/names/origin/*, /names/popular, planned quality-gated collections",collection,P2,,
+short baby names,en,E style / cultural,informational,partly: /names pages,"/names/origin/*, /names/popular, planned quality-gated collections",collection,P2,,
+two syllable boy names,en,E style / cultural,informational,partly: /names pages,"/names/origin/*, /names/popular, planned quality-gated collections",collection,P2,,
+vintage baby names,en,E style / cultural,informational,partly: /names pages,"/names/origin/*, /names/popular, planned quality-gated collections",collection,P2,,
+nature baby names,en,E style / cultural,informational,partly: /names pages,"/names/origin/*, /names/popular, planned quality-gated collections",collection,P2,,
+baby names with meaning strength,en,E style / cultural,informational,partly: /names pages,"/names/origin/*, /names/popular, planned quality-gated collections",collection,P2,,
+gender neutral baby names,en,E style / cultural,informational,partly: /names pages,"/names/origin/*, /names/popular, planned quality-gated collections",collection,P2,,
+biblical baby names uncommon,en,E style / cultural,informational,partly: /names pages,"/names/origin/*, /names/popular, planned quality-gated collections",collection,P2,,
+old fashioned names coming back,en,E style / cultural,informational,partly: /names pages,"/names/origin/*, /names/popular, planned quality-gated collections",collection,P2,,
+seltene aber nicht ausgefallene vornamen,de,E style / cultural,informational,none,/de/vornamen/* (17 lists exist),Liste,P2,,
+kurze mädchennamen,de,E style / cultural,informational,none,/de/vornamen/* (17 lists exist),Liste,P2,,
+zeitlose jungennamen,de,E style / cultural,informational,none,/de/vornamen/* (17 lists exist),Liste,P2,,
+internationale vornamen,de,E style / cultural,informational,none,/de/vornamen/* (17 lists exist),Liste,P2,,
+vornamen deutsch englisch,de,E style / cultural,informational,none,/de/vornamen/* (17 lists exist),Liste,P2,,
+namen die in allen sprachen funktionieren,de,E style / cultural,informational,none,/de/vornamen/* (17 lists exist),Liste,P2,,
+nordische vornamen,de,E style / cultural,informational,none,/de/vornamen/* (17 lists exist),Liste,P2,,
+vornamen mit zwei silben,de,E style / cultural,informational,none,/de/vornamen/* (17 lists exist),Liste,P2,,
+altmodische vornamen wieder modern,de,E style / cultural,informational,none,/de/vornamen/* (17 lists exist),Liste,P2,,
+seltene jungennamen,de,E style / cultural,informational,none,/de/vornamen/* (17 lists exist),Liste,P2,,
+names that work in english and spanish,en,E international,informational/tool,none,/tools/international-names (planned),tool,P2,,
+names that work in english and italian,en,E international,informational/tool,none,/tools/international-names (planned),tool,P2,,
+bilingual baby names,en,E international,informational/tool,none,/tools/international-names (planned),tool,P2,,
+multicultural baby names,en,E international,informational/tool,none,/tools/international-names (planned),tool,P2,,
+names easy to pronounce in many languages,en,E international,informational/tool,none,/tools/international-names (planned),tool,P2,,
+babyname app alternative,en,F alternatives,commercial,"page exists, not visible in 12 Dec checks","/blog/babyname-alternative, /blog/namore-vs-baby-name-together",comparison,P2 (exists),,
+baby name together alternative,en,F alternatives,commercial,"page exists, not visible in 12 Dec checks","/blog/babyname-alternative, /blog/namore-vs-baby-name-together",comparison,P2 (exists),,
+nameberry app alternative,en,F alternatives,commercial,"page exists, not visible in 12 Dec checks","/blog/babyname-alternative, /blog/namore-vs-baby-name-together",comparison,P2 (exists),,
+best free alternative baby name app,en,F alternatives,commercial,"page exists, not visible in 12 Dec checks","/blog/babyname-alternative, /blog/namore-vs-baby-name-together",comparison,P2 (exists),,
+baby name genius alternative,en,F alternatives,commercial,"page exists, not visible in 12 Dec checks","/blog/babyname-alternative, /blog/namore-vs-baby-name-together",comparison,P2 (exists),,
+kinder baby names alternative,en,F alternatives,commercial,"page exists, not visible in 12 Dec checks","/blog/babyname-alternative, /blog/namore-vs-baby-name-together",comparison,P2 (exists),,
+charliesnames alternative,de,F alternatives,commercial,"page exists, not visible in 12 Dec checks","/de/blog/namore-vs-charliesnames, /de/blog/namore-vs-kinder, ...",Vergleich,P2 (exists),,
+kinder app alternative babynamen,de,F alternatives,commercial,"page exists, not visible in 12 Dec checks","/de/blog/namore-vs-charliesnames, /de/blog/namore-vs-kinder, ...",Vergleich,P2 (exists),,
+unser baby name app alternative,de,F alternatives,commercial,"page exists, not visible in 12 Dec checks","/de/blog/namore-vs-charliesnames, /de/blog/namore-vs-kinder, ...",Vergleich,P2 (exists),,
+mini marvin alternative,de,F alternatives,commercial,"page exists, not visible in 12 Dec checks","/de/blog/namore-vs-charliesnames, /de/blog/namore-vs-kinder, ...",Vergleich,P2 (exists),,
+babyname app alternative,de,F alternatives,commercial,"page exists, not visible in 12 Dec checks","/de/blog/namore-vs-charliesnames, /de/blog/namore-vs-kinder, ...",Vergleich,P2 (exists),,
