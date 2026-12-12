@@ -930,7 +930,7 @@
      same page) ask /api/join-info who invited them. The other half is the
      control: the page as it was. Compare join_store_clicked and the app's
      partner_joined_session by join_personal_arm.
-     The intro stays invisible for at most 800ms while the answer is on its
+     The intro stays invisible for at most 1500ms while the answer is on its
      way; if it is late or fails, the generic page shows and never swaps. */
   var PERSONAL_SHARE=0.5, PERSONAL_MIN_LIKES=3, personal={arm:'control',mode:'none'};
   function codeBucket(c){var h=0;for(var i=0;i<c.length;i++)h=(h*31+c.charCodeAt(i))>>>0;return (h%100)/100;}
@@ -975,7 +975,7 @@
   function reveal(){
     document.body.classList.remove('hold');document.body.classList.add('go');
     try{ if(window.posthog&&window.posthog.register) window.posthog.register({join_personal_arm:personal.arm,join_personal_mode:personal.mode}); }catch(e){}
-    track('join_personal_resolved',{arm:personal.arm,mode:personal.mode,ms:personal.ms||0,
+    track('join_personal_resolved',{arm:personal.arm,mode:personal.mode,ms:personal.ms||0,why:personal.why||'',
       likes_bucket:personal.likes==null?null:(personal.likes>=50?'50+':personal.likes>=20?'20-49':personal.likes>=PERSONAL_MIN_LIKES?'3-19':'0-2'),
       has_inviter_name:!!personal.a,has_partner_name:!!personal.b});
   }
@@ -984,14 +984,14 @@
     personal.arm='personal';
     var done=false,t0=Date.now();
     document.body.classList.add('hold');
-    var timer=setTimeout(function(){if(!done){done=true;personal.mode='timeout';reveal();}},800);
+    var timer=setTimeout(function(){if(!done){done=true;personal.mode='timeout';reveal();}},1500);
     fetch('/api/join-info?code='+encodeURIComponent(code),{credentials:'omit'})
       .then(function(r){return r.ok?r.json():{ok:false};})
       .then(function(d){
         if(done)return; done=true; clearTimeout(timer); personal.ms=Date.now()-t0;
         if(d&&d.ok){personal.a=d.a;personal.b=d.b;personal.likes=d.likes|0;
           personal.mode=showPersonal({a:d.a,b:d.b,likes:d.likes|0});fitToBar();}
-        else personal.mode='unknown';
+        else{personal.mode='unknown';personal.why=(d&&typeof d.why==='string')?d.why.slice(0,20):'';}
         reveal();
       })
       .catch(function(){if(done)return;done=true;clearTimeout(timer);personal.mode='error';reveal();});
