@@ -346,3 +346,127 @@ function overlap(arr: string[], set: Set<string>): number {
   for (const x of arr) if (set.has(x)) n++;
   return n;
 }
+
+// ---------------------------------------------------------------------------
+// Similar names v2 (2026-12-13, docs/growth backlog B2).
+//
+// The old related block mixed every signal into one score, so "similar to
+// Olivia" could mean "also Latin" or "also melodic" without saying which.
+// v2 returns small groups, each with ONE stated reason, so the page can say
+// why a name is there:
+//   - spellings: same phonetic_key (Theodor / Theodore), shown separately
+//   - sound:     same gender, same syllable count, shared ending / first
+//                letter, similar length; spelling variants excluded
+//   - roots:     same origin, same gender, ranked by style/vibe overlap
+//   - feel:      shared style/vibe tags from a DIFFERENT origin
+// Ties break on popularity (country_count, then popularity_rank) and then
+// alphabetically, so the link graph is stable between builds.
+// Indexes are built once per build; per page we only scan small buckets,
+// not all 18k names (the v1 scorer was O(N) per page with string splits).
+// ---------------------------------------------------------------------------
+
+export interface SimilarGroups {
+  spellings: NameRow[];
+  sound: NameRow[];
+  roots: NameRow[];
+  feel: NameRow[];
+}
+
+interface Feat {
+  row: NameRow;
+  lower: string;
+  end2: string;
+  first: string;
+  syl: number | null;
+  tags: Set<string>;
+  pop: number; // higher = better known
+}
+
+interface SimilarIndex {
+  feats: Map<string, Feat>;
+  byPhon: Map<string, Feat[]>;
+  bySoundBucket: Map<string, Feat[]>; // gender|syllables
+  byOriginGender: Map<string, Feat[]>;
+  byTagGender: Map<string, Feat[]>;
+}
+
+let similarIndex: SimilarIndex | null = null;
+
+function featOf(r: NameRow): Feat {
+  const lower = r.name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const tags = new Set([...splitTags(r.style_tags), ...splitTags(r.vibe_tags)]);
+  const pop = (r.country_count ?? 0) * 1000 + (r.popularity_rank ? Math.max(0, 1000 - Math.min(r.popularity_rank, 1000)) : 0);
+  return { row: r, lower, end2: lower.slice(-2), first: lower[0] ?? '', syl: r.syllable_count ?? null, tags, pop };
+}
+
+const push = <K, V>(m: Map<K, V[]>, k: K, v: V) => {
+  const a = m.get(k);
+  if (a) a.push(v); else m.set(k, [v]);
+};
+
+function buildSimilarIndex(all: NameRow[]): SimilarIndex {
+  const idx: SimilarIndex = { feats: new Map(), byPhon: new Map(), bySoundBucket: new Map(), byOriginGender: new Map(), byTagGender: new Map() };
+  for (const r of all) {
+    const f = featOf(r);
+    idx.feats.set(r.id, f);
+    if (r.phonetic_key) push(idx.byPhon, r.phonetic_key, f);
+    if (f.syl) push(idx.bySoundBucket, `${r.gender ?? ''}|${f.syl}`, f);
+    if (r.origin) push(idx.byOriginGender, `${r.origin}|${r.gender ?? ''}`, f);
+    for (const t of f.tags) push(idx.byTagGender, `${t}|${r.gender ?? ''}`, f);
+  }
+  return idx;
+}
+
+function rankBy(cands: Iterable<Feat>, score: (f: Feat) => number, n: number, skip: Set<string>): NameRow[] {
+  const out: { f: Feat; s: number }[] = [];
+  for (const f of cands) {
+    if (skip.has(f.row.id)) continue;
+    const s = score(f);
+    if (s > 0) out.push({ f, s });
+  }
+  out.sort((a, b) => b.s - a.s || b.f.pop - a.f.pop || a.f.row.name.localeCompare(b.f.row.name));
+  const res: NameRow[] = [];
+  for (const { f } of out) {
+    if (res.length >= n) break;
+    res.push(f.row);
+    skip.add(f.row.id);
+  }
+  return res;
+}
+
+export function findSimilarGroups(target: NameRow, all: NameRow[], per = 4): SimilarGroups {
+  similarIndex ??= buildSimilarIndex(all);
+  const idx = similarIndex;
+  const t = idx.feats.get(target.id) ?? featOf(target);
+  const skip = new Set<string>([target.id]);
+
+  // Other spellings first, so they never count as "sounds like".
+  const spellings = target.phonetic_key
+    ? rankBy((idx.byPhon.get(target.phonetic_key) ?? []).filter((f) => f.row.gender === target.gender || f.row.gender === 'U' || target.gender === 'U'), () => 1, per, skip)
+    : [];
+  // Keep every same-key name out of the other groups, even beyond `per`.
+  if (target.phonetic_key) for (const f of idx.byPhon.get(target.phonetic_key) ?? []) skip.add(f.row.id);
+
+  const sound = t.syl
+    ? rankBy(idx.bySoundBucket.get(`${target.gender ?? ''}|${t.syl}`) ?? [], (f) => {
+        let s = 0;
+        if (f.end2 && f.end2 === t.end2) s += 3;
+        else if (f.lower.slice(-1) === t.lower.slice(-1)) s += 1;
+        if (f.first === t.first) s += 1;
+        if (Math.abs(f.lower.length - t.lower.length) <= 1) s += 1;
+        return s >= 3 ? s : 0; // demand a real echo in sound, not only same syllables
+      }, per, skip)
+    : [];
+
+  const overlap = (f: Feat) => { let n = 0; for (const x of f.tags) if (t.tags.has(x)) n++; return n; };
+
+  const roots = target.origin
+    ? rankBy(idx.byOriginGender.get(`${target.origin}|${target.gender ?? ''}`) ?? [], (f) => 1 + overlap(f), per, skip)
+    : [];
+
+  const feelPool = new Set<Feat>();
+  for (const tag of t.tags) for (const f of idx.byTagGender.get(`${tag}|${target.gender ?? ''}`) ?? []) feelPool.add(f);
+  const feel = rankBy(feelPool, (f) => (f.row.origin && f.row.origin === target.origin ? 0 : overlap(f) >= 2 ? overlap(f) : 0), per, skip);
+
+  return { spellings, sound, roots, feel };
+}

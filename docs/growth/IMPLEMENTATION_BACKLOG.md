@@ -5,7 +5,7 @@ Score = evidence x unique value x conversion closeness / effort. Status as of 13
 | # | Item | Why | Effort | Status |
 |---|---|---|---|---|
 | B1 | Shortlist ranker for two EN/DE + "can't agree" guides | forums-only SERPs, core USP | M | PR #24, waiting merge |
-| B2 | Similar names v2 on name pages (sound, length, popularity band, origin; 8 names grouped by reason) | 18.6k pages get better internal links + "names like X" intent, no new files | S | next |
+| B2 | Similar names v2 on name pages: groups "Sounds like", "Also <origin>", "Same feel, different roots", "Other spellings", each with its reason | 18.6k pages get better internal links + "names like X" intent, no new files | S | in PR #24 (logic tested on synthetic set; real-data check after deploy) |
 | B3 | Baby name style quiz EN/DE (pick between real names, result = style + 10 names from catalogue) | DE discovery SERPs are quizzes/generators | M | planned |
 | B4 | Surname fit check EN/DE (syllables, ending/initial clash, alliteration, length rhythm; explains the rules) | "passt zum Nachnamen" + Julian's 5th query | M | planned |
 | B5 | Guide "How to choose a baby name" EN/DE linking B3/B4/B1 | general discovery queries 0/5 | S | planned |
