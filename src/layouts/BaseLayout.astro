@@ -31,6 +31,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import { FR_LIVE } from '../data/fr-live';
+import NameShelf from '../components/NameShelf.astro';
 
 export interface Props {
   title: string;
@@ -70,6 +71,8 @@ const {
 
 const OG_LOCALE: Record<string, string> = { en: 'en_US', de: 'de_DE', es: 'es_ES', fr: 'fr_FR' };
 const isFr = lang === 'fr';
+/** "Your list" (hearts + bottom bar) lives on the name pages only. */
+const showShelf = /^\/(names|de\/vornamen)(\/|$)/.test(Astro.url.pathname);
 const ogAlt = isFr && !Astro.props.ogImageAlt
   ? 'Namore\u00a0: trouvez un prénom que vous aimez tous les deux. L’appli de prénoms privée pour les couples.'
   : ogImageAlt;
@@ -205,5 +208,6 @@ const googlePlayUrl = `https://play.google.com/store/apps/details?id=com.julian.
         </span>
       )}
     </footer>
+    {showShelf && <NameShelf />}
   </body>
 </html>
