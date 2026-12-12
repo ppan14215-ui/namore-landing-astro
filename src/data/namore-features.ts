@@ -78,7 +78,7 @@ export type Lang = 'de' | 'en' | 'es' | 'fr';
 
 /** Language-neutral counted facts. Numbers live here and nowhere else. */
 export const FACTS = {
-  names: 18413,
+  names: 18589,
   namesWithNicknames: 8578,
   nicknamePct: 56,
   namesNl: 11182,
@@ -216,19 +216,19 @@ export const FEATURES: Feature[] = [
     proof: 'Counted in Supabase 2026-08-19: meaning, pronunciation, country_ranks, trend_context, trend_label, longevity_read, style_tags, vibe_tags, syllable_count all 15,182/15,182. Nicknames deliberately excluded from the "every name" list — only 8,578.',
     de: {
       title: 'Auf jedem Namen steht mehr als eine Bedeutung',
-      body: 'Alle 18.000+ Namen haben Bedeutung, Herkunft, Aussprache, Rang in mehreren Ländern, eine Trend-Einordnung und eine Einschätzung, ob der Name Bestand hat, ausgeschrieben auf Deutsch, Englisch und Spanisch.',
+      body: 'Alle 18.500+ Namen haben Bedeutung, Herkunft, Aussprache, Rang in mehreren Ländern, eine Trend-Einordnung und eine Einschätzung, ob der Name Bestand hat, ausgeschrieben auf Deutsch, Englisch und Spanisch.',
     },
     en: {
       title: 'Every name carries more than a meaning',
-      body: 'All 18,000+ names come with meaning, origin, pronunciation, rank in several countries, a trend read and whether the name lasts, written out in English, German and Spanish.',
+      body: 'All 18,500+ names come with meaning, origin, pronunciation, rank in several countries, a trend read and whether the name lasts, written out in English, German and Spanish.',
     },
     es: {
       title: 'Cada nombre lleva más que un significado',
-      body: 'Los más de 18.000 nombres incluyen significado, origen, pronunciación, número de sílabas, rasgos de estilo, posiciones reales en varios países, una lectura de tendencia y una valoración de si el nombre perdura, escrito como frase, no como etiqueta. Completo en español, alemán e inglés. Hay diminutivos en algo más de la mitad.',
+      body: 'Los más de 18.500 nombres incluyen significado, origen, pronunciación, número de sílabas, rasgos de estilo, posiciones reales en varios países, una lectura de tendencia y una valoración de si el nombre perdura, escrito como frase, no como etiqueta. Completo en español, alemán e inglés. Hay diminutivos en algo más de la mitad.',
     },
     fr: {
       title: 'Chaque prénom porte plus qu’une signification',
-      body: 'Les plus de 18 000 prénoms ont leur signification, leur origine, leur prononciation, leur classement dans plusieurs pays, une tendance et une appréciation de leur longévité, en français, en anglais, en allemand et en espagnol.',
+      body: 'Les plus de 18 500 prénoms ont leur signification, leur origine, leur prononciation, leur classement dans plusieurs pays, une tendance et une appréciation de leur longévité, en français, en anglais, en allemand et en espagnol.',
     },
   },
   {
@@ -336,19 +336,19 @@ export const FEATURES: Feature[] = [
     proof: 'Counted in Supabase 2026-08-19: meaning_short, longevity_read and trend_context each populated 15,182/15,182 in EN, DE and ES. ⚠️ This is CONTENT, not UI count — Kinder\u2019s own listing advertises 23 interface languages, Baby Name Together 9, Baby Name Genius 10. NEVER claim more languages than they have; claim that the name material itself is written, not machine-translated UI over an English database.',
     de: {
       title: 'Drei Sprachen, voll ausgeschrieben',
-      body: 'Bedeutung, Herkunft, Trend und die Einschätzung, ob ein Name Bestand hat, sind für alle 18.000+ Namen auf Deutsch, Englisch und Spanisch geschrieben, nicht nur die Knöpfe übersetzt.',
+      body: 'Bedeutung, Herkunft, Trend und die Einschätzung, ob ein Name Bestand hat, sind für alle 18.500+ Namen auf Deutsch, Englisch und Spanisch geschrieben, nicht nur die Knöpfe übersetzt.',
     },
     en: {
       title: 'Three languages, fully written',
-      body: 'Meaning, origin, trend read and whether a name lasts are written out in English, German and Spanish for all 18,000+ names, not just translated buttons.',
+      body: 'Meaning, origin, trend read and whether a name lasts are written out in English, German and Spanish for all 18,500+ names, not just translated buttons.',
     },
     es: {
       title: 'Tres idiomas, del contenido, no de los botones',
-      body: 'Otras apps ofrecen más idiomas de interfaz que nosotros. Lo que tenemos es contenido escrito: significado, origen, tendencia y durabilidad, completos en español, alemán e inglés. Más de 18.000 nombres, tres veces.',
+      body: 'Otras apps ofrecen más idiomas de interfaz que nosotros. Lo que tenemos es contenido escrito: significado, origen, tendencia y durabilidad, completos en español, alemán e inglés. Más de 18.500 nombres, tres veces.',
     },
     fr: {
       title: 'Quatre langues, entièrement rédigées',
-      body: 'Signification, origine, tendance et longévité sont rédigées en français, en anglais, en allemand et en espagnol pour plus de 18 000 prénoms, pas seulement les boutons.',
+      body: 'Signification, origine, tendance et longévité sont rédigées en français, en anglais, en allemand et en espagnol pour plus de 18 500 prénoms, pas seulement les boutons.',
     },
   },
   {
