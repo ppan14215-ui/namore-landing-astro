@@ -1,0 +1,145 @@
+---
+/**
+ * /tools/first-and-last-name-checker: does a first name go with our last name?
+ *
+ * Built 2026-12-13 (backlog B4, tool_id surname_fit). Targets "first name that
+ * goes with last name", "does this name go with my last name", "names that
+ * flow with last name" (docs/growth/KEYWORD_MAP.csv). The answer comes first
+ * (rules in one paragraph, good for AI answers), then the tool, then each rule
+ * explained openly. Guide: /blog/first-and-last-name-combinations.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SurnameFit from '../../components/SurnameFit.astro';
+
+const B = 'https://www.namore.app';
+const canonical = `${B}/tools/first-and-last-name-checker`;
+const alternates = [
+  { hreflang: 'en', href: canonical },
+  { hreflang: 'de', href: `${B}/de/tools/vorname-nachname-check` },
+  { hreflang: 'x-default', href: canonical },
+];
+
+const faqs = [
+  {
+    q: 'How do I know if a first name goes with my last name?',
+    a: 'Say the full name out loud a few times and check five things: a different number of syllables in the first and last name, a clean break where the two meet, endings that do not rhyme, a total length that is easy to say, and initials that do not spell a word. This checker does all five as you type.',
+  },
+  {
+    q: 'Should a short last name have a long first name?',
+    a: 'Usually a contrast sounds rounder: a one-syllable last name like Clark or Schmidt sits well with a two- or three-syllable first name, and a long last name with a short first name. Even lengths can work too, as long as the stress falls in different places.',
+  },
+  {
+    q: 'What does it mean when a name "runs together"?',
+    a: 'The first name ends on the sound the last name starts with, or both meet on a vowel. Anna Abel can sound like one word, and in Max Schmidt the two hissing sounds bump into each other. It is not wrong, but people will mishear it more often.',
+  },
+  {
+    q: 'Do middle names change the result?',
+    a: 'Yes. Type the middle name after a space. It adds beats to the rhythm, changes the initials, and a longer middle name can soften two short names like Jack Clark.',
+  },
+  {
+    q: 'Is the last name I type saved anywhere?',
+    a: 'No. Everything is worked out in your browser and disappears when you close the page. We only count that the tool was used and how many names were compared, never the names themselves.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${B}/` },
+        { '@type': 'ListItem', position: 2, name: 'First and last name checker', item: canonical },
+      ],
+    },
+    {
+      '@type': 'WebApplication',
+      name: 'First and last name checker',
+      url: canonical,
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Any (web browser)',
+      inLanguage: 'en',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: 'Type your last name and the first names you are considering. The tool shows the rhythm of each full name, where the sounds run together, rhymes, length and initials, and suggests names that flow well.',
+      publisher: { '@type': 'Organization', name: 'Namore', url: `${B}/` },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="First and Last Name Checker: Does It Flow? | Namore"
+  description="Does the first name go with your last name? Check rhythm, sounds, rhyme, length and initials as you type, and find names that flow. Free, nothing saved."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-kicker">Free tool · nothing you type is saved</p>
+      <h1>First and last name checker</h1>
+      <p class="post-standfirst">
+        A first name usually flows with your last name when the two have a different number of
+        syllables, the first name does not end on the sound the last name starts with, the endings
+        do not rhyme and the initials do not spell a word. Type your last name and the names you
+        are considering to see all of it at once.
+      </p>
+    </header>
+
+    <SurnameFit lang="en" />
+
+    <h2>The rules this checker uses</h2>
+    <p>
+      None of this is science, and no checker can hear your family say the name. These are the
+      ordinary rules people use when they say a name out loud, written down so you can see exactly
+      why a card says what it says.
+    </p>
+    <ul>
+      <li><strong>Rhythm.</strong> Each syllable is one beat in the strip. Different lengths, like 3 + 1 in Olivia Clark, usually sound rounded. Two single beats, like Jack Clark, can sound abrupt; a longer middle name helps.</li>
+      <li><strong>Where the names meet.</strong> If the first name ends on the sound the last name starts with (Ben Newman), or a vowel meets a vowel (Anna Abel), the names run together. Two hissing sounds, as in Max Schmidt, need a moment to say clearly. The strip draws these as an arc.</li>
+      <li><strong>Same first sound.</strong> Alliteration, like Mila Miller, is neutral. Some parents love it, others find it a bit much, so it never counts against a name.</li>
+      <li><strong>Endings.</strong> Names that end the same way, like Parker Baker, echo each other.</li>
+      <li><strong>Length.</strong> Seven or more beats in total, or more than 23 letters, is a lot to say and to fill in on forms.</li>
+      <li><strong>Initials.</strong> First, middle and last initials are read as a word against a short list of words you would not want on a school bag.</li>
+      <li><strong>How common.</strong> If the first name is used in many countries including yours, the card says so. Familiar is easy to spell, and it may not be the only one in class.</li>
+    </ul>
+    <p>
+      Syllables for names in our catalogue of 18,500+ names come from the stored count. Your last
+      name and any name we don't know are estimated from the spelling, so use the plus and minus
+      buttons if it sounds different. Stress isn't in the data, so every beat is drawn the same size.
+    </p>
+
+    <h2>How the suggestions are picked</h2>
+    <p>
+      Below the cards you see names from the catalogue that pass every check with your last name:
+      a different number of beats, a clean break between the names, no rhyme, no shared first sound,
+      no awkward initials, and used in at least six countries. Each one links to its page with the
+      meaning and origin.
+    </p>
+    <p>
+      Want the longer story with examples? Read our guide to
+      <a href="/blog/first-and-last-name-combinations">first and last name combinations</a>. If you
+      have a shortlist, <a href="/tools/baby-name-ranker">rank it together</a>, and if you don't
+      know your style yet, take the <a href="/tools/baby-name-style-quiz">baby name style quiz</a>.
+    </p>
+
+    <h2>Common questions</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <nav class="post-foot" aria-label="More from Namore">
+      <p><a href="/blog/first-and-last-name-combinations">First and last name combinations</a> · <a href="/tools/baby-name-ranker">Baby name ranker for two</a> · <a href="/tools/baby-name-style-quiz">Baby name style quiz</a> · <a href="/names">Browse 18,500+ baby names</a> · <a href="/de/tools/vorname-nachname-check" lang="de">Auf Deutsch</a></p>
+    </nav>
+  </article>
+</BaseLayout>
