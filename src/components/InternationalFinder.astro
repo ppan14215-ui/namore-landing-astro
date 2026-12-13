@@ -1,0 +1,918 @@
+---
+/**
+ * InternationalFinder: baby names used in all of 2 to 4 countries (EN + DE).
+ *
+ * Built 2026-12-13 (SEO/GEO mandate, tool_id `international_finder`). For
+ * families with two languages or countries, or moving abroad. Targets
+ * "names that work in english and spanish", "bilingual baby names",
+ * "internationale Vornamen" (docs/growth/KEYWORD_MAP.csv).
+ *
+ * How it works (all in the browser):
+ *   - Countries come from the catalogue itself (`cc` ISO codes in
+ *     /data/names-lite.json), shown with localized names (Intl.DisplayNames).
+ *   - Tap a country token, or drag it onto the circles. Every chosen country
+ *     becomes a circle; where all of them overlap turns gold (the logo's
+ *     signature) and holds the live count of names used in all of them.
+ *   - Unchosen tokens preview how many shared names would remain if added.
+ *   - Results: names in all chosen countries, ranked by `pop` (country count
+ *     and popularity rank), as For You photo cards linking to name pages.
+ *     With 3 or 4 countries, an "almost" group lists names missing in one.
+ *
+ * Honesty: "used in a country" means the name appears in that country's data
+ * in Namore's catalogue. It says nothing about pronunciation; the tool says so.
+ *
+ * Analytics: tool_started / tool_step / tool_completed with counts only.
+ * Never names, never which countries were picked (privacy rule, Julian).
+ */
+export interface Props {
+  lang: 'en' | 'de';
+}
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    title: 'Pick your countries',
+    hint: 'Choose 2 to 4. Tap a country, or hold and drag it onto the circles.',
+    tokensLabel: 'Countries in the Namore catalogue',
+    loading: 'Loading the catalogue',
+    failed: 'The name list could not load. Reload the page to try again',
+    max: 'Four is the maximum. Take one out first',
+    clear: 'Clear countries',
+    genderLegend: 'For a',
+    genders: [['a', 'Either'], ['f', 'Girl'], ['m', 'Boy']],
+    lengthLegend: 'Length',
+    lengths: [['any', 'Any'], ['short', 'Short'], ['long', 'Long']],
+    lengthHint: 'Short means 1 or 2 syllables, long 3 or more',
+    sortLegend: 'Order',
+    sorts: [['pop', 'Most used first'], ['rare', 'Less common first']],
+    caption0: 'Drop a country here',
+    caption1: '{c}: {n} names. Add a second country',
+    captionN: 'Used in {list}',
+    shared: 'shared',
+    headBoth: '{n} names are used in both countries',
+    headAll: '{n} names are used in all {k} countries',
+    headOne: 'One name is used in all {k} countries',
+    headNone: 'No name with these filters is used in all {k} countries. Loosen a filter or swap a country',
+    needTwo: 'Pick at least two countries to see names that work in all of them',
+    heroBoth: 'In both countries you picked, {t} in total',
+    heroAll: 'In all {k} countries you picked, {t} in total',
+    cardMeta: 'In {t} countries',
+    more: 'Show {n} more',
+    almostTitle: 'Almost: used in all but one',
+    almostHint: 'Names that miss only one of your countries. Worth a look if that country matters less day to day.',
+    almostRow: 'Missing only: {c}',
+    almostMore: '+{n} more',
+    almostTwo: 'Add a third country to see names that miss only one',
+    noteTitle: 'What “used in a country” means',
+    note: 'A name counts as used in a country when it appears in that country’s name data in the Namore catalogue. That says the name is given there, not that it is spelled or pronounced the same way everywhere. Say your favourites out loud in each language before you decide.',
+    preview: '{n} shared names with {c}',
+    live: '{n} names used in all of {list}',
+    ctaTitle: 'Two languages, two opinions?',
+    ctaText: 'In Namore you each swipe on your own phone through 18,500+ names. Your likes stay hidden, only names you both picked become matches, and a final round ranks them. Free to start, no account, no ads.',
+    ios: 'Get it for iPhone',
+    android: 'Get it for Android',
+  },
+  de: {
+    title: 'Wählt eure Länder',
+    hint: '2 bis 4 Länder. Tippt ein Land an oder haltet es gedrückt und zieht es auf die Kreise.',
+    tokensLabel: 'Länder im Namore-Katalog',
+    loading: 'Katalog wird geladen',
+    failed: 'Die Namensliste konnte nicht laden. Ladet die Seite neu',
+    max: 'Mehr als vier geht nicht. Nehmt erst ein Land heraus',
+    clear: 'Länder leeren',
+    genderLegend: 'Für ein',
+    genders: [['a', 'Beides'], ['f', 'Mädchen'], ['m', 'Junge']],
+    lengthLegend: 'Länge',
+    lengths: [['any', 'Alle'], ['short', 'Kurz'], ['long', 'Lang']],
+    lengthHint: 'Kurz heißt 1 oder 2 Silben, lang 3 oder mehr',
+    sortLegend: 'Reihenfolge',
+    sorts: [['pop', 'Verbreitete zuerst'], ['rare', 'Seltenere zuerst']],
+    caption0: 'Land hierher ziehen',
+    caption1: '{c}: {n} Namen. Wählt ein zweites Land',
+    captionN: 'Vorkommen in: {list}',
+    shared: 'gemeinsam',
+    headBoth: '{n} Namen kommen in beiden Ländern vor',
+    headAll: '{n} Namen kommen in allen {k} Ländern vor',
+    headOne: 'Ein Name kommt in allen {k} Ländern vor',
+    headNone: 'Mit diesen Filtern kommt kein Name in allen {k} Ländern vor. Lockert einen Filter oder tauscht ein Land',
+    needTwo: 'Wählt mindestens zwei Länder, dann seht ihr die Namen, die überall vorkommen',
+    heroBoth: 'In beiden gewählten Ländern, insgesamt in {t}',
+    heroAll: 'In allen {k} gewählten Ländern, insgesamt in {t}',
+    cardMeta: 'In {t} Ländern',
+    more: '{n} weitere zeigen',
+    almostTitle: 'Fast: in allen außer einem',
+    almostHint: 'Namen, die nur in einem eurer Länder fehlen. Ein Blick lohnt sich, wenn dieses Land im Alltag weniger zählt.',
+    almostRow: 'Fehlt nur: {c}',
+    almostMore: '+{n} weitere',
+    almostTwo: 'Mit einem dritten Land seht ihr auch Namen, die nur in einem fehlen',
+    noteTitle: 'Was „kommt in einem Land vor“ heißt',
+    note: 'Ein Name zählt für ein Land, wenn er in den Namensdaten dieses Landes im Namore-Katalog steht. Das heißt: Er wird dort vergeben. Es heißt nicht, dass er überall gleich geschrieben oder ausgesprochen wird. Sprecht eure Favoriten in jeder Sprache laut aus, bevor ihr entscheidet.',
+    preview: '{n} gemeinsame Namen mit {c}',
+    live: '{n} Namen kommen in allen diesen Ländern vor: {list}',
+    ctaTitle: 'Zwei Sprachen, zwei Meinungen?',
+    ctaText: 'In Namore wischt jeder auf dem eigenen Handy durch über 18.500 Namen. Eure Likes bleiben verdeckt, nur Namen, die ihr beide gewählt habt, werden zum Treffer, und eine Endrunde rankt sie. Kostenlos starten, ohne Konto, ohne Werbung.',
+    ios: 'Für iPhone laden',
+    android: 'Für Android laden',
+  },
+}[lang];
+
+// A sensible first view so the page answers its query before any tap.
+const START = lang === 'de' ? ['DE', 'GB'] : ['US', 'ES'];
+
+const storeCc = lang === 'de' ? 'de/' : '';
+const utm = 'utm_source=tool&utm_medium=organic&utm_campaign=international_finder&utm_content=' + lang;
+const appStoreUrl = `https://apps.apple.com/${storeCc}app/id6766572995?${utm}`;
+const playUrl = `https://play.google.com/store/apps/details?id=com.julian.namore${lang === 'de' ? '&hl=de&gl=DE' : ''}&${utm}`;
+
+const { genders, lengths, sorts, ...rest } = T;
+const clientStrings = { lang, start: START, ...rest };
+
+// The logo's two leaves; their overlap is drawn gold (clip of one by the other).
+const LEAF_L = 'M32 58C15 53 8 37 12 16C25 21 34 30 37 43C38 50 35 55 32 58Z';
+const LEAF_R = 'M32 58C49 53 56 37 52 16C39 21 30 30 27 43C26 50 29 55 32 58Z';
+const uid = `if-${lang}`;
+---
+
+<section class="intl" id="finder" data-strings={JSON.stringify(clientStrings)} data-uid={uid} aria-labelledby={`${uid}-title`}>
+  <svg width="0" height="0" class="if-defs" aria-hidden="true" focusable="false">
+    <defs><clipPath id={`${uid}-leaf`}><path d={LEAF_L} /></clipPath></defs>
+  </svg>
+
+  <header class="if-intro">
+    <h2 class="if-title" id={`${uid}-title`}>{T.title}</h2>
+    <p class="if-hint">{T.hint}</p>
+  </header>
+
+  <div class="if-top">
+    <div class="if-stage" data-stage>
+      <svg class="if-venn" viewBox="0 0 320 248" aria-hidden="true" focusable="false" data-venn>
+        <defs data-clips></defs>
+        <circle class="if-empty" cx="160" cy="124" r="80" data-empty />
+        <g data-circles></g>
+        <g class="if-gold" data-gold></g>
+        <g data-labels></g>
+        <g class="if-count" data-countg>
+          <text x="160" y="126" class="if-count-n" data-count></text>
+          <text x="160" y="144" class="if-count-l">{T.shared}</text>
+        </g>
+      </svg>
+      <p class="if-caption" data-caption></p>
+    </div>
+
+    <div class="if-pick">
+      <ul class="if-tokens" data-tokens aria-label={T.tokensLabel} aria-busy="true">
+        <li class="if-loading">{T.loading}</li>
+      </ul>
+      <p class="if-msg" data-msg role="status" aria-live="polite"></p>
+      <button class="if-quiet" type="button" data-clear hidden>{T.clear}</button>
+    </div>
+  </div>
+
+  <div class="if-filters">
+    <fieldset class="if-seg">
+      <legend>{T.genderLegend}</legend>
+      <div class="if-seg-row">
+        {genders.map(([v, l], i) => (
+          <label><input type="radio" name={`${uid}-g`} value={v} checked={i === 0} data-filter="g" /><span>{l}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset class="if-seg">
+      <legend>{T.lengthLegend}</legend>
+      <div class="if-seg-row">
+        {lengths.map(([v, l], i) => (
+          <label><input type="radio" name={`${uid}-l`} value={v} checked={i === 0} data-filter="l" aria-describedby={`${uid}-lh`} /><span>{l}</span></label>
+        ))}
+      </div>
+      <p class="if-seg-hint" id={`${uid}-lh`}>{T.lengthHint}</p>
+    </fieldset>
+    <fieldset class="if-seg">
+      <legend>{T.sortLegend}</legend>
+      <div class="if-seg-row">
+        {sorts.map(([v, l], i) => (
+          <label><input type="radio" name={`${uid}-s`} value={v} checked={i === 0} data-filter="s" /><span>{l}</span></label>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="if-results">
+    <h2 class="if-head" data-head tabindex="-1"></h2>
+    <ul class="if-grid" data-grid></ul>
+    <button class="btn btn-ghost if-more" type="button" data-more hidden></button>
+
+    <section class="if-almost" data-almost hidden aria-labelledby={`${uid}-almost`}>
+      <h3 id={`${uid}-almost`}>{T.almostTitle}</h3>
+      <p class="if-almost-hint">{T.almostHint}</p>
+      <div data-almost-rows></div>
+    </section>
+    <p class="if-almost-two" data-almost-two hidden>{T.almostTwo}</p>
+
+    <details class="if-note">
+      <summary>{T.noteTitle}</summary>
+      <p>{T.note}</p>
+    </details>
+
+    <aside class="if-cta">
+      <h3>{T.ctaTitle}</h3>
+      <p>{T.ctaText}</p>
+      <div class="if-cta-btns">
+        <a class="btn btn-ink store-ios-btn" href={appStoreUrl} data-cta-location="tool_international_finder" data-cta-message="private_overlap">{T.ios}</a>
+        <a class="btn btn-ghost store-android-btn" href={playUrl} data-cta-location="tool_international_finder" data-cta-message="private_overlap">{T.android}</a>
+      </div>
+    </aside>
+  </div>
+  <p class="if-sr" aria-live="polite" data-live></p>
+</section>
+
+<script>
+  import { loadNames, photoFor, nameUrl, track, buzz, reduceMotion, type G } from '@/lib/tool-client';
+
+  type S = Record<string, string> & { lang: 'en' | 'de'; start: string[] };
+  interface Entry { name: string; gs: number; mask: number; t: number; pop: number; syl: number; score: number }
+
+  const TOOL = 'international_finder';
+  const MAX = 4, PAGE = 12;
+  // Countries with only a handful of names in the catalogue would mislead ("1 shared name").
+  const MIN_NAMES = 100;
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const LEAF_L = 'M32 58C15 53 8 37 12 16C25 21 34 30 37 43C38 50 35 55 32 58Z';
+  const LEAF_R = 'M32 58C49 53 56 37 52 16C39 21 30 30 27 43C26 50 29 55 32 58Z';
+  const GBIT = { f: 1, m: 2, u: 4 } as const;
+  const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+  const bits = (x: number) => { let c = 0; while (x) { x &= x - 1; c++; } return c; };
+
+  // Circle centres for 1 to 4 countries in a 320 x 248 box, radius 80. The
+  // region all circles share always sits on the middle point (160, 124).
+  const R = 80;
+  const LAYOUT: [number, number][][] = [
+    [],
+    [[160, 124]],
+    [[120, 124], [200, 124]],
+    [[160, 80], [198, 146], [122, 146]],
+    [[126, 90], [194, 90], [194, 158], [126, 158]],
+  ];
+
+  function init(root: HTMLElement) {
+    const s: S = JSON.parse(root.dataset.strings || '{}');
+    const uid = root.dataset.uid || 'if';
+    const lang = s.lang;
+    const q = <E extends Element = HTMLElement>(sel: string) => root.querySelector(sel) as unknown as E;
+    const nf = new Intl.NumberFormat(lang === 'de' ? 'de-DE' : 'en-GB');
+    let dn: Intl.DisplayNames | null = null;
+    try { dn = new Intl.DisplayNames([lang], { type: 'region' }); } catch { /* old browser: codes */ }
+    const cname = (c: string) => { try { return dn?.of(c) || c; } catch { return c; } };
+    let lf: Intl.ListFormat | null = null;
+    try { lf = new Intl.ListFormat(lang, { style: 'long', type: 'conjunction' }); } catch { /* fallback below */ }
+    const list = (xs: string[]) => (lf ? lf.format(xs) : xs.join(', '));
+    const reduce = reduceMotion();
+
+    const stage = q('[data-stage]');
+    const clipsEl = q<SVGDefsElement>('[data-clips]');
+    const circlesEl = q<SVGGElement>('[data-circles]');
+    const goldEl = q<SVGGElement>('[data-gold]');
+    const labelsEl = q<SVGGElement>('[data-labels]');
+    const countG = q<SVGGElement>('[data-countg]');
+    const countEl = q<SVGTextElement>('[data-count]');
+    const emptyEl = q<SVGCircleElement>('[data-empty]');
+    const caption = q('[data-caption]');
+    const tokensEl = q('[data-tokens]');
+    const msg = q('[data-msg]');
+    const clearBtn = q<HTMLButtonElement>('[data-clear]');
+    const head = q('[data-head]');
+    const grid = q('[data-grid]');
+    const moreBtn = q<HTMLButtonElement>('[data-more]');
+    const almost = q('[data-almost]');
+    const almostRows = q('[data-almost-rows]');
+    const almostTwo = q('[data-almost-two]');
+    const live = q('[data-live]');
+
+    let codes: string[] = [];          // bit index -> ISO code
+    let entries: Entry[] = [];
+    const tokenByCode = new Map<string, HTMLButtonElement>();
+    let chosen: string[] = [];         // in the order they were added
+    let gender = 'a', length = 'any', sort = 'pop';
+    let shown = PAGE + 1; // the hero plus a full grid of 12
+    let shownCount = 0;
+    let started = false, completed = false;
+    let stepTimer = 0, msgTimer = 0;
+    let lastResults = 0, lastAlmost = 0;
+
+    const begin = () => {
+      if (started) return;
+      started = true;
+      track('tool_started', { tool: TOOL, lang });
+    };
+    // Counts only, never names and never which countries.
+    const step = (name: string) => {
+      begin();
+      clearTimeout(stepTimer);
+      stepTimer = window.setTimeout(() => {
+        track('tool_step', { tool: TOOL, lang, step: name, countries: chosen.length, results: lastResults, almost: lastAlmost });
+        if (!completed && chosen.length >= 2 && lastResults > 0) {
+          completed = true;
+          track('tool_completed', { tool: TOOL, lang, countries: chosen.length, results: lastResults, almost: lastAlmost });
+        }
+      }, 700);
+    };
+    const say = (t: string) => {
+      msg.textContent = t;
+      clearTimeout(msgTimer);
+      msgTimer = window.setTimeout(() => { msg.textContent = ''; }, 3200);
+    };
+
+    const okGender = (e: Entry) => gender === 'a' || (gender === 'f' ? e.gs & (GBIT.f | GBIT.u) : e.gs & (GBIT.m | GBIT.u));
+    const okLength = (e: Entry) => length === 'any' || (length === 'short' ? e.syl >= 1 && e.syl <= 2 : e.syl >= 3);
+    const photoG = (e: Entry): G => (e.gs === GBIT.f ? 'f' : e.gs === GBIT.m ? 'm' : 'u');
+    const maskOf = (cs: string[]) => cs.reduce((m, c) => m | (1 << codes.indexOf(c)), 0);
+    // Spread (countries in the catalogue) first, then the popularity-rank part of `pop`.
+    const byRank = (a: Entry, b: Entry) => (sort === 'rare' ? a.score - b.score : b.score - a.score) || a.name.localeCompare(b.name);
+
+    /* ---------- the circles ---------- */
+    const circleNodes = new Map<string, SVGGElement>();
+    let countShown = 0, countRaf = 0;
+    const setCount = (to: number) => {
+      cancelAnimationFrame(countRaf);
+      const from = countShown;
+      if (reduce || from === to) { countShown = to; countEl.textContent = nf.format(to); return; }
+      const t0 = performance.now(), dur = 420;
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        countShown = Math.round(from + (to - from) * e);
+        countEl.textContent = nf.format(countShown);
+        if (p < 1) countRaf = requestAnimationFrame(tick);
+      };
+      countRaf = requestAnimationFrame(tick);
+    };
+
+    function drawVenn(count: number) {
+      const n = chosen.length;
+      const pos = LAYOUT[n];
+      emptyEl.classList.toggle('is-hidden', n > 0);
+      // circles keyed by country, so they glide to their new place
+      for (const [c, g] of circleNodes) {
+        if (!chosen.includes(c)) {
+          circleNodes.delete(c);
+          g.classList.add('is-out');
+          window.setTimeout(() => g.remove(), reduce ? 0 : 260);
+        }
+      }
+      chosen.forEach((c, i) => {
+        let g = circleNodes.get(c);
+        const [x, y] = pos[i];
+        if (!g) {
+          g = document.createElementNS(SVGNS, 'g');
+          g.setAttribute('class', 'if-c is-new');
+          g.style.transform = `translate(${x}px, ${y}px)`;
+          const ci = document.createElementNS(SVGNS, 'circle');
+          ci.setAttribute('r', String(R));
+          ci.setAttribute('class', 'if-c-shape');
+          g.append(ci);
+          g.addEventListener('click', () => { toggle(c); });
+          circlesEl.append(g);
+          circleNodes.set(c, g);
+          window.setTimeout(() => g!.classList.remove('is-new'), 420);
+        }
+        g.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      // gold where every chosen circle overlaps: nested clips, one per circle
+      clipsEl.replaceChildren();
+      goldEl.replaceChildren();
+      if (n >= 2) {
+        let inner: SVGElement = document.createElementNS(SVGNS, 'rect');
+        inner.setAttribute('x', '0'); inner.setAttribute('y', '0'); inner.setAttribute('width', '320'); inner.setAttribute('height', '248');
+        inner.setAttribute('fill', 'var(--gold)');
+        pos.forEach(([x, y], i) => {
+          const cp = document.createElementNS(SVGNS, 'clipPath');
+          cp.id = `${uid}-c${i}`;
+          const ci = document.createElementNS(SVGNS, 'circle');
+          ci.setAttribute('cx', String(x)); ci.setAttribute('cy', String(y)); ci.setAttribute('r', String(R));
+          cp.append(ci);
+          clipsEl.append(cp);
+          const g = document.createElementNS(SVGNS, 'g');
+          g.setAttribute('clip-path', `url(#${cp.id})`);
+          g.append(inner);
+          inner = g;
+        });
+        goldEl.append(inner);
+        goldEl.classList.remove('is-in');
+        void goldEl.getBoundingClientRect();
+        goldEl.classList.add('is-in');
+      }
+      // country codes in each circle's own part
+      labelsEl.replaceChildren();
+      chosen.forEach((c, i) => {
+        const [x, y] = pos[i];
+        let lx = x, ly = y;
+        if (n >= 2) {
+          const dx = x - 160, dy = y - 124, d = Math.hypot(dx, dy) || 1;
+          lx = 160 + (dx / d) * (d + R * 0.5);
+          ly = 124 + (dy / d) * (d + R * 0.5);
+        } else ly = y - 4;
+        const t = document.createElementNS(SVGNS, 'text');
+        t.setAttribute('x', lx.toFixed(1)); t.setAttribute('y', (ly + 4).toFixed(1));
+        t.setAttribute('class', 'if-code');
+        t.textContent = c;
+        labelsEl.append(t);
+      });
+      countG.classList.toggle('is-hidden', n < 2);
+      if (n >= 2) setCount(count); else { countShown = 0; countEl.textContent = ''; }
+    }
+
+    /* ---------- compute + render ---------- */
+    function render(opts: { moved?: boolean } = {}) {
+      const n = chosen.length;
+      const M = maskOf(chosen);
+      const shared: Entry[] = [];
+      const miss = new Map<number, Entry[]>();
+      const preview = new Array(codes.length).fill(0);
+      let inChosen = 0;
+      for (const e of entries) {
+        if (!okGender(e) || !okLength(e)) continue;
+        const has = e.mask & M;
+        if (has === M) {
+          if (n >= 1) inChosen++;
+          if (n >= 2) shared.push(e);
+          if (n < MAX) { let rest = e.mask & ~M; while (rest) { const b = rest & -rest; preview[31 - Math.clz32(b)]++; rest ^= b; } }
+        } else if (n >= 3) {
+          const gap = M & ~has;
+          if (bits(gap) === 1) { const arr = miss.get(gap) ?? []; arr.push(e); miss.set(gap, arr); }
+        }
+      }
+      shared.sort(byRank);
+      lastResults = shared.length;
+      lastAlmost = [...miss.values()].reduce((a, b) => a + b.length, 0);
+
+      drawVenn(shared.length);
+
+      // caption under the circles
+      if (n === 0) caption.textContent = s.caption0;
+      else if (n === 1) caption.textContent = fill(s.caption1, { c: cname(chosen[0]), n: nf.format(inChosen) });
+      else caption.textContent = fill(s.captionN, { list: list(chosen.map(cname)) });
+
+      // tokens: pressed state + what adding each one would leave
+      for (const [c, b] of tokenByCode) {
+        const on = chosen.includes(c);
+        b.setAttribute('aria-pressed', String(on));
+        const pv = b.querySelector('.if-tok-n') as HTMLElement;
+        const i = codes.indexOf(c);
+        if (on || n === 0 || n >= MAX) { pv.textContent = ''; b.removeAttribute('aria-description'); }
+        else {
+          const prev = pv.textContent;
+          const next = nf.format(preview[i]);
+          pv.textContent = next;
+          if (prev && prev !== next && !reduce) { pv.classList.remove('is-tick'); void pv.offsetWidth; pv.classList.add('is-tick'); }
+          b.setAttribute('aria-description', fill(s.preview, { n: next, c: cname(c) }));
+        }
+        b.classList.toggle('is-dim', !on && n >= MAX);
+        b.classList.toggle('is-zero', !on && n > 0 && n < MAX && preview[i] === 0);
+      }
+      clearBtn.hidden = n === 0;
+
+      // results
+      if (n < 2) {
+        head.textContent = s.needTwo;
+        grid.replaceChildren();
+        moreBtn.hidden = true;
+      } else {
+        const k = n;
+        head.textContent = shared.length === 0 ? fill(s.headNone, { k })
+          : shared.length === 1 ? fill(s.headOne, { k })
+          : fill(n === 2 ? s.headBoth : s.headAll, { n: nf.format(shared.length), k });
+        if (opts.moved) shown = PAGE + 1;
+        renderGrid(shared, opts.moved !== false);
+      }
+      renderAlmost(miss, n);
+      live.textContent = n >= 2 ? fill(s.live, { n: nf.format(shared.length), list: list(chosen.map(cname)) }) : caption.textContent || '';
+      lastShared = shared;
+    }
+    let lastShared: Entry[] = [];
+
+    function card(e: Entry, i: number, hero: boolean, used: Set<string>) {
+      const li = document.createElement('li');
+      li.className = 'if-card' + (hero ? ' is-hero' : '');
+      li.style.setProperty('--i', String(i));
+      const a = document.createElement('a');
+      a.className = 'if-link';
+      a.href = nameUrl(e.name, lang);
+      a.addEventListener('click', () => { track('tool_step', { tool: TOOL, lang, step: 'open_name', position: i + 1, countries: chosen.length }); });
+      const img = document.createElement('img');
+      img.className = 'if-photo';
+      img.alt = '';
+      img.loading = i <= PAGE ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      img.width = 720; img.height = 1280;
+      img.src = photoFor(e.name, photoG(e), used);
+      const shade = document.createElement('span');
+      shade.className = 'if-shade';
+      const copy = document.createElement('span');
+      copy.className = 'if-copy';
+      const nm = document.createElement('span');
+      nm.className = 'if-name';
+      nm.style.setProperty('--len', String(Math.max(5, [...e.name].length)));
+      nm.textContent = e.name;
+      const meta = document.createElement('span');
+      meta.className = 'if-meta';
+      if (hero) {
+        meta.innerHTML = `<svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><path d="${LEAF_L}" fill="var(--terra)"/><path d="${LEAF_R}" fill="#E6D3BA"/><path d="${LEAF_R}" fill="var(--gold)" clip-path="url(#${uid}-leaf)"/></svg>`;
+        const t = document.createElement('span');
+        t.textContent = fill(chosen.length === 2 ? s.heroBoth : s.heroAll, { k: chosen.length, t: e.t });
+        meta.append(t);
+      } else meta.textContent = fill(s.cardMeta, { t: e.t });
+      copy.append(nm, meta);
+      a.append(img, shade, copy);
+      li.append(a);
+      return li;
+    }
+
+    function renderGrid(shared: Entry[], animate: boolean) {
+      const used = new Set<string>();
+      const list = shared.slice(0, shown);
+      const frag = document.createDocumentFragment();
+      list.forEach((e, i) => {
+        const li = card(e, i, i === 0, used);
+        if (animate && !reduce && i <= PAGE) li.classList.add('is-in');
+        if (!animate && i >= shownCount && !reduce) { li.classList.add('is-in'); li.style.setProperty('--i', String(i - shownCount)); }
+        frag.append(li);
+      });
+      grid.replaceChildren(frag);
+      shownCount = list.length;
+      const left = shared.length - list.length;
+      moreBtn.hidden = left <= 0;
+      moreBtn.textContent = fill(s.more, { n: nf.format(Math.min(PAGE, left)) });
+    }
+
+    function renderAlmost(miss: Map<number, Entry[]>, n: number) {
+      almostTwo.hidden = n !== 2;
+      if (n < 3 || miss.size === 0) { almost.hidden = true; almostRows.replaceChildren(); return; }
+      almost.hidden = false;
+      const frag = document.createDocumentFragment();
+      for (const c of chosen) {
+        const arr = miss.get(1 << codes.indexOf(c));
+        if (!arr?.length) continue;
+        arr.sort(byRank);
+        const row = document.createElement('div');
+        row.className = 'if-arow';
+        const h = document.createElement('p');
+        h.className = 'if-arow-h';
+        const lab = document.createElement('span');
+        lab.textContent = fill(s.almostRow, { c: cname(c) });
+        const num = document.createElement('span');
+        num.className = 'if-arow-n';
+        num.textContent = nf.format(arr.length);
+        h.append(lab, num);
+        const ul = document.createElement('ul');
+        ul.className = 'if-chips';
+        arr.slice(0, 8).forEach((e, i) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = nameUrl(e.name, lang);
+          a.textContent = e.name;
+          a.addEventListener('click', () => { track('tool_step', { tool: TOOL, lang, step: 'open_almost', position: i + 1, countries: chosen.length }); });
+          li.append(a);
+          ul.append(li);
+        });
+        if (arr.length > 8) {
+          const li = document.createElement('li');
+          li.className = 'if-chips-more';
+          li.textContent = fill(s.almostMore, { n: nf.format(arr.length - 8) });
+          ul.append(li);
+        }
+        row.append(h, ul);
+        frag.append(row);
+      }
+      almostRows.replaceChildren(frag);
+    }
+
+    /* ---------- choosing countries ---------- */
+    function toggle(c: string, how: 'tap' | 'drag' = 'tap') {
+      const i = chosen.indexOf(c);
+      if (i >= 0) { chosen.splice(i, 1); buzz(8); }
+      else {
+        if (chosen.length >= MAX) { say(s.max); buzz(20); stage.classList.remove('is-full'); void stage.offsetWidth; stage.classList.add('is-full'); return; }
+        chosen.push(c);
+        buzz(how === 'drag' ? 14 : 10);
+      }
+      render({ moved: true });
+      step('countries');
+    }
+
+    function buildTokens(counts: number[]) {
+      const coll = new Intl.Collator(lang);
+      const order = codes.map((c, i) => ({ c, i, label: cname(c) })).sort((a, b) => coll.compare(a.label, b.label));
+      const frag = document.createDocumentFragment();
+      for (const { c, i, label } of order) {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'if-tok';
+        b.dataset.code = c;
+        b.setAttribute('aria-pressed', 'false');
+        b.title = `${label}: ${nf.format(counts[i])}`;
+        b.innerHTML = '<span class="if-tok-dot" aria-hidden="true"></span><span class="if-tok-l"></span><span class="if-tok-n" aria-hidden="true"></span>';
+        (b.querySelector('.if-tok-l') as HTMLElement).textContent = label;
+        li.append(b);
+        frag.append(li);
+        tokenByCode.set(c, b);
+      }
+      tokensEl.replaceChildren(frag);
+      tokensEl.removeAttribute('aria-busy');
+    }
+
+    // Tap toggles; hold (touch) or drag (mouse) lifts the token, drop it on the circles.
+    let drag: { b: HTMLButtonElement; c: string; ghost: HTMLElement | null; x0: number; y0: number; id: number; touch: boolean; timer: number; lifted: boolean } | null = null;
+    let suppressClick = false;
+    const overStage = (x: number, y: number) => { const r = stage.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
+    const lift = (x: number, y: number) => {
+      if (!drag || drag.lifted) return;
+      drag.lifted = true;
+      const g = document.createElement('div');
+      g.className = 'if-ghost';
+      g.textContent = cname(drag.c);
+      document.body.append(g);
+      drag.ghost = g;
+      moveGhost(x, y);
+      drag.b.classList.add('is-lifted');
+      root.classList.add('is-dragging');
+      buzz(6);
+    };
+    const moveGhost = (x: number, y: number) => {
+      if (!drag?.ghost) return;
+      drag.ghost.style.transform = `translate(${x}px, ${y}px) translate(-50%, -130%)`;
+      stage.classList.toggle('is-over', overStage(x, y));
+    };
+    const endDrag = (x?: number, y?: number) => {
+      if (!drag) return;
+      clearTimeout(drag.timer);
+      const d = drag;
+      drag = null;
+      if (d.lifted) {
+        suppressClick = true;
+        window.setTimeout(() => { suppressClick = false; }, 60);
+        d.b.classList.remove('is-lifted');
+        root.classList.remove('is-dragging');
+        stage.classList.remove('is-over');
+        d.ghost?.remove();
+        if (x !== undefined && y !== undefined && overStage(x, y) && !chosen.includes(d.c)) toggle(d.c, 'drag');
+      }
+    };
+    tokensEl.addEventListener('pointerdown', (ev) => {
+      const b = (ev.target as Element).closest<HTMLButtonElement>('.if-tok');
+      if (!b || ev.button > 0) return;
+      const touch = ev.pointerType !== 'mouse';
+      drag = { b, c: b.dataset.code!, ghost: null, x0: ev.clientX, y0: ev.clientY, id: ev.pointerId, touch, timer: 0, lifted: false };
+      if (touch) drag.timer = window.setTimeout(() => lift(ev.clientX, ev.clientY), 260);
+    });
+    window.addEventListener('pointermove', (ev) => {
+      if (!drag || ev.pointerId !== drag.id) return;
+      const dist = Math.hypot(ev.clientX - drag.x0, ev.clientY - drag.y0);
+      if (!drag.lifted) {
+        if (drag.touch) { if (dist > 8) { clearTimeout(drag.timer); drag = null; } return; }
+        if (dist > 6) lift(ev.clientX, ev.clientY); else return;
+      }
+      moveGhost(ev.clientX, ev.clientY);
+    });
+    window.addEventListener('pointerup', (ev) => { if (drag && ev.pointerId === drag.id) endDrag(ev.clientX, ev.clientY); });
+    window.addEventListener('pointercancel', (ev) => { if (drag && ev.pointerId === drag.id) endDrag(); });
+    tokensEl.addEventListener('touchmove', (ev) => { if (drag?.lifted) ev.preventDefault(); }, { passive: false });
+    tokensEl.addEventListener('contextmenu', (ev) => { if ((ev.target as Element).closest('.if-tok')) ev.preventDefault(); });
+    tokensEl.addEventListener('click', (ev) => {
+      const b = (ev.target as Element).closest<HTMLButtonElement>('.if-tok');
+      if (!b || suppressClick) return;
+      toggle(b.dataset.code!);
+    });
+    clearBtn.addEventListener('click', () => { chosen = []; buzz(8); render({ moved: true }); step('clear'); });
+
+    root.querySelectorAll<HTMLInputElement>('[data-filter]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        if (!inp.checked) return;
+        if (inp.dataset.filter === 'g') gender = inp.value;
+        if (inp.dataset.filter === 'l') length = inp.value;
+        if (inp.dataset.filter === 's') sort = inp.value;
+        buzz(6);
+        render({ moved: true });
+        step(inp.dataset.filter === 'g' ? 'gender' : inp.dataset.filter === 'l' ? 'length' : 'order');
+      });
+    });
+    moreBtn.addEventListener('click', () => {
+      shown += PAGE;
+      renderGrid(lastShared, false);
+      step('more');
+    });
+
+    /* ---------- data ---------- */
+    loadNames().then((cat) => {
+      const counts = new Map<string, number>();
+      for (const n of cat.names) for (const c of n.cc) counts.set(c, (counts.get(c) ?? 0) + 1);
+      // Codes Intl cannot name are left out (no raw codes in the UI).
+      codes = [...counts.keys()].filter((c) => /^[A-Z]{2}$/.test(c) && cname(c) !== c && counts.get(c)! >= MIN_NAMES).sort((a, b) => counts.get(b)! - counts.get(a)!).slice(0, 31);
+      const idx = new Map(codes.map((c, i) => [c, i]));
+      const merged = new Map<string, Entry>();
+      for (const n of cat.names) {
+        let mask = 0;
+        for (const c of n.cc) { const i = idx.get(c); if (i !== undefined) mask |= 1 << i; }
+        if (!mask) continue;
+        const prev = merged.get(n.key);
+        if (prev) {
+          prev.gs |= GBIT[n.g];
+          prev.mask |= mask;
+          prev.pop = Math.max(prev.pop, n.pop);
+          if (!prev.syl) prev.syl = n.syl;
+        } else merged.set(n.key, { name: n.name, gs: GBIT[n.g], mask, t: 0, pop: n.pop, syl: n.syl, score: 0 });
+      }
+      entries = [...merged.values()];
+      for (const e of entries) { e.t = bits(e.mask); e.score = e.t * 1000 + (e.pop % 1000); }
+      buildTokens(codes.map((c) => counts.get(c)!));
+      chosen = (s.start || []).filter((c) => idx.has(c)).slice(0, MAX);
+      render({ moved: true });
+    }).catch(() => {
+      tokensEl.removeAttribute('aria-busy');
+      tokensEl.innerHTML = '';
+      const li = document.createElement('li');
+      li.className = 'if-loading';
+      li.textContent = s.failed;
+      tokensEl.append(li);
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('.intl[data-strings]').forEach(init);
+</script>
+
+<style is:global>
+  /* Global on purpose: tokens, circles and cards are created by the script,
+     so Astro's scoped attributes would miss them, and `.post p` would win.
+     Every selector is prefixed with .intl (or .if-ghost, appended to body).
+     One easing curve: cubic-bezier(0.22, 1, 0.36, 1). */
+  .intl {
+    --if-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --if-sand: #E6D3BA;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(20px, 5vw, 32px);
+    margin: 28px 0 40px;
+    box-shadow: 0 1px 2px rgba(42, 38, 34, 0.05), 0 8px 24px rgba(42, 38, 34, 0.06);
+  }
+  .intl [hidden] { display: none !important; }
+  .intl .if-defs { position: absolute; }
+  .intl .if-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+  .intl :focus-visible { outline: 2px solid var(--terra-deep); outline-offset: 2px; }
+  .intl .if-head:focus { outline: none; }
+
+  /* ---------- circles + tokens ---------- */
+  .intl .if-intro { margin: 0 0 16px; }
+  .intl .if-top { display: grid; gap: 20px; }
+  @media (min-width: 760px) {
+    .intl .if-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 32px; }
+    .intl .if-stage { position: sticky; top: 16px; }
+  }
+  .intl .if-stage {
+    position: relative; border-radius: 16px; background: var(--bg); padding: 12px 12px 16px;
+    transition: background-color 0.2s var(--if-ease), box-shadow 0.2s var(--if-ease);
+  }
+  .intl .if-stage.is-over { background: var(--bg-deep); box-shadow: 0 0 0 2px var(--gold) inset; }
+  .intl.is-dragging .if-stage { box-shadow: 0 0 0 1px var(--ink-3) inset; }
+  .intl.is-dragging .if-stage.is-over { box-shadow: 0 0 0 2px var(--gold) inset; }
+  .intl .if-stage.is-full { animation: if-nudge 0.32s var(--if-ease); }
+  .intl .if-venn { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; overflow: visible; }
+  .intl .if-empty { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 4 6; opacity: 0.7; transition: opacity 0.2s var(--if-ease); }
+  .intl .if-empty.is-hidden { opacity: 0; }
+  .intl .if-c { transition: transform 0.42s var(--if-ease), opacity 0.26s var(--if-ease); cursor: pointer; }
+  .intl .if-c-shape { fill: rgba(201, 120, 92, 0.13); stroke: rgba(42, 38, 34, 0.32); stroke-width: 1; transition: fill 0.15s var(--if-ease); }
+  .intl .if-c:nth-child(even) .if-c-shape { fill: rgba(230, 211, 186, 0.5); }
+  .intl .if-c:hover .if-c-shape { stroke: var(--ink-2); }
+  .intl .if-c.is-new .if-c-shape { animation: if-grow 0.42s var(--if-ease) both; transform-box: fill-box; transform-origin: center; }
+  .intl .if-c.is-out { opacity: 0; }
+  .intl .if-gold { pointer-events: none; }
+  .intl .if-gold.is-in { animation: if-fade 0.36s var(--if-ease) 0.18s both; }
+  .intl .if-code { font: 500 12px/1 var(--mono); fill: var(--ink-2); text-anchor: middle; pointer-events: none; letter-spacing: 0.02em; }
+  .intl .if-count { pointer-events: none; transition: opacity 0.2s var(--if-ease); }
+  .intl .if-count.is-hidden { opacity: 0; }
+  .intl .if-count-n { font-family: var(--serif); font-size: 28px; fill: var(--night); text-anchor: middle; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .intl .if-count-l { font: 400 11px/1 var(--sans); fill: var(--night); text-anchor: middle; opacity: 0.8; }
+  .intl .if-caption { margin: 8px 0 0; min-height: 22px; text-align: center; font-size: 14px !important; line-height: 1.5; color: var(--ink-2); }
+
+  .intl .if-title { font-family: var(--serif); font-size: clamp(24px, 4vw, 28px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.15; margin: 0 0 8px; }
+  .intl .if-hint { color: var(--ink-2); margin: 0 !important; font-size: 15px !important; line-height: 1.6; }
+  .intl .if-tokens { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .intl .if-tokens li { margin: 0; padding: 0; }
+  .intl .if-tokens li::before { content: none; }
+  .intl .if-loading { font-size: 14px; color: var(--ink-3); padding: 8px 0; }
+  .intl .if-tok {
+    display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 10px; cursor: pointer;
+    font: 500 14px/1 var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(42, 38, 34, 0.05);
+    transition: background-color 0.15s var(--if-ease), color 0.15s var(--if-ease), border-color 0.15s var(--if-ease), transform 0.12s var(--if-ease), opacity 0.15s var(--if-ease);
+    touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  }
+  .intl .if-tok:hover { border-color: var(--ink-3); }
+  .intl .if-tok:active { transform: scale(0.97); }
+  .intl .if-tok-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--ink-3); flex: none; transition: background-color 0.15s var(--if-ease), border-color 0.15s var(--if-ease); }
+  .intl .if-tok-n { display: inline-block; font: 400 11px/1 var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .intl .if-tok-n:empty { display: none; }
+  .intl .if-tok-n.is-tick { animation: if-tick 0.4s var(--if-ease); }
+  .intl .if-tok[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .intl .if-tok[aria-pressed="true"] .if-tok-dot { background: var(--gold); border-color: var(--gold); }
+  .intl .if-tok.is-dim { opacity: 0.6; }
+  .intl .if-tok.is-zero .if-tok-l { color: var(--ink-3); }
+  .intl .if-tok.is-lifted { opacity: 0.35; }
+  .if-ghost {
+    position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none;
+    display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 10px;
+    font: 500 14px/1 var(--sans); color: var(--paper); background: var(--ink);
+    box-shadow: 0 12px 28px rgba(42, 38, 34, 0.28);
+  }
+  .intl .if-msg { min-height: 20px; margin: 8px 0 0 !important; font-size: 13px !important; color: var(--terra-deep); }
+  .intl .if-quiet { display: inline-flex; align-items: center; background: none; border: 0; padding: 8px 0; font: 500 14px var(--sans); color: var(--ink-2); cursor: pointer; transition: color 0.15s var(--if-ease); }
+  .intl .if-quiet:hover { color: var(--ink); }
+
+  /* ---------- filters ---------- */
+  .intl .if-filters { display: flex; flex-wrap: wrap; gap: 16px 24px; margin: 24px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); }
+  .intl .if-seg { border: 0; margin: 0; padding: 0; min-width: 0; max-width: 100%; }
+  .intl .if-seg legend { padding: 0; margin: 0 0 8px; font-size: 13px; color: var(--ink-3); }
+  .intl .if-seg-row { display: inline-grid; grid-auto-flow: column; grid-auto-columns: auto; gap: 4px; padding: 4px; background: var(--bg); border-radius: 12px; max-width: 100%; }
+  @media (max-width: 639px) { .intl .if-seg { flex: 1 1 100%; } .intl .if-seg-row { display: grid; grid-auto-columns: 1fr; } .intl .if-seg label span { justify-content: center; width: 100%; } }
+  .intl .if-seg label { position: relative; display: flex; margin: 0; min-width: 0; }
+  .intl .if-seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .intl .if-seg label span {
+    display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 8px; cursor: pointer;
+    font: 500 14px/1 var(--sans); color: var(--ink-2); white-space: nowrap;
+    transition: background-color 0.15s var(--if-ease), color 0.15s var(--if-ease), box-shadow 0.15s var(--if-ease);
+  }
+  .intl .if-seg label:hover span { color: var(--ink); }
+  .intl .if-seg input:checked + span { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(42, 38, 34, 0.1); }
+  .intl .if-seg input:focus-visible + span { outline: 2px solid var(--terra-deep); outline-offset: 1px; }
+  .intl .if-seg-hint { margin: 8px 0 0 !important; font-size: 12px !important; color: var(--ink-3); line-height: 1.4; }
+
+  /* ---------- results ---------- */
+  .intl .if-results { margin-top: 28px; }
+  .intl .if-head { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 3.6vw, 26px); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 16px; }
+  .intl .if-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (min-width: 640px) { .intl .if-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .intl .if-grid li { margin: 0; padding: 0; }
+  .intl .if-grid li::before { content: none; }
+  .intl .if-card.is-hero { grid-column: 1 / -1; }
+  .intl .if-card.is-in { animation: if-rise 0.36s var(--if-ease) both; animation-delay: calc(min(var(--i), 8) * 40ms); }
+  .intl a.if-link:not(.btn) {
+    position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 16px;
+    background: var(--ink); color: var(--paper); text-decoration: none; border: 0;
+    box-shadow: 0 6px 18px rgba(42, 38, 34, 0.12);
+    transition: transform 0.2s var(--if-ease), box-shadow 0.2s var(--if-ease);
+  }
+  .intl a.if-link:not(.btn):hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(42, 38, 34, 0.18); color: var(--paper); }
+  .intl a.if-link:not(.btn):active { transform: scale(0.98); }
+  .intl .is-hero a.if-link:not(.btn) { aspect-ratio: 4 / 3; border-radius: 20px; box-shadow: 0 20px 40px rgba(42, 38, 34, 0.18); }
+  @media (min-width: 640px) { .intl .is-hero a.if-link:not(.btn) { aspect-ratio: 16 / 9; } }
+  .intl .if-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .intl .if-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(42, 38, 34, 0) 40%, rgba(42, 38, 34, 0.84) 100%); }
+  .intl .if-copy { container-type: inline-size; position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .intl .if-name { font-family: var(--serif); font-size: clamp(20px, calc(100cqw * 1.6 / var(--len, 6)), 34px); line-height: 1.05; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .intl .if-meta { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.35; color: rgba(251, 247, 240, 0.82); }
+  .intl .if-meta svg { flex: none; }
+  .intl .is-hero .if-copy { left: 24px; right: 24px; bottom: 22px; gap: 8px; }
+  .intl .is-hero .if-name { font-size: clamp(40px, calc(100cqw * 1.5 / var(--len, 8)), 76px); letter-spacing: -0.03em; }
+  .intl .is-hero .if-meta { font-size: 14px; color: rgba(251, 247, 240, 0.9); }
+  .intl .if-more { margin-top: 16px; width: 100%; height: 48px; }
+
+  .intl .if-almost { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .intl .if-almost h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.25; margin: 0 0 4px; }
+  .intl .if-almost-hint { font-size: 14px !important; color: var(--ink-2); margin: 0 0 12px !important; line-height: 1.55; }
+  .intl .if-arow { padding: 12px 0; border-top: 1px solid var(--line); }
+  .intl .if-arow:first-child { border-top: 0; }
+  .intl .if-arow-h { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px !important; font-size: 14px !important; color: var(--ink-2); }
+  .intl .if-arow-n { font: 400 12px/1.6 var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .intl .if-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .intl .if-chips li { margin: 0; padding: 0; }
+  .intl .if-chips li::before { content: none; }
+  .intl .if-chips a:not(.btn) {
+    display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 8px; background: var(--bg);
+    font-family: var(--serif); font-size: 17px; color: var(--ink); text-decoration: none; border: 0; transition: background-color 0.15s var(--if-ease);
+  }
+  .intl .if-chips a:not(.btn):hover { background: var(--bg-deep); }
+  .intl .if-chips-more { display: inline-flex; align-items: center; height: 36px; font-size: 13px; color: var(--ink-3); }
+  .intl .if-almost-two { margin: 24px 0 0 !important; font-size: 14px !important; color: var(--ink-3); }
+
+  .intl .if-note { margin: 24px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--bg); font-size: 14px; color: var(--ink-2); }
+  .intl .if-note summary { cursor: pointer; font-weight: 500; color: var(--ink); padding: 4px 0; }
+  .intl .if-note p { margin: 8px 0 4px !important; font-size: 14px !important; line-height: 1.65; color: var(--ink-2); }
+
+  .intl .if-cta { margin-top: 32px; padding: 24px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); }
+  .intl .if-cta h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.2; margin: 0 0 8px; }
+  .intl .if-cta p { font-size: 15px !important; color: var(--ink-2); margin: 0 0 20px !important; line-height: 1.6; }
+  .intl .if-cta-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .intl .if-cta-btns .btn { height: 48px; padding: 0 20px; font-size: 15px; }
+  .os-ios .intl .store-android-btn, .os-android .intl .store-ios-btn { display: none; }
+  .os-ios .intl .store-ios-btn, .os-android .intl .store-android-btn { flex: 1; }
+  .os-android .intl .store-android-btn { background: var(--ink); color: var(--paper); border: 0; }
+
+  @keyframes if-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes if-grow { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: none; } }
+  @keyframes if-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes if-tick { 0% { color: var(--gold); transform: translateY(-2px); } 100% { color: var(--ink-3); transform: none; } }
+  @keyframes if-nudge { 0%, 100% { transform: none; } 30% { transform: translateX(-4px); } 70% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .intl .if-card.is-in, .intl .if-c.is-new .if-c-shape, .intl .if-gold.is-in, .intl .if-tok-n.is-tick, .intl .if-stage.is-full { animation: none; }
+    .intl .if-c, .intl a.if-link:not(.btn), .intl .if-tok, .intl .if-stage { transition: none; }
+  }
+</style>

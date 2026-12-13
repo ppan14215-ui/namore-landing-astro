@@ -1,0 +1,140 @@
+---
+/**
+ * /de/tools/internationale-vornamen: Vornamen, die in 2 bis 4 Ländern vorkommen (DE).
+ * Gleiches Werkzeug wie /tools/international-baby-names, auf Deutsch
+ * geschrieben, nicht übersetzt. Zielt auf "internationale Vornamen",
+ * "Namen die in mehreren Sprachen funktionieren" (docs/growth/KEYWORD_MAP.csv).
+ * Partner-Ratgeber: /de/blog/internationale-namen-finden.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import InternationalFinder from '../../../components/InternationalFinder.astro';
+
+const B = 'https://www.namore.app';
+const canonical = `${B}/de/tools/internationale-vornamen`;
+const alternates = [
+  { hreflang: 'en', href: `${B}/tools/international-baby-names` },
+  { hreflang: 'de', href: canonical },
+  { hreflang: 'x-default', href: `${B}/tools/international-baby-names` },
+];
+
+const faqs = [
+  {
+    q: 'Wie finden wir einen Namen, der in zwei Sprachen funktioniert?',
+    a: 'Fangt mit Namen an, die in beiden Ländern schon vergeben werden, und sprecht jeden in beiden Sprachen laut aus. Wählt hier eure zwei Länder: Das Werkzeug zeigt die Namen, die in den Namensdaten beider Länder vorkommen, verbreitete zuerst. Danach prüft ihr Schreibweise und Klang mit der Familie auf beiden Seiten.',
+  },
+  {
+    q: 'Was heißt „kommt in einem Land vor“?',
+    a: 'Der Name steht in den Namensdaten dieses Landes im Namore-Katalog. Das heißt nicht, dass er dort gleich häufig ist oder gleich geschrieben und ausgesprochen wird. Nehmt die Liste als Startpunkt, nicht als Garantie.',
+  },
+  {
+    q: 'Warum wird die Liste mit dem dritten Land so viel kürzer?',
+    a: 'Jedes weitere Land ist eine Bedingung mehr. Am längsten halten sich Namen mit Wurzeln, die viele Sprachen teilen, etwa viele biblische und lateinische Namen. Unter „Fast“ seht ihr Namen, die nur in einem eurer Länder fehlen.',
+  },
+  {
+    q: 'Kann ich nur kurze Namen oder nur Mädchen- oder Jungennamen sehen?',
+    a: 'Ja. Wählt Mädchen, Junge oder beides und kurz (1 oder 2 Silben) oder lang (3 oder mehr). Kurze Namen reisen oft besser zwischen Sprachen, weil es weniger gibt, das anders klingt.',
+  },
+  {
+    q: 'Wird gespeichert, was wir auswählen?',
+    a: 'Nein. Länder und Filter bleiben in diesem Browser-Tab. Wir zählen nur, dass das Werkzeug benutzt wurde und wie viele Länder und Ergebnisse es zeigte, nie welche Länder oder Namen.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${B}/de/` },
+        { '@type': 'ListItem', position: 2, name: 'Internationale Vornamen finden', item: canonical },
+      ],
+    },
+    {
+      '@type': 'WebApplication',
+      name: 'Internationale Vornamen finden',
+      url: canonical,
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Alle (Webbrowser)',
+      inLanguage: 'de-DE',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      description: 'Wählt 2 bis 4 Länder und seht die Vornamen, die in den Namensdaten aller dieser Länder vorkommen, sortiert nach Verbreitung, dazu Namen, die nur in einem Land fehlen.',
+      publisher: { '@type': 'Organization', name: 'Namore', url: `${B}/` },
+    },
+    {
+      '@type': 'FAQPage',
+      inLanguage: 'de-DE',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang="de"
+  title="Internationale Vornamen für mehrere Länder | Namore"
+  description="Wählt 2 bis 4 Länder und seht Vornamen, die in allen vorkommen, verbreitete zuerst. Für zweisprachige Familien und Paare im Ausland. Kostenlos."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post" lang="de">
+    <header class="post-head">
+      <p class="post-kicker">Kostenloses Werkzeug · für zweisprachige Familien</p>
+      <h1>Internationale Vornamen, die in mehreren Ländern funktionieren</h1>
+      <p class="post-standfirst">
+        Wählt die Länder, zwischen denen eure Familie lebt. Die Kreise zeigen, wie viele Namen in den
+        Namensdaten aller dieser Länder vorkommen, und die Karten darunter zeigen diese Namen,
+        verbreitete zuerst.
+      </p>
+    </header>
+
+    <InternationalFinder lang="de" />
+
+    <h2>Wann ein Name in zwei Ländern „funktioniert“</h2>
+    <p>
+      Jeder Name im Namore-Katalog trägt die Länder, in deren Namensdaten er vorkommt. Das Werkzeug
+      behält nur Namen, die in allen gewählten Ländern stehen, und sortiert sie danach, in wie
+      vielen Ländern sie insgesamt vergeben werden und wie beliebt sie sind. Ein Name wie Anna oder
+      David, den man von Lissabon bis Stockholm kennt, steht oben. Ein Name, den nur eines eurer
+      Länder kennt, fällt heraus.
+    </p>
+    <p>
+      Dass ein Name in einem Land vergeben wird, ist ein guter erster Filter, aber nicht die ganze
+      Antwort. Dieselben Buchstaben klingen oft verschieden: Ein J, ein H oder ein weiches G ändert
+      sich von Sprache zu Sprache. Sucht euch hier ein paar Namen aus, sprecht sie in beiden Sprachen
+      mit eurem Nachnamen aus und fragt Oma und Opa auf beiden Seiten, wie sie den Namen schreiben
+      würden.
+    </p>
+
+    <h2>Tipps für einen Namen, der reist</h2>
+    <ul>
+      <li><strong>Gemeinsame Wurzeln.</strong> Biblische, lateinische und griechische Namen gibt es oft in vielen Sprachen, nur leicht anders geschrieben.</li>
+      <li><strong>Auf die Laute achten.</strong> Meidet Laute, die eine Sprache nicht kennt, oder Namen, die dort etwas anderes bedeuten.</li>
+      <li><strong>Schreibweise festlegen.</strong> Klärt, welche Form in die Geburtsurkunde kommt und ob die Verwandten im Ausland sie genauso schreiben.</li>
+      <li><strong>Zweitnamen nutzen.</strong> Findet ihr keinen Namen für beide Seiten, kann der erste Vorname die eine Sprache tragen und der zweite die andere.</li>
+    </ul>
+    <p>
+      Unser Ratgeber <a href="/de/blog/internationale-namen-finden">Internationale Namen finden</a>
+      geht tiefer auf Laute, Schreibweisen und Erwartungen der Familie ein. Habt ihr eine Liste,
+      hilft euch das <a href="/de/tools/babynamen-ranking">Babynamen-Ranking zu zweit</a>, sie
+      gemeinsam zu sortieren. Der <a href="/de/tools/babynamen-stil-test">Babynamen-Stil-Test</a>
+      zeigt, zu welchem Stil ihr beide neigt.
+    </p>
+
+    <h2>Häufige Fragen</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <nav class="post-foot" aria-label="Mehr von Namore">
+      <p><a href="/de/blog/internationale-namen-finden">Internationale Namen finden</a> · <a href="/de/tools/babynamen-ranking">Babynamen zu zweit ranken</a> · <a href="/de/tools/babynamen-stil-test">Babynamen-Stil-Test</a> · <a href="/de/vornamen">Vornamen-Listen</a> · <a href="/tools/international-baby-names" lang="en">In English</a></p>
+    </nav>
+  </article>
+</BaseLayout>
