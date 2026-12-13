@@ -1,0 +1,229 @@
+---
+/**
+ * /de/blog/babynamen-einigen
+ *
+ * Neu 2026-12-13 (SEO/GEO-Auftrag). Beantwortet "wir können uns nicht auf einen
+ * Babynamen einigen", "mein Partner lehnt alle Namen ab", "wie finden wir den
+ * richtigen Namen für unser Kind". SERP 12 Dez (Firecrawl, DE): reddit,
+ * hipp-Forum, fr.de, urbia, anwaltonline, rund-ums-baby; keine Seite mit einer
+ * Methode zum Nachmachen oder einem Werkzeug. Rechtliche Fakten geprüft am
+ * 13 Dez auf gesetze-im-internet.de (§ 22 PStG, § 1628 BGB). Keine Statistiken,
+ * weil wir keine belastbaren haben.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { AGREE_ALTERNATES, RANKER_PATHS } from '../../../data/growth-alternates';
+import { APP_STORE, PLAY } from '../../../data/apps-de';
+
+const canonical = 'https://www.namore.app/de/blog/babynamen-einigen';
+const campaign = 'einigen_ratgeber';
+
+const faqs = [
+  {
+    q: 'Was tun, wenn wir uns nicht auf einen Babynamen einigen können?',
+    a: 'Hört auf, über einzelne Namen zu streiten. Legt zuerst ein paar gemeinsame Regeln fest, sammelt dann getrennt Namen, behaltet nur die, die auf beiden Listen stehen, gebt euch je drei Vetos und bringt den Rest getrennt in eine Reihenfolge. Über den Namen mit dem größten Unterschied redet ihr zuletzt.',
+  },
+  {
+    q: 'Mein Partner lehnt alle Namen ab, die ich vorschlage. Was jetzt?',
+    a: 'Vom Vorschlagen zum Sammeln wechseln. Eine Woche lang notiert jeder für sich jeden Namen, der gefällt, ohne ihn zu teilen. Ein Name, der auf beiden Listen auftaucht, ist für keinen von euch ein Zugeständnis, und das nimmt dem Nein die Schärfe.',
+  },
+  {
+    q: 'Wie finden wir den richtigen Namen für unser Kind?',
+    a: 'Erst Regeln, dann Namen: Passt er zum Nachnamen, lässt er sich in euren Familiensprachen sagen und schreiben, wie häufig darf er sein? Danach getrennt sammeln, die Überschneidung behalten und getrennt ranken. Die letzten zwei Namen eine Woche lang im Alltag ausprobieren.',
+  },
+  {
+    q: 'Bis wann muss der Vorname beim Standesamt feststehen?',
+    a: 'Steht der Vorname bei der Geburtsanzeige noch nicht fest, muss er nach § 22 Personenstandsgesetz binnen eines Monats nachgereicht werden. Ihr habt also nach der Geburt noch etwas Zeit, solltet dann aber mit zwei finalen Namen ins Wochenbett gehen.',
+  },
+  {
+    q: 'Wer entscheidet, wenn sich die Eltern gar nicht einigen?',
+    a: 'Bei gemeinsamem Sorgerecht können Eltern bei einer wichtigen Frage, die sie nicht gemeinsam lösen, nach § 1628 BGB das Familiengericht anrufen. Es entscheidet nicht selbst über den Namen, sondern überträgt die Entscheidung einem Elternteil. Das ist der letzte Ausweg, nicht der Plan.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Babynamen: Wenn ihr euch nicht einigen könnt',
+      description: 'Eine Methode in sechs Schritten für Paare, die sich nicht auf einen Babynamen einigen können: gemeinsame Regeln, getrennte Listen, Vetos, getrennt ranken und der Umgang mit dem größten Unterschied.',
+      inLanguage: 'de-DE',
+      datePublished: '2026-12-13',
+      dateModified: '2026-12-13',
+      author: { '@type': 'Person', name: 'Julian Ziegler' },
+      publisher: { '@type': 'Organization', name: 'Namore', logo: { '@type': 'ImageObject', url: 'https://www.namore.app/logo@2x.png' } },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    },
+    {
+      '@type': 'FAQPage',
+      inLanguage: 'de-DE',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang="de"
+  title="Keine Einigung beim Babynamen? So findet ihr ihn zu zweit | Namore"
+  description="Ihr könnt euch nicht auf einen Babynamen einigen? Eine Methode in sechs Schritten: gemeinsame Regeln, getrennte Listen, Vetos, getrennt ranken und was ihr mit dem Streitnamen macht."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={AGREE_ALTERNATES}
+>
+  <article class="post" lang="de">
+    <header class="post-head">
+      <p class="post-kicker">Ratgeber · aktualisiert am 13. Dezember 2026</p>
+      <h1>Babynamen: Wenn ihr euch nicht einigen könnt</h1>
+    </header>
+
+    <div class="post-answer">
+      <p>
+        <strong>Kurz gesagt:</strong> Streitet nicht über einzelne Namen. Legt zuerst ein paar
+        Regeln fest, dann sammelt jeder für sich. Behaltet nur Namen, die auf beiden Listen stehen,
+        gebt euch je ein paar Vetos und bringt den Rest getrennt in eine Reihenfolge, bevor ihr
+        redet. Was danach an Uneinigkeit übrig bleibt, ist meist ein einziger Name, und über den
+        lässt sich reden.
+      </p>
+      <p class="post-disclosure">
+        Geschrieben von Namore. Wir machen eine Babynamen-App für Paare und haben hier also ein
+        Interesse. Die Methode funktioniert auch mit Zettel und Stift; den letzten Schritt erledigt
+        das kostenlose <a href={RANKER_PATHS.de}>Ranking zu zweit</a> auf einem Handy.
+      </p>
+    </div>
+
+    <h2>Warum Paare beim Namen festhängen</h2>
+    <p>
+      Namen suchen soll Spaß machen, und eine Weile tut es das auch. Dann schleicht sich ein Muster
+      ein: Einer schlägt vor, der andere sagt Nein, und nach ein paar Wochen geht es nicht mehr um
+      Namen. Es geht darum, wer immer ablehnt, welche Familie mitreden darf und wer zuerst
+      nachgibt.
+    </p>
+    <p>
+      Der Fehler liegt in der Reihenfolge. Wer einen Namen nennt, bevor der andere sich eine eigene
+      Meinung gebildet hat, verlangt eine Reaktion, keine Wahl. Reaktionen sind schnell und meist
+      ablehnend. Die Methode unten dreht die Reihenfolge um: erst jeder für sich, dann gemeinsam.
+    </p>
+
+    <h2>1. Regeln festlegen, bevor ein einziger Name fällt</h2>
+    <p>Eine Viertelstunde, Namen verboten. Klärt, was ein Name können muss, zum Beispiel:</p>
+    <ul>
+      <li>Passt zum Nachnamen (laut sagen, Initialen prüfen). Mehr dazu: <a href="/de/blog/babyname-passend-zum-nachnamen">Vorname passend zum Nachnamen</a>.</li>
+      <li>Lässt sich in den Sprachen eurer Familien leicht sagen und schreiben.</li>
+      <li>Nicht in den Top 10 bei euch, oder genau umgekehrt: ein Name, den jeder kennt.</li>
+      <li>Keine Namen von Ex-Partnern, Haustieren oder Kollegen.</li>
+      <li>Ob ein Familienname erwünscht ist, als Vor- oder als Zweitname.</li>
+    </ul>
+    <p>
+      Über Regeln einigt man sich leichter als über Namen. Und jeder Name, der später an einer
+      Regel scheitert, scheitert an der Regel, nicht an dir.
+    </p>
+
+    <h2>2. Eine Woche lang getrennt sammeln</h2>
+    <p>
+      Jeder führt seine eigene Liste, eine Notiz im Handy reicht. Alles drauf, was gefällt, auch
+      Halb-Favoriten. Nicht zeigen, nicht andeuten. Stöbert, wo ihr wollt, etwa in unseren
+      <a href="/de/vornamen">Vornamen-Listen</a>, in alten Familienbüchern oder im Abspann eines
+      Films.
+    </p>
+    <p>
+      Diesen Schritt überspringen die meisten Paare, und er ist der wichtigste. Ein Name, auf den
+      ihr beide unabhängig gekommen seid, ist für keinen von euch ein Kompromiss.
+    </p>
+
+    <h2>3. Nur behalten, was auf beiden Listen steht</h2>
+    <p>
+      Vergleicht. Die Regel ist einfach: zweimal Ja oder es ist ein Nein. Namen, die nur einer von
+      euch hat, bleiben vorerst privat. Das erspart euch auch den Moment „Wie kann dir der nicht
+      gefallen?“.
+    </p>
+    <p>
+      Ist die Schnittmenge leer, keine Panik. Lest die Liste des anderen und markiert jeden Namen,
+      mit dem ihr leben könntet, weiterhin ohne Diskussion. Meist bleiben drei bis fünf übrig.
+    </p>
+
+    <h2>4. Jeder bekommt ein paar Vetos</h2>
+    <p>
+      Vor dem Ranking bekommt jeder eine kleine Zahl Vetos für die gemeinsame Liste, zum Beispiel
+      drei. Ein Veto braucht keine Begründung und gilt. Weil Vetos knapp sind, verschwendet sie
+      niemand an Namen, die er nur so lala findet, und übrig bleiben Namen, die ihr beide laut
+      sagen könnt.
+    </p>
+
+    <h2>5. Die kurze Liste getrennt ranken</h2>
+    <p>
+      Jetzt bringt jeder die restlichen Namen in eine Reihenfolge, ohne die des anderen zu sehen.
+      Addiert pro Name beide Plätze: Die kleinste Summe ist euer stärkster gemeinsamer Name. Bei
+      Gleichstand gewinnt der Name, den keiner von euch weit unten hatte.
+    </p>
+    <p>
+      Zwischen zwei Namen zu wählen fällt leichter, als zehn auf einmal zu sortieren. Das
+      <a href={RANKER_PATHS.de}>Babynamen-Ranking zu zweit</a> macht genau das auf einem Handy,
+      hält die Reihenfolge jedes Partners verdeckt und zeigt euren stärksten Namen, wie einig ihr
+      seid und wo der größte Unterschied liegt. Gespeichert wird nichts.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-ink" href={RANKER_PATHS.de}>Eure Liste zu zweit ranken</a>
+    </p>
+
+    <h2>6. Über den größten Unterschied reden, dann die ersten zwei ausprobieren</h2>
+    <p>
+      Erst jetzt wird geredet, und zwar zuerst über den Namen, bei dem ihr am weitesten
+      auseinanderliegt. Fragt, was er dem anderen bedeutet. Oft steckt eine Person, ein Ort oder
+      eine Erinnerung dahinter. Das kann als zweiter Vorname weiterleben, und der erste Vorname
+      ist frei für einen Namen, den ihr beide liebt.
+    </p>
+    <p>
+      Dann die ersten zwei eine Woche lang im Alltag testen: mit Nachnamen sagen, quer durch die
+      Wohnung rufen, beim Bäcker als Namen für die Bestellung angeben. Am Ende der Woche noch einmal
+      ranken. Gewinnt zweimal derselbe Name, habt ihr eure Antwort.
+    </p>
+
+    <h2>Was es meistens schlimmer macht</h2>
+    <ul>
+      <li><strong>Abwechselnd Namen auf die Liste setzen.</strong> Dann wird die Liste zur Strichliste.</li>
+      <li><strong>Werbung machen.</strong> Den Namen an den Kühlschrank hängen oder Freunde abstimmen lassen erzeugt Druck, nicht Überzeugung.</li>
+      <li><strong>Die Familie früh einweihen.</strong> Sobald die Großeltern eine Meinung haben, entscheiden vier Leute.</li>
+      <li><strong>Müde entscheiden.</strong> Ein Name, auf den man sich um Mitternacht einigt, um den Streit zu beenden, kommt meistens wieder hoch.</li>
+    </ul>
+
+    <h2>Und wenn bis zur Geburt nichts feststeht?</h2>
+    <p>
+      Viele Eltern wollen ihr Kind erst sehen. Das ist erlaubt: Steht der Vorname bei der
+      Geburtsanzeige noch nicht fest, muss er nach
+      <a href="https://www.gesetze-im-internet.de/pstg/__22.html" rel="noopener" target="_blank">§ 22 Personenstandsgesetz</a>
+      binnen eines Monats nachgereicht werden. Geht trotzdem mit zwei finalen Namen in die Klinik,
+      damit ihr wählt und nicht von vorne anfangt. Und nur zur Einordnung: Können sich Eltern mit
+      gemeinsamem Sorgerecht gar nicht einigen, kann nach
+      <a href="https://www.gesetze-im-internet.de/bgb/__1628.html" rel="noopener" target="_blank">§ 1628 BGB</a>
+      das Familiengericht die Entscheidung einem Elternteil übertragen. So weit muss es nicht
+      kommen.
+    </p>
+
+    <h2>Lieber auf euren Handys?</h2>
+    <p>
+      Die Schritte 2, 3 und 5 sind genau das, wofür Namore gebaut ist. Jeder wischt auf dem eigenen
+      Handy durch dieselben Namen, eure Likes bleiben verdeckt, nur Namen, die ihr beide gewählt
+      habt, werden zum Treffer, und in der Endrunde bewertet jeder die Treffer für sich, bevor ihr
+      sie nebeneinander seht. Kostenlos starten, ohne Konto, ohne Werbung.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-ink" href={APP_STORE(campaign)} data-cta-location="agree_guide" data-cta-message="private_overlap">Namore für iPhone laden</a>
+      <a class="btn btn-ghost" href={PLAY(campaign)} data-cta-location="agree_guide" data-cta-message="private_overlap">Bei Google Play laden</a>
+    </p>
+
+    <h2>Häufige Fragen</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <nav class="post-foot" aria-label="Mehr von Namore">
+      <p><a href={RANKER_PATHS.de}>Babynamen zu zweit ranken</a> · <a href="/de/blog/babynamen-app-fuer-paare">Babynamen-App für Paare</a> · <a href="/de/blog/beste-babynamen-apps">Beste Babynamen-Apps</a> · <a href="/de/vornamen">Vornamen-Listen</a> · <a href="/blog/how-to-agree-on-a-baby-name" lang="en">In English</a></p>
+    </nav>
+  </article>
+</BaseLayout>

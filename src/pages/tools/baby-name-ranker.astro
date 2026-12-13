@@ -1,0 +1,134 @@
+---
+/**
+ * /tools/baby-name-ranker: rank a baby name shortlist as a couple.
+ *
+ * Built 2026-12-13 (SEO/GEO mandate). Targets the "narrow down / can't agree /
+ * rank our shortlist" cluster (docs/growth/KEYWORD_MAP.csv). SERPs there are
+ * Reddit, Mumsnet and tip lists; none offers a working method, so this page
+ * leads with the tool and explains the maths openly. Partner guide:
+ * /blog/how-to-agree-on-a-baby-name.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ShortlistRanker from '../../components/ShortlistRanker.astro';
+import { RANKER_ALTERNATES, AGREE_PATHS } from '../../data/growth-alternates';
+
+const canonical = 'https://www.namore.app/tools/baby-name-ranker';
+
+const faqs = [
+  {
+    q: 'How do we narrow down our baby name list?',
+    a: 'Cut the list to the names you would both accept, then rank them separately so neither of you anchors the other. Add the two places for each name: the lowest sum is your strongest shared name. This tool does that on one phone in a few minutes.',
+  },
+  {
+    q: 'Why rank separately instead of talking it through?',
+    a: 'Once you know which name your partner loves, your own judgement shifts and the talk turns into a negotiation. Ranking first and comparing afterwards shows where you already agree and where the real disagreement is.',
+  },
+  {
+    q: 'How many names should be on the shortlist?',
+    a: 'Between 3 and 12. With 12 names each of you makes about 30 quick choices. Longer lists are a sign you are still searching rather than deciding.',
+  },
+  {
+    q: 'Is anything we type saved or sent?',
+    a: 'No. The names, the last name and both rankings stay in this browser tab and are gone when you close it. We only count that the tool was used and how many names it had.',
+  },
+  {
+    q: 'What if our top names are completely different?',
+    a: 'Look at the name with the biggest gap first and ask each other what it means to you. Often one partner loves a name for a reason (a person, a place) that can live on as a middle name.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.namore.app/' },
+        { '@type': 'ListItem', position: 2, name: 'Baby name ranker for two', item: canonical },
+      ],
+    },
+    {
+      '@type': 'WebApplication',
+      name: 'Baby name ranker for two',
+      url: canonical,
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Any (web browser)',
+      inLanguage: 'en',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: 'Both partners rank the same baby name shortlist separately, two names at a time. The tool combines both rankings into one shared order and shows where you agree.',
+      publisher: { '@type': 'Organization', name: 'Namore', url: 'https://www.namore.app/' },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Baby Name Ranker for Two: Rank Your Shortlist Together | Namore"
+  description="Can't decide between your favourite baby names? Each of you ranks the shortlist separately, two names at a time. See your strongest shared name and where you disagree. Free, no sign-up."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={RANKER_ALTERNATES}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-kicker">Free tool · works on one phone</p>
+      <h1>Rank your baby name shortlist together</h1>
+      <p class="post-standfirst">
+        Each of you puts the same shortlist in order, two names at a time, without seeing the
+        other's picks. Then you see which name sits highest for both of you, and which name you
+        actually disagree about.
+      </p>
+    </header>
+
+    <ShortlistRanker lang="en" />
+
+    <h2>Why this works better than another discussion</h2>
+    <p>
+      Most couples talk names through out loud. The trouble is that the first opinion in the room
+      sets the tone: once you know your partner loves Ella, you start judging every other name
+      against Ella, and the conversation turns into who gives in. Ranking separately keeps both
+      opinions honest until the moment you compare them.
+    </p>
+    <p>
+      Choosing between two names at a time is also easier than ordering twelve at once. You never
+      have to hold the whole list in your head, and small preferences that you could not put into
+      words still show up in the result.
+    </p>
+
+    <h2>How to read your result</h2>
+    <ul>
+      <li><strong>Strongest shared name:</strong> the name with the best combined place. On a tie, the name neither of you placed low wins.</li>
+      <li><strong>Agreement:</strong> of all the pairs your names form, how many you both put in the same order. The higher it is, the more you agree and are only weighing the order at the top.</li>
+      <li><strong>Biggest gap:</strong> the name one of you loves and the other does not. Talk about this one first and ask what it means to each of you.</li>
+    </ul>
+    <p>
+      Not ready to decide? Say the top two out loud with your last name for a week, at the coffee
+      shop, in the car, calling from the next room. Then rank again. If the same name wins twice,
+      you have your answer.
+    </p>
+
+    <p>
+      Still miles apart? Our guide <a href={AGREE_PATHS.en}>how to agree on a baby name</a> walks
+      through the whole method, from private long lists to vetoes and middle names.
+    </p>
+
+    <h2>Common questions</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <nav class="post-foot" aria-label="More from Namore">
+      <p><a href={AGREE_PATHS.en}>How to agree on a baby name</a> · <a href="/blog/baby-name-app-for-couples">Baby name app for couples</a> · <a href="/names">Browse 18,500+ baby names</a> · <a href="/de/tools/babynamen-ranking" lang="de">Auf Deutsch</a></p>
+    </nav>
+  </article>
+</BaseLayout>

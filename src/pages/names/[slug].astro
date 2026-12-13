@@ -25,7 +25,8 @@ import NameCardHero from '@/components/NameCardHero.astro';
 import SwipeDeck from '@/components/SwipeDeck.astro';
 import type { NameRow } from '@/lib/types';
 import { nameToSlug } from '@/lib/types';
-import { getAllNames, findRelatedNames } from '@/lib/names';
+import { getAllNames, findRelatedNames, findSimilarGroups } from '@/lib/names';
+import type { SimilarGroups } from '@/lib/names';
 import { originSlug, nameInitial, originHubs } from '@/lib/hubs';
 
 export const getStaticPaths = (async () => {
@@ -39,6 +40,7 @@ export const getStaticPaths = (async () => {
     props: {
       row,
       related: findRelatedNames(row, all, 5),
+      similar: findSimilarGroups(row, all, 4),
       hasOriginHub: !!row.origin && hubSlugs.has(originSlug(row.origin)),
     },
   }));
@@ -47,9 +49,20 @@ export const getStaticPaths = (async () => {
 interface PageProps {
   row: NameRow;
   related: NameRow[];
+  similar: SimilarGroups;
   hasOriginHub: boolean;
 }
-const { row, related, hasOriginHub } = Astro.props as PageProps;
+const { row, related, similar, hasOriginHub } = Astro.props as PageProps;
+
+// Similar names v2: each group says why its names are here (B2, 13 Dec 2026).
+const syl = row.syllable_count;
+const similarGroups = [
+  { key: 'sound', title: `Sounds like ${row.name}`, why: `Same number of syllables${syl ? ` (${syl})` : ''} and a matching ending or first letter.`, items: similar.sound },
+  { key: 'roots', title: row.origin ? `Also ${row.origin}` : 'Same roots', why: `${row.origin ?? 'Same'} origin, closest in style to ${row.name}.`, items: similar.roots },
+  { key: 'feel', title: `Same feel, different roots`, why: `Shares at least two style words with ${row.name} but comes from another tradition.`, items: similar.feel },
+  { key: 'spellings', title: `Other spellings`, why: `Pronounced the same or almost the same.`, items: similar.spellings },
+].filter((g) => g.items.length > 0);
+const similarCount = similarGroups.reduce((n, g) => n + g.items.length, 0);
 
 const slug = nameToSlug(row.name);
 const canonical = `https://www.namore.app/names/${slug}`;
@@ -201,7 +214,30 @@ const relatedIntro = describeRelation(row, related);
       </section>
     )}
 
-    {related.length > 0 && (
+    {similarCount >= 3 ? (
+      <section class="related similar" aria-label={`Names like ${row.name}`}>
+        <h2>Names like {row.name}</h2>
+        {similarGroups.map((g) => (
+          <div class="similar-group">
+            <h3>{g.title}</h3>
+            <p class="similar-why">{g.why}</p>
+            <ul class="related-list">
+              {g.items.map((r) => (
+                <li>
+                  <a href={`/names/${nameToSlug(r.name)}`}>
+                    <span class="related-name">{r.name}</span>
+                    <span class="related-meta">
+                      {r.origin ?? ''}
+                      {r.meaning_short ? ` · ${r.meaning_short}` : ''}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+    ) : related.length > 0 && (
       <section class="related" aria-label="Related names">
         <h2>{relatedIntro}</h2>
         <ul class="related-list">
@@ -281,5 +317,8 @@ const relatedIntro = describeRelation(row, related);
     font-size: 0.85rem;
   }
   .browse a { color: var(--terra-deep); }
+  .similar-group { margin-top: 1.5rem; }
+  .similar-group h3 { font-family: var(--serif); font-weight: 500; font-size: 1.15rem; margin: 0 0 0.2rem; }
+  .similar-why { margin: 0 0 0.6rem; font-size: 0.9rem; color: var(--ink-3); }
   .browse a:hover { color: var(--ink); }
 </style>

@@ -9,6 +9,8 @@ export interface Props { current: string; }
 const { current } = Astro.props;
 
 const links: { href: string; label: string; blurb: string }[] = [
+  { href: '/tools/baby-name-ranker', label: 'Baby name ranker for two', blurb: 'Free tool: rank your shortlist separately, see your shared favourite.' },
+  { href: '/blog/how-to-agree-on-a-baby-name', label: 'How to agree on a baby name', blurb: 'A six-step method for couples who are stuck.' },
   { href: '/blog/best-baby-name-apps', label: 'Best baby name apps in 2026', blurb: 'All six side by side.' },
   { href: '/blog/baby-name-app-for-couples', label: 'Baby name app for couples', blurb: 'What matters when two people decide.' },
   { href: '/blog/baby-name-app-like-tinder', label: 'Baby name app like Tinder', blurb: 'Swiping, and what comes after the match.' },

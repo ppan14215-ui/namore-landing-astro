@@ -175,7 +175,8 @@ ${topUrls}
 // and would otherwise appear in no sitemap at all.
 // fr/blog added 2026-09-27 when FR_LIVE went on (src/data/fr-live.ts).
 // de/vornamen added 2026-11-23: German list pages (src/lib/de-lists.ts).
-const BLOG_DIRS = [join(DIST, 'blog'), join(DIST, 'de', 'blog'), join(DIST, 'fr', 'blog'), join(DIST, 'de', 'vornamen')];
+// tools + de/tools added 2026-12-13 (shortlist ranker for two, docs/growth/).
+const BLOG_DIRS = [join(DIST, 'blog'), join(DIST, 'de', 'blog'), join(DIST, 'fr', 'blog'), join(DIST, 'de', 'vornamen'), join(DIST, 'tools'), join(DIST, 'de', 'tools')];
 const blogUrls = [];
 if (existsSync(join(DIST, 'de', 'vornamen', 'index.html')) || existsSync(join(DIST, 'de', 'vornamen.html'))) {
   blogUrls.push(`${SITE}/de/vornamen`);
