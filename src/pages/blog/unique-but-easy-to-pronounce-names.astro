@@ -1,0 +1,223 @@
+---
+/**
+ * /blog/unique-but-easy-to-pronounce-names
+ *
+ * Added 2026-12-13 (SEO/GEO mandate). What makes an uncommon name easy to say
+ * and spell, with examples from our catalogue. "Uncommon" here means: no place
+ * in any national top-100 list held in the catalogue export of 13 Dec 2026
+ * (`country_ranks` empty). Pronunciation hints are the catalogue's own
+ * respellings. No statistics beyond that.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClusterFootEn from '../../components/ClusterFootEn.astro';
+import GuideTry from '../../components/GuideTry.astro';
+import NameChips from '../../components/NameChips.astro';
+
+const B = 'https://www.namore.app';
+const path = '/blog/unique-but-easy-to-pronounce-names';
+const dePath = '/de/blog/seltene-namen-leicht-auszusprechen';
+const canonical = B + path;
+const alternates = [
+  { hreflang: 'en', href: B + path },
+  { hreflang: 'de', href: B + dePath },
+  { hreflang: 'x-default', href: B + path },
+];
+const campaign = 'unique_easy_guide';
+const appStore = `https://apps.apple.com/app/id6766572995?utm_source=blog&utm_medium=organic&utm_campaign=${campaign}`;
+const play = `https://play.google.com/store/apps/details?id=com.julian.namore&utm_source=blog&utm_medium=organic&utm_campaign=${campaign}`;
+
+const GIRLS = [
+  { name: 'Wren', hint: '/REN/' },
+  { name: 'Juno', hint: '/JOO · no/' },
+  { name: 'Opal', hint: '/OH · pal/' },
+  { name: 'Lark', hint: '/LARK/' },
+  { name: 'June', hint: '/JOON/' },
+  { name: 'Elva', hint: '/EL · vuh/' },
+];
+const BOYS = [
+  { name: 'Ivo', hint: '/EE · voh/' },
+  { name: 'Remi', hint: '/REM · ee/' },
+  { name: 'Reed', hint: '/REED/' },
+  { name: 'Ansel', hint: '/AN · sel/' },
+  { name: 'Cosmo', hint: '/KOZ · moh/' },
+  { name: 'Aldo', hint: '/AHL · doh/' },
+];
+
+const faqs = [
+  {
+    q: 'What makes a baby name easy to pronounce?',
+    a: 'It is spelled the way it sounds, has one or two syllables, uses sounds everyone around you already knows, and has only one obvious way to say it. If a stranger can read it aloud correctly at first sight, it is easy.',
+  },
+  {
+    q: 'How do we find a unique name that is still easy?',
+    a: 'Look for names that are short and phonetic but rarely used, such as word names, old names that went quiet, or names from a neighbouring language that are spelled the way they sound. Then test each one: show it to a few people and ask them to read it out.',
+  },
+  {
+    q: 'Is it a problem if a name has two pronunciations?',
+    a: 'Not a big one, but your child will correct people for years. If you love such a name, decide which version you use and check that the spelling points to it.',
+  },
+  {
+    q: 'Do unusual spellings make a name more unique?',
+    a: 'They make it harder, not more unique. A familiar name with an unusual spelling still sounds familiar, and it adds a spelling lesson every time it is written down.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Unique but easy to pronounce: how to find a rare name people get right',
+      description: 'What makes an uncommon baby name easy to say and spell, how to test it, and examples of rare names with simple sounds.',
+      inLanguage: 'en',
+      datePublished: '2026-12-13',
+      dateModified: '2026-12-13',
+      author: { '@type': 'Person', name: 'Julian Ziegler' },
+      publisher: { '@type': 'Organization', name: 'Namore', logo: { '@type': 'ImageObject', url: 'https://www.namore.app/logo@2x.png' } },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Unique but Easy to Pronounce Baby Names | Namore"
+  description="Want a rare baby name people still say right? What makes a name easy, how to test it, and uncommon names that are spelled the way they sound."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-kicker">Guide · updated 13 December 2026</p>
+      <h1>Unique but easy to pronounce: rare names people get right</h1>
+    </header>
+
+    <div class="post-answer">
+      <p>
+        <strong>The short answer:</strong> a rare name is easy when it is spelled exactly the
+        way it sounds, has one or two syllables and uses sounds everyone around you already
+        knows. Short word names and old names that went quiet are good places to look: Wren,
+        Juno, Opal, Ivo, Reed or Aldo. The test is simple. Show the name to someone who has never
+        seen it and ask them to read it out.
+      </p>
+      <p class="post-disclosure">
+        Written by Namore. We make a baby name app for couples. The examples are from our
+        catalogue; none of them has a place in the national top-100 lists we hold.
+      </p>
+    </div>
+
+    <h2>Why rare names are often hard to say</h2>
+    <p>
+      Many parents want a name that their child won’t share with three classmates. The catch is
+      that rare names are often rare for a reason: unusual letter combinations, silent letters, a
+      sound from another language. The child then spends years spelling it on the phone.
+    </p>
+    <p>
+      That trade-off is not necessary. Plenty of names are both uncommon and simple. You just
+      have to look for them on purpose.
+    </p>
+
+    <h2>What makes a name easy to pronounce?</h2>
+    <ul>
+      <li>Spelling matches sound. Every letter is read the way it looks, and none is silent.</li>
+      <li>One or two syllables. Short names leave less room for mistakes.</li>
+      <li>Familiar sounds. Nothing the people around you would have to practise.</li>
+      <li>One obvious reading. If two pronunciations are plausible, people will pick the other one.</li>
+    </ul>
+    <p>
+      A name can break one of these and still work. Break all four and it will be misspelled on
+      every coffee cup.
+    </p>
+
+    <h2>Rare names that are easy to say</h2>
+    <p>
+      All of these are uncommon in our data, and all are spelled the way they sound. The
+      pronunciation guide under each one is from its name page.
+    </p>
+    <NameChips label="Uncommon girls’ names that are easy to say" names={GIRLS} />
+    <NameChips label="Uncommon boys’ names that are easy to say" names={BOYS} />
+    <p>
+      Notice the pattern. They are short, end on a clear vowel or a single consonant, and look
+      like they sound. Several are ordinary words (wren, lark, opal, reed), which makes them easy
+      to remember after one hearing.
+    </p>
+
+    <GuideTry
+      href="/tools/baby-name-style-quiz"
+      feature
+      title="Baby name style quiz"
+      text="Not sure where to look? Find out which naming style you lean towards, then search for the rare names inside it. Free, in your browser."
+      cta="Find your style"
+    />
+
+    <h2>Where to look for uncommon but simple names</h2>
+    <p>
+      Word names from nature or everyday objects are a good start: short, clear, already
+      familiar as words. Old names that went quiet are another. Many were common generations ago,
+      so they look and sound familiar, without being in every nursery today.
+    </p>
+    <p>
+      Names from a neighbouring language often work too, as long as they are spelled the way
+      your language reads them. Our guide to
+      <a href="/blog/international-baby-names-guide">international baby names</a> explains how
+      to check that. And the overview of <a href="/blog/baby-name-styles">baby name styles</a>
+      shows which directions you might like.
+    </p>
+
+    <h2>Beautiful, but hard: names to test carefully</h2>
+    <p>
+      Some uncommon names are lovely but trip people up. <a href="/names/saoirse">Saoirse</a>
+      (SEER-shah) and <a href="/names/niamh">Niamh</a> (NEEV) are popular in Ireland, yet
+      almost nobody elsewhere reads them right at first sight. <a href="/names/rafe">Rafe</a>
+      can be said as RAYF or RAFF, and people will pick both.
+    </p>
+    <p>
+      None of that rules them out. It just means your child will correct people, and you should
+      choose that knowingly. A familiar name with an unusual spelling is a different matter: it
+      does not sound any rarer, but it adds a spelling lesson every time it is written.
+    </p>
+
+    <h2>How do we test whether a name is easy?</h2>
+    <ol>
+      <li>Write it on a card and show it to three people who have never heard it. Ask them to read it aloud.</li>
+      <li>Say it to three other people and ask them to write it down.</li>
+      <li>Say it with your last name, and check it with our <a href="/tools/first-and-last-name-checker">first and last name checker</a>.</li>
+    </ol>
+    <p>
+      If most people get it right both ways, the name is easy enough. If they don’t, decide
+      whether you love it enough to spell it out for the next few decades. Some parents do,
+      and that is fine.
+    </p>
+
+    <h2>Finding rare names you both like</h2>
+    <p>
+      Rare names are harder to agree on, because one of you may love what the other has never
+      heard of. In Namore, each of you swipes through 18,500+ names on your own phone, your likes
+      stay hidden, and only names you both liked become matches. A final round ranks them. Free
+      to start, no account, no ads, on iPhone and Android.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-ink" href={appStore} data-cta-location="unique_easy_guide" data-cta-message="private_overlap">Get Namore for iPhone</a>
+      <a class="btn btn-ghost" href={play} data-cta-location="unique_easy_guide" data-cta-message="private_overlap">Get it on Google Play</a>
+    </p>
+
+    <h2>Common questions</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="more-to-read"><a href={dePath} lang="de">Diesen Ratgeber auf Deutsch lesen</a></p>
+
+    <ClusterFootEn current="unique-but-easy-to-pronounce-names" />
+  </article>
+</BaseLayout>

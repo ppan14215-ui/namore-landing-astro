@@ -1,0 +1,213 @@
+---
+/**
+ * /de/blog/seltene-namen-leicht-auszusprechen
+ *
+ * Neu 2026-12-13 (SEO/GEO-Auftrag). Was einen seltenen Namen leicht macht,
+ * mit Beispielen aus unserem Katalog. „Selten“ heißt hier: kein Platz in den
+ * Top-100-Listen der Länder im Katalog-Export vom 13 Dez (`country_ranks`
+ * leer). Eigene deutsche Auswahl, keine Übersetzung. Keine Statistiken.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ClusterFoot from '../../../components/ClusterFoot.astro';
+import GuideTry from '../../../components/GuideTry.astro';
+import NameChips from '../../../components/NameChips.astro';
+import { APP_STORE, PLAY } from '../../../data/apps-de';
+
+const B = 'https://www.namore.app';
+const path = '/de/blog/seltene-namen-leicht-auszusprechen';
+const enPath = '/blog/unique-but-easy-to-pronounce-names';
+const canonical = B + path;
+const alternates = [
+  { hreflang: 'en', href: B + enPath },
+  { hreflang: 'de', href: B + path },
+  { hreflang: 'x-default', href: B + enPath },
+];
+const campaign = 'selten_leicht_ratgeber';
+
+const n = (list: string) => list.split(' ').map((name) => ({ name }));
+const MAEDCHEN = n('Svea Saga Edda Ebba Runa Maren');
+const JUNGEN = n('Ivo Aldo Arvid Kalle Bo Torben');
+
+const faqs = [
+  {
+    q: 'Was macht einen Vornamen leicht auszusprechen?',
+    a: 'Er wird so geschrieben, wie man ihn spricht, hat ein oder zwei Silben, nutzt Laute, die hier jeder kennt, und lässt sich nur auf eine Art lesen. Kann ihn ein Fremder auf Anhieb richtig vorlesen, ist er leicht.',
+  },
+  {
+    q: 'Wie finden wir einen seltenen Namen, der trotzdem einfach ist?',
+    a: 'Schaut nach kurzen Namen, die so geschrieben werden, wie man sie spricht, aber selten vergeben werden: alte Namen, die leise geworden sind, oder Namen aus Nachbarsprachen wie den skandinavischen. Dann testet jeden: Zeigt ihn ein paar Leuten und lasst ihn vorlesen.',
+  },
+  {
+    q: 'Ist es schlimm, wenn ein Name zwei Aussprachen hat?',
+    a: 'Nicht schlimm, aber euer Kind wird jahrelang korrigieren. Liebt ihr so einen Namen, legt fest, welche Version ihr meint, und prüft, ob die Schreibweise dorthin führt.',
+  },
+  {
+    q: 'Machen ungewöhnliche Schreibweisen einen Namen besonders?',
+    a: 'Sie machen ihn schwerer, nicht seltener. Ein bekannter Name in ungewöhnlicher Schreibweise klingt weiterhin bekannt und braucht bei jedem Formular eine Buchstabierstunde.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Seltene Namen, leicht auszusprechen: besonders, aber unkompliziert',
+      description: 'Was einen seltenen Vornamen leicht zu sprechen und zu schreiben macht, wie ihr ihn testet, und seltene Namen mit einfachem Klang.',
+      inLanguage: 'de-DE',
+      datePublished: '2026-12-13',
+      dateModified: '2026-12-13',
+      author: { '@type': 'Person', name: 'Julian Ziegler' },
+      publisher: { '@type': 'Organization', name: 'Namore', logo: { '@type': 'ImageObject', url: 'https://www.namore.app/logo@2x.png' } },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    },
+    {
+      '@type': 'FAQPage',
+      inLanguage: 'de-DE',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang="de"
+  title="Seltene Vornamen, leicht auszusprechen | Namore"
+  description="Ein seltener Name, den trotzdem jeder richtig sagt? Was einen Namen leicht macht, wie ihr ihn testet, und seltene Namen, die lautgetreu sind."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post" lang="de">
+    <header class="post-head">
+      <p class="post-kicker">Ratgeber · aktualisiert am 13. Dezember 2026</p>
+      <h1>Seltene Namen, leicht auszusprechen</h1>
+    </header>
+
+    <div class="post-answer">
+      <p>
+        <strong>Kurz gesagt:</strong> Ein seltener Name ist leicht, wenn man ihn genau so
+        schreibt, wie man ihn spricht, wenn er ein oder zwei Silben hat und nur Laute, die hier
+        jeder kennt. Gute Fundorte sind alte Namen, die leise geworden sind, und skandinavische
+        Namen: Svea, Edda, Runa, Ivo, Aldo oder Kalle. Der Test ist einfach. Zeigt den Namen
+        jemandem, der ihn nie gesehen hat, und lasst ihn vorlesen.
+      </p>
+      <p class="post-disclosure">
+        Geschrieben von Namore. Wir machen eine Babynamen-App für Paare. Die Beispiele stammen
+        aus unserem Katalog; keiner davon steht dort in einer der Top-100-Listen der Länder.
+      </p>
+    </div>
+
+    <h2>Warum seltene Namen oft schwierig sind</h2>
+    <p>
+      Viele Eltern wünschen sich einen Namen, den ihr Kind nicht mit drei anderen in der Kita
+      teilt. Der Haken: Seltene Namen sind oft aus gutem Grund selten. Ungewohnte
+      Buchstabenfolgen, stumme Buchstaben, ein Laut aus einer anderen Sprache. Dann buchstabiert
+      das Kind jahrelang am Telefon.
+    </p>
+    <p>
+      Das muss nicht sein. Es gibt viele Namen, die selten und trotzdem einfach sind. Man muss
+      nur gezielt nach ihnen suchen.
+    </p>
+
+    <h2>Was macht einen Namen leicht auszusprechen?</h2>
+    <ul>
+      <li>Schrift gleich Klang. Jeder Buchstabe wird gelesen, wie er aussieht, keiner ist stumm.</li>
+      <li>Ein oder zwei Silben. Kurze Namen lassen weniger Raum für Fehler.</li>
+      <li>Vertraute Laute. Nichts, was die Leute um euch herum erst üben müssten.</li>
+      <li>Nur eine naheliegende Lesart. Gibt es zwei, nehmen die Leute die andere.</li>
+    </ul>
+    <p>
+      Ein Name kann eine Regel brechen und trotzdem funktionieren. Bricht er alle vier, steht er
+      auf jedem Kaffeebecher falsch.
+    </p>
+
+    <h2>Seltene Namen, die leicht zu sagen sind</h2>
+    <p>
+      Alle diese Namen sind in unseren Daten selten, und alle werden so geschrieben, wie man sie
+      spricht. Tippt auf einen Namen für Bedeutung, Herkunft und Aussprache.
+    </p>
+    <NameChips label="Seltene Mädchennamen, leicht zu sagen" names={MAEDCHEN} />
+    <NameChips label="Seltene Jungennamen, leicht zu sagen" names={JUNGEN} />
+    <p>
+      Seht ihr das Muster? Kurz, mit klarem Vokal oder einem einzelnen Konsonanten am Ende, und
+      sie sehen aus, wie sie klingen. Viele kommen aus dem Norden, wo Namen oft so einfach
+      gebaut sind.
+    </p>
+
+    <GuideTry
+      lang="de"
+      feature
+      href="/de/tools/babynamen-stil-test"
+      title="Babynamen-Stil-Test"
+      text="Noch keine Richtung? Findet heraus, zu welchem Namensstil ihr neigt, und sucht dann die seltenen Namen darin. Kostenlos, im Browser."
+      cta="Euren Stil finden"
+    />
+
+    <h2>Wo man seltene, einfache Namen findet</h2>
+    <p>
+      Alte Namen, die leise geworden sind, sind ein guter Anfang. Viele waren vor Generationen
+      üblich, sehen deshalb vertraut aus und klingen vertraut, ohne heute in jeder Kita zu sein.
+      Skandinavische Namen sind ein zweiter: oft kurz, hell und lautgetreu.
+    </p>
+    <p>
+      Auch andere Nachbarsprachen funktionieren, solange der Name so geschrieben wird, wie wir
+      ihn lesen. Wie ihr das prüft, steht in
+      <a href="/de/blog/internationale-namen-finden">Internationale Namen finden</a>. Weitere
+      Richtungen zeigt unser Überblick <a href="/de/blog/namensstile">Namensstile</a>.
+    </p>
+
+    <h2>Schön, aber knifflig: Namen, die ihr gut testen solltet</h2>
+    <p>
+      Manche Namen sind wunderschön, bringen hier aber fast jeden ins Stolpern.
+      <a href="/names/saoirse">Saoirse</a> („Sier-scha“) und <a href="/names/niamh">Niamh</a>
+      („Niev“) sind in Irland beliebt, doch kaum jemand liest sie hier auf Anhieb richtig.
+      <a href="/names/jamie">Jamie</a> und <a href="/names/sean">Sean</a> sind bekannt, werden
+      aber oft deutsch gelesen statt englisch.
+    </p>
+    <p>
+      Das schließt sie nicht aus. Es heißt nur, dass euer Kind andere korrigieren wird, und das
+      solltet ihr bewusst wählen. Ein bekannter Name in ungewöhnlicher Schreibweise ist etwas
+      anderes: Er klingt nicht seltener, braucht aber bei jedem Formular eine Buchstabierstunde.
+    </p>
+
+    <h2>Wie testen wir, ob ein Name leicht ist?</h2>
+    <ol>
+      <li>Schreibt ihn auf eine Karte und zeigt ihn drei Leuten, die ihn nicht kennen. Lasst ihn vorlesen.</li>
+      <li>Sagt ihn drei anderen und lasst ihn aufschreiben.</li>
+      <li>Sprecht ihn mit eurem Nachnamen, etwa mit dem <a href="/de/tools/vorname-nachname-check">Vorname-Nachname-Check</a>.</li>
+    </ol>
+    <p>
+      Liegen die meisten beide Male richtig, ist der Name leicht genug. Wenn nicht, fragt euch,
+      ob ihr ihn genug liebt, um ihn die nächsten Jahrzehnte zu buchstabieren. Manche Eltern tun
+      das gern, und das ist in Ordnung.
+    </p>
+
+    <h2>Seltene Namen finden, die ihr beide mögt</h2>
+    <p>
+      Bei seltenen Namen ist die Einigung schwerer, weil einer liebt, was der andere noch nie
+      gehört hat. In Namore wischt jeder auf dem eigenen Handy durch über 18.500 Namen, eure Likes
+      bleiben verdeckt, und nur Namen, die ihr beide mögt, werden zum Treffer. In einer Endrunde
+      bringt ihr die Treffer in eine Reihenfolge. Kostenlos starten, ohne Konto, ohne Werbung, für
+      iPhone und Android.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-ink" href={APP_STORE(campaign)} data-cta-location="selten_leicht_ratgeber" data-cta-message="private_overlap">Namore für iPhone laden</a>
+      <a class="btn btn-ghost" href={PLAY(campaign)} data-cta-location="selten_leicht_ratgeber" data-cta-message="private_overlap">Bei Google Play laden</a>
+    </p>
+
+    <h2>Häufige Fragen</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="more-to-read"><a href={enPath} lang="en">Read this guide in English</a></p>
+
+    <ClusterFoot current="seltene-namen-leicht-auszusprechen" />
+  </article>
+</BaseLayout>

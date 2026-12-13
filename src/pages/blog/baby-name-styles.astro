@@ -1,0 +1,230 @@
+---
+/**
+ * /blog/baby-name-styles
+ *
+ * Added 2026-12-13 (SEO/GEO mandate). Explains the main naming styles with
+ * real example names from our catalogue (each checked against the export of
+ * 13 Dec 2026 and linked to its /names/<slug> page), and points to the free
+ * style quiz. Style labels are editorial: they describe how a name tends to
+ * feel, not a property stored per name.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClusterFootEn from '../../components/ClusterFootEn.astro';
+import GuideTry from '../../components/GuideTry.astro';
+import NameChips from '../../components/NameChips.astro';
+
+const B = 'https://www.namore.app';
+const path = '/blog/baby-name-styles';
+const dePath = '/de/blog/namensstile';
+const canonical = B + path;
+const alternates = [
+  { hreflang: 'en', href: B + path },
+  { hreflang: 'de', href: B + dePath },
+  { hreflang: 'x-default', href: B + path },
+];
+const campaign = 'styles_guide';
+const appStore = `https://apps.apple.com/app/id6766572995?utm_source=blog&utm_medium=organic&utm_campaign=${campaign}`;
+const play = `https://play.google.com/store/apps/details?id=com.julian.namore&utm_source=blog&utm_medium=organic&utm_campaign=${campaign}`;
+const QUIZ = '/tools/baby-name-style-quiz';
+
+const n = (list: string) => list.split(' ').map((name) => ({ name }));
+const STYLES = {
+  classic: n('Charlotte Elizabeth Anna Henry William Daniel'),
+  vintage: n('Mabel Edith Matilda Arthur Alfred Walter'),
+  modern: n('Nova Mila Aria Kai Atlas Milo'),
+  nature: n('Willow Ivy Hazel Wren River Rowan'),
+  intl: n('Elena Clara Emma Luca Leo Noah'),
+  short: n('Liv Ruth June Max Finn Jude'),
+  soft: n('Aurora Celeste Juliette Liliana Raphael Elio'),
+};
+
+const faqs = [
+  {
+    q: 'What are the main baby name styles?',
+    a: 'Classic, vintage, modern, nature, international, short and strong, and soft and romantic cover most names. Many names sit between two styles, and that is fine: the styles are a way to describe what you like, not boxes.',
+  },
+  {
+    q: 'How do I find out my baby name style?',
+    a: 'Write down ten names you like without thinking too hard, then look at what they have in common: length, sound, era, origin. Or take a short style quiz, which asks about the feel you are after and shows matching names.',
+  },
+  {
+    q: 'What if my partner and I like different styles?',
+    a: 'Look for the overlap first: a vintage name can be short and strong, a nature name can be international. If there is no overlap, one style can go into the first name and the other into the middle name.',
+  },
+  {
+    q: 'Should siblings’ names have the same style?',
+    a: 'They do not have to match, but names from very different styles can sound odd side by side. A shared feel, such as similar length or era, usually works better than a strict theme.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Baby name styles: classic, vintage, modern, nature and more',
+      description: 'The main baby name styles explained with real example names, and how couples can use styles to find names they both like.',
+      inLanguage: 'en',
+      datePublished: '2026-12-13',
+      dateModified: '2026-12-13',
+      author: { '@type': 'Person', name: 'Julian Ziegler' },
+      publisher: { '@type': 'Organization', name: 'Namore', logo: { '@type': 'ImageObject', url: 'https://www.namore.app/logo@2x.png' } },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Baby Name Styles: Classic, Vintage, Modern & More | Namore"
+  description="Classic, vintage, modern, nature, international, short and strong, soft and romantic: the main baby name styles with real examples, and how to find yours."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-kicker">Guide · updated 13 December 2026</p>
+      <h1>Baby name styles: which one is yours?</h1>
+    </header>
+
+    <div class="post-answer">
+      <p>
+        <strong>The short answer:</strong> most baby names fall into one or two of seven styles:
+        classic, vintage, modern, nature, international, short and strong, and soft and romantic.
+        Knowing which styles you and your partner like narrows thousands of names down to a
+        direction you share, even before you agree on a single name. Below is each style with
+        real examples; tap a name to see its meaning and origin.
+      </p>
+      <p class="post-disclosure">
+        Written by Namore. We make a baby name app for couples. The style labels are our own way
+        of describing how names feel; every example name is from our catalogue.
+      </p>
+    </div>
+
+    <h2>Why does style matter when choosing a name?</h2>
+    <p>
+      Two people rarely love the same names straight away. They agree much more often on a feel:
+      “something old-fashioned but not stuffy”, “short, nothing frilly”, “a name that works in
+      Italy too”. A style gives you words for that feel. It turns “I don’t like that one” into
+      “I like names that sound more like this”, which is a conversation you can build on.
+    </p>
+
+    <h2>Classic names</h2>
+    <p>
+      Names that have been in use for generations without ever feeling dated. They are easy to
+      spell, known everywhere and age well, from a baby to a grandparent. The downside: your
+      child may share the name with others in their class.
+    </p>
+    <NameChips label="Classic names" names={STYLES.classic} />
+
+    <h2>Vintage names</h2>
+    <p>
+      Names that were common a century ago, then went quiet, and are now coming back. They feel
+      warm and a little nostalgic, and often have lovely nicknames built in: Edie, Tilly, Alfie.
+      Check that the name feels fresh to you, not just to your grandparents.
+    </p>
+    <NameChips label="Vintage names" names={STYLES.vintage} />
+
+    <h2>Modern names</h2>
+    <p>
+      Names that feel new: short, open vowels, often with an a or o at the end. Some are
+      newly coined, some are old words or myths used as names. They sound light and fresh; the
+      question to ask is whether the name will still suit an adult.
+    </p>
+    <NameChips label="Modern names" names={STYLES.modern} />
+
+    <h2>Nature names</h2>
+    <p>
+      Trees, plants, birds, rivers. Nature names are gentle and easy to picture, and many are
+      clear in meaning without a dictionary. Some work for any gender. They can feel very
+      English, so if you live in another language, say them in that language too.
+    </p>
+    <NameChips label="Nature names" names={STYLES.nature} />
+
+    <h2>International names</h2>
+    <p>
+      Names that are spelled and said much the same way in many languages. They suit families
+      with roots in two countries or who expect to move. Our
+      <a href="/blog/international-baby-names-guide">guide to international baby names</a>
+      explains how to check a name in both languages.
+    </p>
+    <NameChips label="International names" names={STYLES.intl} />
+
+    <h2>Short and strong names</h2>
+    <p>
+      One or two syllables, clear consonants, no frills. They are hard to misspell, sound
+      confident and work well with long or double surnames. With a very short surname they can
+      sound clipped, so say the full name aloud.
+    </p>
+    <NameChips label="Short and strong names" names={STYLES.short} />
+
+    <h2>Soft and romantic names</h2>
+    <p>
+      Flowing names with many vowels and soft consonants, often with Latin, French or Italian
+      roots. They sound lyrical and elegant and usually offer a choice of nicknames. They work
+      best with a surname that has some edge to it.
+    </p>
+    <NameChips label="Soft and romantic names" names={STYLES.soft} />
+
+    <GuideTry
+      href={QUIZ}
+      feature
+      title="Baby name style quiz"
+      text="Find out which naming style you lean towards, with real names to start from. Each of you can take it, then compare."
+      cta="Take the style quiz"
+    />
+
+    <h2>How do we find our shared style as a couple?</h2>
+    <ol>
+      <li>Each of you writes down ten names you like, quickly and separately.</li>
+      <li>Next to each name, note the style or two it fits best.</li>
+      <li>Compare which styles come up most for each of you. That is your direction.</li>
+      <li>If you overlap, collect only within that style for a while. If you do not, look for names that sit between your two styles.</li>
+    </ol>
+    <p>
+      Different styles can also share the work: a modern first name with a classic middle name,
+      or the other way round. And if you already have children, the
+      <a href="/tools/sibling-name-finder">sibling name finder</a> helps you keep a family feel
+      without matching too closely.
+    </p>
+
+    <h2>Is one style better than another?</h2>
+    <p>
+      No. Style is taste, and taste changes over time. What matters more is that the name works
+      with your last name, is easy enough to spell and say where you live, and that both of you
+      like it. Our step-by-step guide on
+      <a href="/blog/how-to-choose-a-baby-name">how to choose a baby name</a> covers those checks.
+    </p>
+
+    <h2>Collecting names in your style, together</h2>
+    <p>
+      Once you know your direction, collecting gets easier. In Namore, each of you swipes through
+      18,500+ names on your own phone, your likes stay hidden, and only names you both liked
+      become matches. A final round ranks your matches. Free to start, no account, no ads, on
+      iPhone and Android.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-ink" href={appStore} data-cta-location="styles_guide" data-cta-message="private_overlap">Get Namore for iPhone</a>
+      <a class="btn btn-ghost" href={play} data-cta-location="styles_guide" data-cta-message="private_overlap">Get it on Google Play</a>
+    </p>
+
+    <h2>Common questions</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="more-to-read"><a href={dePath} lang="de">Diesen Ratgeber auf Deutsch lesen</a></p>
+
+    <ClusterFootEn current="baby-name-styles" />
+  </article>
+</BaseLayout>

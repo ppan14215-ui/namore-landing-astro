@@ -1,0 +1,232 @@
+---
+/**
+ * /blog/how-to-narrow-down-baby-names
+ *
+ * Added 2026-12-13 (SEO/GEO mandate). Keyword map rows 30-32 ("how to narrow
+ * down baby names", "how to narrow down a baby name list", "how to choose
+ * between two baby names") were parked on the agree guide; this page answers
+ * them directly: long list -> shortlist -> final two -> one name, and links
+ * the working ranker for the ranking step. No statistics on purpose.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClusterFootEn from '../../components/ClusterFootEn.astro';
+import GuideTry from '../../components/GuideTry.astro';
+
+const B = 'https://www.namore.app';
+const path = '/blog/how-to-narrow-down-baby-names';
+const dePath = '/de/blog/namensliste-eingrenzen';
+const canonical = B + path;
+const alternates = [
+  { hreflang: 'en', href: B + path },
+  { hreflang: 'de', href: B + dePath },
+  { hreflang: 'x-default', href: B + path },
+];
+const campaign = 'narrow_guide';
+const appStore = `https://apps.apple.com/app/id6766572995?utm_source=blog&utm_medium=organic&utm_campaign=${campaign}`;
+const play = `https://play.google.com/store/apps/details?id=com.julian.namore&utm_source=blog&utm_medium=organic&utm_campaign=${campaign}`;
+const RANKER = '/tools/baby-name-ranker';
+
+const faqs = [
+  {
+    q: 'How do you narrow down a list of baby names?',
+    a: 'Work in rounds. First cut every name that breaks a rule you agreed on, then keep only names you would both accept, then test the rest with your last name. Rank what is left separately, add up the places and take the top two into a test week.',
+  },
+  {
+    q: 'How many names should be on a shortlist?',
+    a: 'Few enough that you can remember them all without looking: somewhere around five to eight works for most couples. Any longer and ranking turns into a chore; any shorter and you may be cutting too early.',
+  },
+  {
+    q: 'How do you choose between two baby names?',
+    a: 'Use both for a week, one after the other, in daily life: with your last name, called out loud, written down. Then each rank the two again separately. If the same name wins twice, you have your answer.',
+  },
+  {
+    q: 'Should we ask family and friends to vote?',
+    a: 'It rarely helps at the shortlist stage. Every vote adds an opinion you then have to weigh, and people tend to vote for the familiar. If you want outside input, ask about practical things such as spelling or pronunciation, not taste.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'How to narrow down baby names: from a long list to one name',
+      description: 'A round-by-round method for couples to go from a long list of baby names to a shortlist, a final two and one name.',
+      inLanguage: 'en',
+      datePublished: '2026-12-13',
+      dateModified: '2026-12-13',
+      author: { '@type': 'Person', name: 'Julian Ziegler' },
+      publisher: { '@type': 'Organization', name: 'Namore', logo: { '@type': 'ImageObject', url: 'https://www.namore.app/logo@2x.png' } },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="How to Narrow Down Baby Names: Long List to One | Namore"
+  description="Too many names you like? A round-by-round method for couples: cut by rules, keep what you both accept, test with your last name, rank separately, pick one."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-kicker">Guide · updated 13 December 2026</p>
+      <h1>How to narrow down baby names: from a long list to one</h1>
+    </header>
+
+    <div class="post-answer">
+      <p>
+        <strong>The short answer:</strong> narrow down in rounds, not in one big discussion.
+        Cut everything that breaks a rule you agreed on, keep only names you would both accept,
+        and test the rest with your last name. Then rank the shortlist separately, add up the
+        places and live with your top two for a week. Each round has one simple question, so
+        nobody has to argue for a name.
+      </p>
+      <p class="post-disclosure">
+        Written by Namore. We make a baby name app for couples, so we have an interest here. The
+        rounds work on paper; the free <a href={RANKER}>ranker for two</a> does the ranking round
+        on one phone.
+      </p>
+    </div>
+
+    <h2>Why a long list is hard to cut</h2>
+    <p>
+      A long list feels like progress, and in a way it is. But looking at thirty names at once
+      is tiring, and tired brains go for the familiar. Couples then end up discussing the list as
+      a whole, which mostly means defending favourites.
+    </p>
+    <p>
+      The fix is to split the job into rounds and ask only one question in each. A name either
+      passes or it does not. Nobody needs to explain why they like a name until the very end.
+    </p>
+
+    <h2>Round 1: Cut by your rules</h2>
+    <p>
+      Go through the list together with the rules you agreed on before you started collecting. If
+      you skipped that step, take ten minutes now: does the name need to work in two languages?
+      Is a top-ten name fine? Any names that are out for personal reasons? Then strike every name
+      that breaks a rule, without discussion.
+    </p>
+    <p>
+      This round is quick and surprisingly calm, because the rule does the cutting. Our guide on
+      <a href="/blog/how-to-choose-a-baby-name">how to choose a baby name</a> has a list of
+      typical rules to start from.
+    </p>
+
+    <h2>Round 2: Keep only names you would both accept</h2>
+    <p>
+      Each of you marks every remaining name with yes or no, separately. Not “love” or “like”,
+      just: could I live with this name for our child? Keep only names with two yeses.
+    </p>
+    <p>
+      If very little survives, each of you gets one rescue: a name you can bring back into the
+      list, no questions asked. If too much survives, give each other three vetoes. A veto needs
+      no reason and is final, and because vetoes are scarce, nobody wastes one on a name that is
+      merely fine.
+    </p>
+
+    <h2>Round 3: Test with your last name</h2>
+    <p>
+      Say each remaining name with your last name, three times, at normal speed. Write the
+      initials down. Try the nickname people are likely to use. Names that stumble drop out here,
+      and often they are names you liked on their own.
+    </p>
+    <p>
+      The full set of checks, from rhythm to the sounds where the names meet, is in our guide to
+      <a href="/blog/first-and-last-name-combinations">first and last name combinations</a>, and
+      the <a href="/tools/first-and-last-name-checker">first and last name checker</a> helps with
+      this round.
+    </p>
+
+    <h2>How long should a shortlist be?</h2>
+    <p>
+      Short enough that both of you can list the names from memory. For most couples that is
+      somewhere around five to eight. If you have more, run round 2 again a few days later:
+      you will see the list differently, and some yeses will have faded.
+    </p>
+
+    <h2>Round 4: Rank the shortlist separately</h2>
+    <p>
+      Each of you puts the shortlist in order, without seeing the other’s list. Then add the two
+      places for each name. The name with the lowest total is your strongest shared name. On a
+      tie, prefer the name that neither of you put near the bottom.
+    </p>
+    <p>
+      Ordering eight names in one go is hard. Comparing two at a time is easy: “this one or that
+      one?” The order falls out of many small choices. That is what the ranker does.
+    </p>
+    <GuideTry
+      href={RANKER}
+      feature
+      title="Baby name ranker for two"
+      text="Enter your shortlist, then each of you picks between two names at a time on one phone, with your order hidden. You see your strongest shared name, how much you agree and where you differ most."
+      cta="Rank your shortlist"
+    />
+    <p>
+      Look at the name you disagree on most before you look at the winner. Ask what it means to
+      the person who ranked it high. Often it carries a person or a memory, and that can live on
+      as a middle name.
+    </p>
+
+    <h2>How do you choose between the last two names?</h2>
+    <p>
+      Do not choose yet. Live with both for a week. Use one name for the first half of the week
+      and the other for the second. Say them with your last name, call them across the flat,
+      write them on a sticky note on the fridge, use them in sentences like “Has anyone seen …?”
+    </p>
+    <p>
+      Watch how you feel, not what you think. A useful trick: flip a coin, and notice whether you
+      feel relief or disappointment when it lands. At the end of the week, rank the two again
+      separately. If the same name wins twice, you are done.
+    </p>
+
+    <h2>What slows couples down?</h2>
+    <p>
+      Discussing the whole list at once is the big one. Stick to one question per round. New
+      ideas that turn up while you are cutting go on a separate list; bring them in only if the
+      shortlist runs dry.
+    </p>
+    <p>
+      Polling friends adds opinions, not clarity. And waiting to feel certain can take a long
+      time. Most parents end up choosing between two good names, and either would have been
+      fine.
+    </p>
+    <p>
+      Stuck on one name you cannot agree on? Our guide on
+      <a href="/blog/how-to-agree-on-a-baby-name">how to agree on a baby name</a> deals with
+      exactly that.
+    </p>
+
+    <h2>Starting with a list that only holds names you both like</h2>
+    <p>
+      The cutting is easiest when the long list already holds only names you both like. In
+      Namore, each of you swipes through 18,500+ names on your own phone, your likes stay
+      hidden, and only names you both liked become matches. A final round ranks the matches. Free
+      to start, no account needed, no ads, on iPhone and Android.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-ink" href={appStore} data-cta-location="narrow_guide" data-cta-message="private_overlap">Get Namore for iPhone</a>
+      <a class="btn btn-ghost" href={play} data-cta-location="narrow_guide" data-cta-message="private_overlap">Get it on Google Play</a>
+    </p>
+
+    <h2>Common questions</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="more-to-read"><a href={dePath} lang="de">Diesen Ratgeber auf Deutsch lesen</a></p>
+
+    <ClusterFootEn current="how-to-narrow-down-baby-names" />
+  </article>
+</BaseLayout>

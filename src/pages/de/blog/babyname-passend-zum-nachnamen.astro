@@ -25,6 +25,12 @@ import { VERIFIED, APP_STORE, PLAY } from '../../../data/apps-de';
 
 const canonical = 'https://www.namore.app/de/blog/babyname-passend-zum-nachnamen';
 const campaign = 'passend_zum_nachnamen';
+// hreflang pair with the English twin, added 2026-12-13 (reciprocal).
+const alternates = [
+  { hreflang: 'en', href: 'https://www.namore.app/blog/first-and-last-name-combinations' },
+  { hreflang: 'de', href: canonical },
+  { hreflang: 'x-default', href: 'https://www.namore.app/blog/first-and-last-name-combinations' },
+];
 
 const faqs = [
   {
@@ -83,6 +89,7 @@ const jsonLd = {
   description="Rhythmus, Silben, Endlaute, Betonung, Initialen: die Prüfungen, mit denen ihr merkt, ob ein Vorname zu eurem Nachnamen passt, bevor ihr euch festlegt."
   canonical={canonical}
   jsonLd={jsonLd}
+  alternates={alternates}
 >
   <article class="post" lang="de">
     <Disclosure />

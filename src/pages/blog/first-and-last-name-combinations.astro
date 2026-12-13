@@ -1,0 +1,223 @@
+---
+/**
+ * /blog/first-and-last-name-combinations
+ *
+ * Added 2026-12-13 (SEO/GEO mandate). English twin of the German advice page
+ * /de/blog/babyname-passend-zum-nachnamen (Aug 2026): same checks in the same
+ * spirit (say it aloud, stress beats length, the junction, initials as a word,
+ * the everyday form), adapted for English surnames, plus the free checker.
+ * Keyword map row 53 ("baby names that go with last name").
+ *
+ * ⚠️ Same rule as the German page: do NOT claim the app scores name/surname
+ * fit. It does not. The checks here are ordinary naming craft.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClusterFootEn from '../../components/ClusterFootEn.astro';
+import GuideTry from '../../components/GuideTry.astro';
+import NameChips from '../../components/NameChips.astro';
+
+const B = 'https://www.namore.app';
+const path = '/blog/first-and-last-name-combinations';
+const dePath = '/de/blog/babyname-passend-zum-nachnamen';
+const canonical = B + path;
+const alternates = [
+  { hreflang: 'en', href: B + path },
+  { hreflang: 'de', href: B + dePath },
+  { hreflang: 'x-default', href: B + path },
+];
+const campaign = 'surname_guide';
+const appStore = `https://apps.apple.com/app/id6766572995?utm_source=blog&utm_medium=organic&utm_campaign=${campaign}`;
+const play = `https://play.google.com/store/apps/details?id=com.julian.namore&utm_source=blog&utm_medium=organic&utm_campaign=${campaign}`;
+const CHECKER = '/tools/first-and-last-name-checker';
+
+// Checked against the catalogue export, 13 Dec 2026.
+const SHORT = [{ name: 'Finn' }, { name: 'Liv' }, { name: 'Jude' }, { name: 'Rose' }, { name: 'Max' }, { name: 'June' }];
+const LONG = [{ name: 'Eleanor' }, { name: 'Theodore' }, { name: 'Aurelia' }, { name: 'Gabriel' }, { name: 'Isabella' }, { name: 'Sebastian' }];
+
+const faqs = [
+  {
+    q: 'How do you know if a first name goes with your last name?',
+    a: 'Say the full name out loud three times at normal speed. Listen for the rhythm, for sounds that run together where the two names meet, and check the initials and the nickname. If it still feels easy the third time, it usually works.',
+  },
+  {
+    q: 'Should a long last name have a short first name?',
+    a: 'Often a contrast sounds good: a short first name with a long last name, or the other way round. But stress matters more than length. Two names of the same length can work well if the stress falls in different places.',
+  },
+  {
+    q: 'Is it bad if the first name ends with the same sound the last name starts with?',
+    a: 'Not bad, but listen carefully. When the sounds match, the names tend to run together and a sound gets lost, as in a name ending in s before a surname starting with s. Say it quickly, the way a teacher would call it out.',
+  },
+  {
+    q: 'What should we check with the initials?',
+    a: 'Write first, middle and last initials in order and read them as a word or abbreviation. Also check the most likely email address made from first and last name.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'First and last name combinations: how to tell if a name fits your surname',
+      description: 'Rhythm, stress, the sound where the names meet, length, initials and nicknames: the checks that show whether a first name works with your last name.',
+      inLanguage: 'en',
+      datePublished: '2026-12-13',
+      dateModified: '2026-12-13',
+      author: { '@type': 'Person', name: 'Julian Ziegler' },
+      publisher: { '@type': 'Organization', name: 'Namore', logo: { '@type': 'ImageObject', url: 'https://www.namore.app/logo@2x.png' } },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="First and Last Name Combinations: Does It Fit? | Namore"
+  description="Does a first name go with your last name? Rhythm, stress, the sounds where the names meet, length, initials and nicknames: six checks to do out loud."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-kicker">Guide · updated 13 December 2026</p>
+      <h1>First and last name combinations: how to tell if a name fits</h1>
+    </header>
+
+    <div class="post-answer">
+      <p>
+        <strong>The short answer:</strong> say the full name out loud three times. A first name
+        fits your last name when the stress does not fall in the same place in both, when the
+        sounds do not run together where the names meet, and when the initials and the everyday
+        nickname still work. Length helps as a rough guide, but rhythm matters more.
+      </p>
+      <p class="post-disclosure">
+        Written by Namore. We make a baby name app for couples. No app can decide whether a name
+        fits your surname; these checks happen out loud, at home. The free
+        <a href={CHECKER}>first and last name checker</a> helps you run through them.
+      </p>
+    </div>
+
+    <h2>1. Say it three times, out loud</h2>
+    <p>
+      Not in your head: out loud, at normal speed, three times. The first time almost everything
+      sounds fine. By the third you hear whether something catches. Say it the way it will
+      actually be used: called across a playground, said at a front desk, read out from a waiting
+      room list.
+    </p>
+
+    <h2>2. Listen to the rhythm, not just the length</h2>
+    <p>
+      The common advice is: short surname, longer first name, and the other way round. That
+      works often enough to be a good start. A one-syllable surname like Brown or Clark leaves
+      room for a longer first name; a long surname like Montgomery or Hernandez often sounds
+      easier after a short one.
+    </p>
+    <p>Short first names that carry a long surname:</p>
+    <NameChips label="Short first names" names={SHORT} />
+    <p>Longer first names that balance a short surname:</p>
+    <NameChips label="Longer first names" names={LONG} />
+    <p>
+      What decides it, though, is <strong>stress</strong>. Most English surnames are stressed on
+      the first syllable: MIL-ler, THOMP-son. A first name of the same length that is also
+      stressed on the first syllable can sound like a march: DA-da DA-da. A first name stressed
+      on its last syllable, such as <a href="/names/elise">Elise</a>,
+      <a href="/names/louise">Louise</a> or <a href="/names/simone">Simone</a>, breaks that
+      pattern. Tap the rhythm on the table if it helps.
+    </p>
+
+    <h2>3. Check where the two names meet</h2>
+    <p>
+      The end of the first name and the start of the last name meet in one breath. Two things
+      to listen for:
+    </p>
+    <ul>
+      <li>
+        <strong>The same sound twice.</strong> A first name ending in s before a surname starting
+        with s, or n before n, tends to merge: one sound disappears when people speak quickly.
+      </li>
+      <li>
+        <strong>Vowel into vowel.</strong> A first name ending in a vowel before a surname that
+        starts with one (Ava before Anderson, for example) can blur into one long word.
+      </li>
+    </ul>
+    <p>
+      Neither is a hard rule. Plenty of good names merge a little. Just make sure you can still
+      hear where one name ends and the next begins.
+    </p>
+
+    <h2>4. Avoid rhymes and echoes</h2>
+    <p>
+      A first name that rhymes with the surname, or repeats its main syllable, is memorable for
+      the wrong reasons. Watch for names that share their ending with the surname too: two
+      names ending in -son, -ley or -er in a row tend to sound repetitive.
+    </p>
+
+    <GuideTry
+      href={CHECKER}
+      feature
+      title="First and last name checker"
+      text="See how a first name sounds next to your last name before you fall for it. Free, in your browser, nothing to sign up for."
+      cta="Check your full name"
+    />
+
+    <h2>5. Read the initials as a word</h2>
+    <p>
+      Write the initials down in order, first, middle, last, before a classmate does it for your
+      child. Read them as a word and as an abbreviation. Then check the most likely email
+      address: first name dot last name, and first initial plus last name.
+    </p>
+
+    <h2>6. Test the everyday form, not the full form</h2>
+    <p>
+      Few people are called by their full name all their life. A Theodore may become Theo or Teddy,
+      an Isabella Bella or Izzy. Say each likely nickname with your last name, too. If you have a
+      double-barrelled surname, test the combination you will actually use day to day, not only
+      the full version on paper.
+    </p>
+
+    <h2>What about middle names?</h2>
+    <p>
+      A middle name is said less often, but it sits between the other two and can smooth the
+      rhythm. A one-syllable middle name, like Rose or James, often works as a bridge between a
+      longer first name and a long surname. It is also a good home for a family name that does
+      not quite fit as a first name.
+    </p>
+
+    <h2>Does an app tell us if a name fits?</h2>
+    <p>
+      Honestly, no, and we would rather not pretend otherwise. Whether a name fits your surname
+      is something you hear at home, out loud. What an app can do is get you to a shortlist
+      faster. In Namore, each of you swipes through 18,500+ names on your own phone, your likes
+      stay hidden, and only names you both liked become matches. Those are the names worth
+      saying out loud with your last name. Free to start, no account, no ads.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-ink" href={appStore} data-cta-location="surname_guide" data-cta-message="private_overlap">Get Namore for iPhone</a>
+      <a class="btn btn-ghost" href={play} data-cta-location="surname_guide" data-cta-message="private_overlap">Get it on Google Play</a>
+    </p>
+    <p>
+      Once the fit is settled and you have a few names left, our guide on
+      <a href="/blog/how-to-narrow-down-baby-names">how to narrow down baby names</a> takes you
+      from shortlist to one name.
+    </p>
+
+    <h2>Common questions</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="more-to-read"><a href={dePath} lang="de">Auf Deutsch: Babyname passend zum Nachnamen</a></p>
+
+    <ClusterFootEn current="first-and-last-name-combinations" />
+  </article>
+</BaseLayout>

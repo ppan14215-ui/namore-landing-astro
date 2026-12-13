@@ -1,0 +1,274 @@
+---
+/**
+ * /de/blog/wie-finden-wir-den-richtigen-namen
+ *
+ * Neu 2026-12-13 (SEO/GEO-Auftrag, Backlog B5). Der Kern-Ratgeber für Paare:
+ * eine Methode von den ersten Ideen bis zur Entscheidung, mit jedem
+ * kostenlosen Werkzeug an der Stelle, wo es hilft. Keyword-Map Zeilen 14-25
+ * („wie finden wir den richtigen namen für unser kind“, „wie finde ich den
+ * passenden babynamen“ …). Keine wörtliche Übersetzung der englischen Seite.
+ * § 22 PStG am 13 Dez geprüft (siehe babynamen-einigen). Keine Statistiken.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ClusterFoot from '../../../components/ClusterFoot.astro';
+import GuideTry from '../../../components/GuideTry.astro';
+import { APP_STORE, PLAY } from '../../../data/apps-de';
+
+const B = 'https://www.namore.app';
+const path = '/de/blog/wie-finden-wir-den-richtigen-namen';
+const enPath = '/blog/how-to-choose-a-baby-name';
+const canonical = B + path;
+const alternates = [
+  { hreflang: 'en', href: B + enPath },
+  { hreflang: 'de', href: B + path },
+  { hreflang: 'x-default', href: B + enPath },
+];
+const campaign = 'richtiger_name_ratgeber';
+
+const T = {
+  quiz: '/de/tools/babynamen-stil-test',
+  generator: '/de/tools/namensgenerator-fuer-paare',
+  intl: '/de/tools/internationale-vornamen',
+  sibling: '/de/tools/geschwisternamen-finder',
+  surname: '/de/tools/vorname-nachname-check',
+  ranker: '/de/tools/babynamen-ranking',
+};
+
+const faqs = [
+  {
+    q: 'Wie finden wir den richtigen Namen für unser Kind?',
+    a: 'Legt zuerst fest, was der Name können muss, und findet heraus, welcher Stil euch beiden gefällt. Dann sammelt jeder für sich, ihr behaltet nur die Namen auf beiden Listen, sprecht sie mit eurem Nachnamen, rankt die kurze Liste getrennt und probiert die letzten zwei eine Woche lang aus.',
+  },
+  {
+    q: 'Worauf sollte man bei der Namenswahl achten?',
+    a: 'Auf den Klang mit dem Nachnamen, auf Schreibweise und Aussprache in den Sprachen eurer Familien, auf Initialen und Spitznamen, auf Bedeutung und Herkunft, darauf, wie häufig der Name bei euch ist, und ob er zu Geschwisternamen passt.',
+  },
+  {
+    q: 'Wann sollten wir mit der Namenssuche anfangen?',
+    a: 'Wann ihr Lust habt. Viele Paare fangen im zweiten Schwangerschaftsdrittel an. Dann bleibt genug Zeit, getrennt zu sammeln, auszusortieren und die letzten Namen ohne Druck im Alltag zu testen.',
+  },
+  {
+    q: 'Woran merken wir, dass es der richtige Name ist?',
+    a: 'Daran, dass ihr ihn nach einer Woche im Alltag immer noch mögt: mit Nachnamen gesagt, laut gerufen, aufgeschrieben. Gewinnt derselbe Name, wenn jeder von euch die kurze Liste im Abstand von einer Woche zweimal rankt, ist das ein gutes Zeichen.',
+  },
+  {
+    q: 'Muss der Name bei der Geburt feststehen?',
+    a: 'Nein. Steht der Vorname bei der Geburtsanzeige noch nicht fest, muss er nach § 22 Personenstandsgesetz binnen eines Monats nachgereicht werden. Geht trotzdem mit zwei finalen Namen in die Klinik.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Wie finden wir den richtigen Namen für unser Kind?',
+      description: 'Eine Methode für Paare von den ersten Ideen bis zur Entscheidung: Regeln, Stil, getrennte Listen, Nachnamen-Test, Eingrenzen und eine Probewoche.',
+      inLanguage: 'de-DE',
+      datePublished: '2026-12-13',
+      dateModified: '2026-12-13',
+      author: { '@type': 'Person', name: 'Julian Ziegler' },
+      publisher: { '@type': 'Organization', name: 'Namore', logo: { '@type': 'ImageObject', url: 'https://www.namore.app/logo@2x.png' } },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    },
+    {
+      '@type': 'FAQPage',
+      inLanguage: 'de-DE',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang="de"
+  title="Den richtigen Babynamen finden: Schritt für Schritt | Namore"
+  description="Wie finden wir den richtigen Namen für unser Kind? Eine Methode für Paare: Regeln, Stil, getrennte Listen, Nachnamen-Test, Eingrenzen und Probewoche."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post" lang="de">
+    <header class="post-head">
+      <p class="post-kicker">Ratgeber · aktualisiert am 13. Dezember 2026</p>
+      <h1>Wie finden wir den richtigen Namen für unser Kind?</h1>
+    </header>
+
+    <div class="post-answer">
+      <p>
+        <strong>Kurz gesagt:</strong> Klärt erst, was der Name können muss, und findet heraus,
+        welcher Stil euch beiden gefällt. Dann sammelt jeder für sich, und ihr behaltet nur die
+        Namen, die auf beiden Listen stehen. Sprecht jeden mit eurem Nachnamen, bringt die kurze
+        Liste getrennt in eine Reihenfolge und lebt eine Woche mit den letzten zwei. Der Name,
+        den ihr danach noch mögt, ist meistens der richtige.
+      </p>
+      <p class="post-disclosure">
+        Geschrieben von Namore. Wir machen eine Babynamen-App für Paare und haben hier also ein
+        Interesse. Jeder Schritt klappt auch mit Zettel und Stift. Wo ein kostenloses Werkzeug
+        Zeit spart, verlinken wir es.
+      </p>
+    </div>
+
+    <h2>Womit fangen wir an?</h2>
+    <p>
+      Nicht mit Namen. Die meisten Paare werfen sich gleich Vorschläge zu, und dann wird aus
+      dem Aussuchen ein Reagieren: Einer schlägt vor, der andere sagt Nein. Nach ein paar Wochen
+      hängt an jedem Namen eine kleine Geschichte.
+    </p>
+    <p>
+      Die Methode unten hält euch dort getrennt, wo es hilft, beim Sammeln, und bringt euch dort
+      zusammen, wo es zählt: bei den Regeln und bei der Entscheidung. Sie hat sechs Schritte.
+      Die ersten zwei schafft ihr an einem Abend.
+    </p>
+
+    <h2>1. Klärt, was der Name können muss</h2>
+    <p>Eine Viertelstunde, Namen verboten. Redet darüber, was der Name sein soll und was nicht:</p>
+    <ul>
+      <li>Muss er in zwei Sprachen funktionieren, etwa in denen eurer Familien?</li>
+      <li>Soll ihn jeder kennen, oder darf er selten sein?</li>
+      <li>Ist Platz für einen Familiennamen, als Erst- oder Zweitname?</li>
+      <li>Gibt es Namen, die aus persönlichen Gründen nicht gehen?</li>
+      <li>Muss er zum Namen eines älteren Geschwisterkinds passen?</li>
+    </ul>
+    <p>
+      Über Regeln einigt man sich leichter als über Namen. Und scheitert später ein Name an
+      einer Regel, hat die Regel Nein gesagt, nicht dein Partner. Hängt ihr schon fest, hilft
+      unser Ratgeber <a href="/de/blog/babynamen-einigen">Wenn ihr euch nicht einigen könnt</a>.
+    </p>
+
+    <h2>2. Findet euren gemeinsamen Stil</h2>
+    <p>
+      Bevor ihr Hunderte Namen durchgeht, klärt, wohin es gehen soll: klassisch, Omas und Opas
+      Namen, modern, Natur, international, kurz und kräftig, weich und romantisch. Oft mögen zwei
+      Menschen denselben Stil, ohne dieselben Namen zu mögen. Das ist schon eine gemeinsame
+      Richtung. Alle Stile mit echten Beispielen findet ihr in unserem Überblick
+      <a href="/de/blog/namensstile">Namensstile</a>.
+    </p>
+    <GuideTry
+      lang="de"
+      feature
+      href={T.quiz}
+      title="Babynamen-Stil-Test"
+      text="Findet heraus, zu welchem Namensstil ihr neigt, mit echten Namen zum Weitersuchen. Kostenlos, im Browser."
+      cta="Euren Stil finden"
+    />
+
+    <h2>3. Sammelt getrennt</h2>
+    <p>
+      Jetzt führt jeder ein, zwei Wochen lang seine eigene Liste, eine Notiz im Handy reicht.
+      Alles drauf, was gefällt, auch Halb-Favoriten, und nichts verraten. Stöbert, wo ihr wollt:
+      in unseren <a href="/de/vornamen">Vornamen-Listen</a>, in alten Familienbüchern, im
+      Abspann eines Films.
+    </p>
+    <p>Für besondere Fälle gibt es kostenlose Helfer:</p>
+    <ul>
+      <li><a href={T.generator}>Namensgenerator für Paare</a>: Namensideen für zwei auf einmal.</li>
+      <li>
+        <a href={T.intl}>Internationale Vornamen</a>: Namen, die in mehreren Sprachen
+        funktionieren. Mehr dazu im Ratgeber
+        <a href="/de/blog/internationale-namen-finden">Internationale Namen finden</a>.
+      </li>
+      <li><a href={T.sibling}>Geschwisternamen-Finder</a>: Namen, die neben dem großen Bruder oder der großen Schwester gut klingen.</li>
+    </ul>
+    <p>
+      Dann vergleicht ihr. Es bleibt nur, was auf beiden Listen steht: zweimal Ja oder es ist
+      ein Nein. Ist die Schnittmenge klein, lest die Liste des anderen und markiert alles, womit
+      ihr leben könntet, noch ohne Diskussion.
+    </p>
+
+    <h2>4. Sprecht jeden Namen mit eurem Nachnamen</h2>
+    <p>
+      Ein Name, der allein wunderbar klingt, kann neben eurem Nachnamen holpern. Sagt den ganzen
+      Namen dreimal laut, in normalem Tempo. Hört auf den Rhythmus und auf die Stelle, an der
+      Vor- und Nachname aufeinandertreffen. Schreibt die Initialen auf und probiert die Kurzform,
+      die alle benutzen werden.
+    </p>
+    <GuideTry
+      lang="de"
+      href={T.surname}
+      title="Vorname-Nachname-Check"
+      text="Hört, wie ein Vorname neben eurem Nachnamen klingt, bevor ihr euch verliebt. Kostenlos, im Browser."
+      cta="Namen prüfen"
+    />
+    <p>
+      Alle Prüfungen im Detail stehen im Ratgeber
+      <a href="/de/blog/babyname-passend-zum-nachnamen">Babyname passend zum Nachnamen</a>.
+    </p>
+
+    <h2>5. Grenzt die Liste auf zwei ein</h2>
+    <p>
+      Vielleicht stehen jetzt zehn Namen da, die ihr beide mögt. Schönes Problem, aber ihr
+      braucht einen. Streicht, was an einer Regel oder am Nachnamen gescheitert ist. Dann bringt
+      jeder den Rest getrennt in eine Reihenfolge, ohne die des anderen zu sehen. Addiert die
+      Plätze: Die kleinste Summe ist euer stärkster gemeinsamer Name.
+    </p>
+    <p>
+      Zwischen zwei Namen zu wählen fällt leichter, als zehn auf einmal zu sortieren. Wie das
+      genau geht, steht in <a href="/de/blog/namensliste-eingrenzen">Namensliste eingrenzen</a>.
+      Das <a href={T.ranker}>Babynamen-Ranking zu zweit</a> nimmt euch das Vergleichen ab.
+    </p>
+
+    <h2>6. Lebt eine Woche mit den letzten zwei</h2>
+    <p>
+      Den einen Namen benutzt ihr am Montag, den anderen am Donnerstag. Sagt sie mit Nachnamen,
+      ruft sie durch die Wohnung, schreibt sie in Gedanken auf eine Geburtstagskarte. Achtet
+      darauf, zu welchem ihr ganz von selbst greift.
+    </p>
+    <p>
+      Am Ende der Woche rankt ihr die zwei noch einmal. Gewinnt zweimal derselbe Name, habt ihr
+      eure Antwort. Wenn nicht, auch gut: Viele Eltern wollen ihr Kind erst sehen. Steht der
+      Vorname bei der Geburtsanzeige noch nicht fest, muss er nach
+      <a href="https://www.gesetze-im-internet.de/pstg/__22.html" rel="noopener" target="_blank">§ 22 Personenstandsgesetz</a>
+      binnen eines Monats nachgereicht werden.
+    </p>
+
+    <h2>Worauf sollten wir vor der Entscheidung noch achten?</h2>
+    <p>Ein letzter Blick, sobald ihr einen Favoriten habt:</p>
+    <ul>
+      <li>Schreiben die Leute ihn richtig, wenn sie ihn einmal gehört haben?</li>
+      <li>Welche Spitznamen wird er bekommen, und mögt ihr die?</li>
+      <li>Ergeben die Initialen von Vor-, Zweit- und Nachname ein Wort?</li>
+      <li>Was bedeutet er, woher kommt er? Auf jeder <a href="/names">Namensseite</a> steht beides.</li>
+      <li>Stört es euch, wenn zwei Kinder in der Kita so heißen?</li>
+      <li>Klingt er gut neben dem Namen eines Geschwisterkinds, ohne sich zu reimen?</li>
+    </ul>
+
+    <h2>Was die Suche schwerer macht</h2>
+    <p>
+      Vor allem: Namen zu früh teilen. Dann reagiert dein Partner, bevor er eine eigene Meinung
+      hat. Gleich danach kommt, alle zu fragen. Jede Meinung ist eine Stimme mehr bei einer
+      Entscheidung, die euch beiden gehört.
+    </p>
+    <p>
+      Und sucht nicht den perfekten Namen. Jeder Name hat irgendwo einen Haken. Sucht den, zu dem
+      ihr beide immer wieder zurückkommt, und entscheidet nicht spät abends, nur damit die
+      Diskussion vorbei ist. Solche Entscheidungen kommen meistens wieder hoch.
+    </p>
+
+    <h2>Lieber auf euren Handys?</h2>
+    <p>
+      Schritt 3 ist genau das, wofür Namore gebaut ist. Jeder wischt auf dem eigenen Handy durch
+      über 18.500 Namen, eure Likes bleiben verdeckt, und nur Namen, die ihr beide mögt, werden
+      zum Treffer. In einer Endrunde bringt ihr die Treffer in eine Reihenfolge. Kostenlos
+      starten, ohne Konto, ohne Werbung, für iPhone und Android.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-ink" href={APP_STORE(campaign)} data-cta-location="richtiger_name_ratgeber" data-cta-message="private_overlap">Namore für iPhone laden</a>
+      <a class="btn btn-ghost" href={PLAY(campaign)} data-cta-location="richtiger_name_ratgeber" data-cta-message="private_overlap">Bei Google Play laden</a>
+    </p>
+
+    <h2>Häufige Fragen</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="more-to-read"><a href={enPath} lang="en">Read this guide in English</a></p>
+
+    <ClusterFoot current="wie-finden-wir-den-richtigen-namen" />
+  </article>
+</BaseLayout>
