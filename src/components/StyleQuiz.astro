@@ -1,0 +1,1100 @@
+---
+/**
+ * StyleQuiz: "which baby name style are you?" (EN + DE), tool_id style_quiz.
+ *
+ * Built 2026-12-13 (SEO/GEO mandate, backlog B3). DE discovery SERPs for
+ * "wie finden wir den richtigen Namen" are quizzes and generators; this one
+ * learns from real names instead of asking abstract questions.
+ *
+ * How it works (all in the browser, nothing leaves the device):
+ *   1. Optional: girl, boy or either.
+ *   2. 12 rounds of "this or that" between two well-known catalogue names as
+ *      For You photo cards. Pairs are chosen, not random: early rounds test
+ *      style tags nobody has seen yet and contrast origin, length and
+ *      familiarity; later rounds put two names that both fit the taste so far
+ *      against each other, so close calls sharpen the result.
+ *   3. Every pick moves a live taste panel: style words gain weight, two
+ *      needles move between short/long and familiar/rare.
+ *   4. Result: the style in plain words (built from the tags actually in the
+ *      data, so it works for any tag vocabulary), then 12 names that fit as
+ *      photo cards linked to /names/<slug>, filter by gender, show more.
+ *   5. Optional couple round: the phone goes face down to partner 2, same
+ *      quiz with fresh pairs, then the shared style (logo leaves, gold where
+ *      you overlap) and names that fit both.
+ *
+ * Analytics: tool_started / tool_step / tool_completed with counts only. Never
+ * names, picks or style words (privacy rule, Julian).
+ */
+export interface Props {
+  lang: 'en' | 'de';
+}
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    aria: 'Baby name style quiz',
+    startTitle: 'Who are you naming?',
+    startHint: 'Then pick between two names, 12 times. Go with your gut, there are no wrong answers.',
+    gF: 'A girl', gFsub: 'Girls’ and unisex names',
+    gM: 'A boy', gMsub: 'Boys’ and unisex names',
+    gU: 'Not sure yet', gUsub: 'Girls and boys, taking turns',
+    loading: 'Loading names',
+    errTitle: 'The names didn’t load',
+    errText: 'Check your connection and try again. Nothing you picked is lost, because nothing was picked yet.',
+    errSmall: 'There are not enough names to run the quiz right now. Please try again later.',
+    retry: 'Try again',
+    round: 'Round {i} of {n}',
+    partner2: 'Partner 2',
+    q: 'Which name feels more like yours?',
+    keys: 'Tap or drag a card, or use ← and →',
+    or: 'or',
+    neither: 'Neither',
+    undo: 'Undo',
+    tasteTitle: 'Your taste so far',
+    tasteEmpty: 'Pick a name and your style words appear here',
+    poleShort: 'Short', poleLong: 'Long',
+    poleFamiliar: 'Familiar', poleRare: 'Rare',
+    live: 'Chosen: {name}',
+    handTitle: 'Now hand the phone over',
+    handText: 'Partner 1’s picks are face down. Partner 2 gets fresh pairs and sees none of them. Then you see where your tastes meet.',
+    handCard: 'Partner 1',
+    handMeta: '{n} picks · hidden',
+    handBtn: 'I’m partner 2, turn it over',
+    resLabel: 'Your naming style',
+    resLabelCouple: 'Where your tastes meet',
+    resSentence: 'You keep choosing names that feel {words}.',
+    resShape: '{len}, {fam}{origin}.',
+    lenShort: 'Mostly short, one or two syllables',
+    lenLong: 'Mostly longer, three syllables or more',
+    lenMid: 'Short and long both work for you',
+    famFamiliar: 'familiar rather than rare',
+    famRare: 'rarer rather than everyday',
+    famMid: 'neither too common nor too rare',
+    originPart: ', often with {o} roots',
+    less: 'Less your thing: {words}',
+    open: 'Open to everything',
+    openText: 'You skipped a lot or picked across every style. The names below are a broad mix; play again and go with your gut.',
+    youChose: 'Names you chose',
+    sharedNone: 'Your tastes pull in different directions',
+    sharedNoneText: 'That’s common. The names below sit in the middle, close enough to both of you.',
+    p1: 'Partner 1', p2: 'Partner 2',
+    and: 'and',
+    namesTitle: 'Names that fit your style',
+    namesTitleCouple: 'Names that fit you both',
+    fAll: 'All', fF: 'Girls', fM: 'Boys',
+    filterLabel: 'Show names for',
+    more: 'Show more names',
+    noMore: 'That’s every strong fit for this filter',
+    again: 'Play again',
+    partner: 'Now let your partner play',
+    how: 'How the quiz works',
+    howText: 'Each name in the Namore catalogue carries style words, an origin, a syllable count and how widely it is used. Every pick adds weight to the words of the name you chose and takes some from the other. The next pair is chosen to test what is still unclear. The names at the end are the ones that match your strongest words, length and familiarity. Everything happens in this browser tab.',
+    ctaTitle: 'Found a style? Now find the name together',
+    ctaText: 'In Namore you each swipe on your own phone through 18,500+ names. Your likes stay hidden, only names you both picked become matches, and a final round ranks them. Free to start, no account, no ads.',
+    ios: 'Get it for iPhone',
+    android: 'Get it for Android',
+  },
+  de: {
+    aria: 'Babynamen-Stil-Test',
+    startTitle: 'Für wen sucht ihr einen Namen?',
+    startHint: 'Danach wählst du zwölfmal zwischen zwei Namen. Hör auf dein Bauchgefühl, falsch gibt es nicht.',
+    gF: 'Ein Mädchen', gFsub: 'Mädchen- und Unisex-Namen',
+    gM: 'Ein Junge', gMsub: 'Jungen- und Unisex-Namen',
+    gU: 'Wissen wir noch nicht', gUsub: 'Mädchen und Jungen im Wechsel',
+    loading: 'Namen werden geladen',
+    errTitle: 'Die Namen konnten nicht geladen werden',
+    errText: 'Prüf deine Verbindung und versuch es noch einmal. Es geht nichts verloren, du hast ja noch nichts gewählt.',
+    errSmall: 'Gerade sind nicht genug Namen da, um den Test zu starten. Bitte versuch es später noch einmal.',
+    retry: 'Nochmal versuchen',
+    round: 'Runde {i} von {n}',
+    partner2: 'Person 2',
+    q: 'Welcher Name fühlt sich mehr nach euch an?',
+    keys: 'Karte antippen oder ziehen, oder ← und →',
+    or: 'oder',
+    neither: 'Keiner',
+    undo: 'Zurück',
+    tasteTitle: 'Dein Geschmack bis jetzt',
+    tasteEmpty: 'Wähl einen Namen, dann erscheinen hier deine Stilwörter',
+    poleShort: 'Kurz', poleLong: 'Lang',
+    poleFamiliar: 'Vertraut', poleRare: 'Selten',
+    live: 'Gewählt: {name}',
+    handTitle: 'Jetzt das Handy weitergeben',
+    handText: 'Die Entscheidungen von Person 1 liegen verdeckt. Person 2 bekommt neue Paare und sieht keine davon. Danach seht ihr, wo sich euer Geschmack trifft.',
+    handCard: 'Person 1',
+    handMeta: '{n} Entscheidungen · verdeckt',
+    handBtn: 'Ich bin Person 2, umdrehen',
+    resLabel: 'Dein Namensstil',
+    resLabelCouple: 'Hier trifft sich euer Geschmack',
+    resSentence: 'Du wählst immer wieder Namen, die {words} wirken.',
+    resShape: '{len}, {fam}{origin}.',
+    lenShort: 'Meist kurz, ein oder zwei Silben',
+    lenLong: 'Eher lang, drei Silben oder mehr',
+    lenMid: 'Kurz und lang passt beides',
+    famFamiliar: 'lieber vertraut als selten',
+    famRare: 'lieber selten als alltäglich',
+    famMid: 'weder zu häufig noch zu selten',
+    originPart: ', oft mit {o} Wurzeln',
+    less: 'Eher nicht dein Ding: {words}',
+    open: 'Offen für alles',
+    openText: 'Du hast oft übersprungen oder quer durch alle Stile gewählt. Unten findest du eine bunte Mischung. Spiel noch einmal und hör auf dein Bauchgefühl.',
+    youChose: 'Deine Wahl',
+    sharedNone: 'Euer Geschmack zieht in verschiedene Richtungen',
+    sharedNoneText: 'Das ist ganz normal. Die Namen unten liegen in der Mitte, nah genug an euch beiden.',
+    p1: 'Person 1', p2: 'Person 2',
+    and: 'und',
+    namesTitle: 'Namen, die zu deinem Stil passen',
+    namesTitleCouple: 'Namen, die zu euch beiden passen',
+    fAll: 'Alle', fF: 'Mädchen', fM: 'Jungen',
+    filterLabel: 'Namen zeigen für',
+    more: 'Mehr Namen zeigen',
+    noMore: 'Das sind alle guten Treffer für diese Auswahl',
+    again: 'Nochmal spielen',
+    partner: 'Jetzt ist dein Partner dran',
+    how: 'So funktioniert der Test',
+    howText: 'Jeder Name im Namore-Katalog hat Stilwörter, eine Herkunft, eine Silbenzahl und eine Angabe, wie verbreitet er ist. Jede Wahl gibt den Wörtern des gewählten Namens Gewicht und nimmt dem anderen etwas weg. Das nächste Paar prüft, was noch unklar ist. Am Ende stehen die Namen, die am besten zu deinen stärksten Wörtern, zur Länge und zur Bekanntheit passen. Alles passiert in diesem Browser-Tab.',
+    ctaTitle: 'Stil gefunden? Jetzt gemeinsam den Namen finden',
+    ctaText: 'In Namore wischt jeder auf dem eigenen Handy durch über 18.500 Namen. Eure Likes bleiben verdeckt, nur Namen, die ihr beide gewählt habt, werden zum Treffer, und eine Endrunde bringt sie in eine Reihenfolge. Kostenlos starten, ohne Konto, ohne Werbung.',
+    ios: 'Für iPhone laden',
+    android: 'Für Android laden',
+  },
+}[lang];
+
+// German words for style tags we know. Unknown tags still count for scoring
+// but are only shown on the German page when there is a German word.
+const DE_TAGS: Record<string, string> = {
+  classic: 'klassisch', modern: 'modern', vintage: 'nostalgisch', nature: 'naturverbunden', strong: 'stark', soft: 'sanft',
+  elegant: 'elegant', playful: 'verspielt', international: 'international', rare: 'selten', biblical: 'biblisch',
+  literary: 'literarisch', regal: 'königlich', royal: 'königlich', short: 'kurz', melodic: 'melodisch', warm: 'warm',
+  bright: 'strahlend', earthy: 'erdig', romantic: 'romantisch', timeless: 'zeitlos', unique: 'besonders', bold: 'kraftvoll',
+  gentle: 'zart', sweet: 'süß', cute: 'niedlich', traditional: 'traditionell', mythological: 'mythologisch', mythic: 'mythisch',
+  mystical: 'mystisch', spiritual: 'spirituell', noble: 'edel', sophisticated: 'kultiviert', refined: 'fein',
+  whimsical: 'verträumt', dreamy: 'verträumt', quirky: 'eigenwillig', cool: 'lässig', trendy: 'angesagt',
+  'old-fashioned': 'altmodisch', retro: 'retro', simple: 'schlicht', minimalist: 'schlicht', feminine: 'feminin',
+  masculine: 'maskulin', unisex: 'geschlechtsneutral', 'gender-neutral': 'geschlechtsneutral', nordic: 'nordisch',
+  celtic: 'keltisch', floral: 'blumig', botanical: 'botanisch', celestial: 'himmlisch', bohemian: 'unkonventionell',
+  boho: 'unkonventionell', artistic: 'künstlerisch', intellectual: 'intellektuell', heroic: 'heldenhaft', powerful: 'kraftvoll',
+  sporty: 'sportlich', rustic: 'rustikal', preppy: 'adrett', chic: 'schick', fresh: 'frisch', light: 'leicht', airy: 'luftig',
+  sunny: 'sonnig', joyful: 'fröhlich', cheerful: 'fröhlich', happy: 'fröhlich', calm: 'ruhig', serene: 'ruhig',
+  peaceful: 'friedlich', wise: 'weise', grounded: 'bodenständig', friendly: 'freundlich', lively: 'lebhaft',
+  energetic: 'lebhaft', graceful: 'anmutig', delicate: 'zart', lyrical: 'lyrisch', poetic: 'poetisch', historic: 'historisch',
+  historical: 'historisch', religious: 'religiös', uncommon: 'ungewöhnlich', popular: 'beliebt', familiar: 'vertraut',
+  global: 'international', cosmopolitan: 'weltoffen', distinctive: 'markant', crisp: 'klar', edgy: 'kantig',
+  rebellious: 'rebellisch', mysterious: 'geheimnisvoll', magical: 'magisch', 'fairy-tale': 'märchenhaft', vibrant: 'lebendig',
+  radiant: 'strahlend', golden: 'golden', aristocratic: 'aristokratisch', antique: 'antik', ancient: 'antik', sleek: 'geradlinig',
+  understated: 'zurückhaltend', quiet: 'leise', cozy: 'gemütlich', smart: 'klug', creative: 'kreativ', adventurous: 'abenteuerlustig',
+  brave: 'mutig', free: 'frei', 'free-spirited': 'freigeistig', wild: 'wild', fierce: 'stark', tender: 'zärtlich', lovely: 'lieblich',
+  pretty: 'hübsch', charming: 'charmant', polished: 'gepflegt', sophisticated_: 'kultiviert', virtuous: 'tugendhaft', virtue: 'tugendhaft',
+  saintly: 'fromm', solid: 'solide', sturdy: 'robust', rugged: 'rau', 'down-to-earth': 'bodenständig', urban: 'urban',
+  seasonal: 'jahreszeitlich', ocean: 'maritim', sea: 'maritim', water: 'wasserverbunden', royalty: 'königlich', luxe: 'luxuriös',
+  luxurious: 'luxuriös', glamorous: 'glamourös', exotic: 'fremd klingend', southern: 'südlich', western: 'westlich',
+};
+// English display form where the tag is a noun.
+const EN_TAGS: Record<string, string> = { nature: 'nature-inspired', virtue: 'virtue-inspired', ocean: 'ocean-inspired', sea: 'sea-inspired', water: 'water-inspired', royalty: 'royal', unisex: 'unisex', mythology: 'mythological', 'fairy-tale': 'fairy-tale' };
+const DE_ORIGINS: Record<string, string> = {
+  Latin: 'lateinischen', Greek: 'griechischen', 'Ancient Greek': 'altgriechischen', Hebrew: 'hebräischen', Germanic: 'germanischen',
+  'Old Germanic': 'altgermanischen', 'Old German': 'althochdeutschen', German: 'deutschen', English: 'englischen', 'Old English': 'altenglischen',
+  French: 'französischen', 'Old French': 'altfranzösischen', 'Norman French': 'normannischen', Italian: 'italienischen', Spanish: 'spanischen',
+  Portuguese: 'portugiesischen', Arabic: 'arabischen', Persian: 'persischen', Turkish: 'türkischen', Slavic: 'slawischen', Russian: 'russischen',
+  Polish: 'polnischen', 'Old Norse': 'altnordischen', Norse: 'nordischen', Scandinavian: 'skandinavischen', Norwegian: 'norwegischen',
+  Swedish: 'schwedischen', Danish: 'dänischen', Finnish: 'finnischen', Dutch: 'niederländischen', Irish: 'irischen', 'Irish Gaelic': 'irisch-gälischen',
+  Scottish: 'schottischen', 'Scottish Gaelic': 'schottisch-gälischen', Gaelic: 'gälischen', Celtic: 'keltischen', Welsh: 'walisischen',
+  Aramaic: 'aramäischen', Hungarian: 'ungarischen', Romanian: 'rumänischen', Japanese: 'japanischen',
+  Hawaiian: 'hawaiischen', Albanian: 'albanischen', Ukrainian: 'ukrainischen', Yiddish: 'jiddischen', Basque: 'baskischen',
+};
+
+const cc = lang === 'de' ? 'de/' : '';
+const utm = 'utm_source=tool&utm_medium=organic&utm_campaign=style_quiz&utm_content=' + lang;
+const appStoreUrl = `https://apps.apple.com/${cc}app/id6766572995?${utm}`;
+const playUrl = `https://play.google.com/store/apps/details?id=com.julian.namore${lang === 'de' ? '&hl=de&gl=DE' : ''}&${utm}`;
+
+const client = { lang, t: T, deTags: DE_TAGS, enTags: EN_TAGS, deOrigins: DE_ORIGINS };
+
+const LEAF_L = 'M32 58C15 53 8 37 12 16C25 21 34 30 37 43C38 50 35 55 32 58Z';
+const LEAF_R = 'M32 58C49 53 56 37 52 16C39 21 30 30 27 43C26 50 29 55 32 58Z';
+const uid = `sq-${lang}`;
+const leaves = (size: number) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><path d="${LEAF_L}" fill="var(--terra)"/><path d="${LEAF_R}" fill="#E6D3BA"/><path d="${LEAF_R}" fill="var(--gold)" clip-path="url(#${uid}-clip)"/></svg>`;
+---
+
+<section class="stylequiz" id="style-quiz" data-strings={JSON.stringify(client)} data-leaves={leaves(18)} aria-label={T.aria}>
+  <svg width="0" height="0" class="sq-defs" aria-hidden="true" focusable="false">
+    <defs><clipPath id={`${uid}-clip`}><path d={LEAF_L} /></clipPath></defs>
+  </svg>
+
+  <!-- Step 1: who -->
+  <div class="sq-step" data-step="start">
+    <h2 class="sq-title">{T.startTitle}</h2>
+    <p class="sq-hint">{T.startHint}</p>
+    <div class="sq-who" role="group" aria-label={T.startTitle}>
+      {([['f', T.gF, T.gFsub], ['m', T.gM, T.gMsub], ['u', T.gU, T.gUsub]] as const).map(([g, label, sub]) => (
+        <button class="sq-gtile" type="button" data-gender={g}>
+          <span class="sq-gstack" aria-hidden="true"><img alt="" width="72" height="96" decoding="async" /><img alt="" width="72" height="96" decoding="async" /><img alt="" width="72" height="96" decoding="async" /></span>
+          <span class="sq-glabel">{label}</span>
+          <span class="sq-gsub">{sub}</span>
+        </button>
+      ))}
+    </div>
+    <p class="sq-status" data-status role="status" aria-live="polite"></p>
+  </div>
+
+  <!-- Error -->
+  <div class="sq-step" data-step="error" hidden>
+    <h2 class="sq-title">{T.errTitle}</h2>
+    <p class="sq-hint" data-errtext>{T.errText}</p>
+    <button class="btn btn-ink sq-primary" type="button" data-retry>{T.retry}</button>
+  </div>
+
+  <!-- Step 2: this or that -->
+  <div class="sq-step" data-step="duel" hidden>
+    <div class="sq-duelhead">
+      <span class="sq-round" data-round></span>
+      <button class="sq-quiet" type="button" data-undo disabled>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+        {T.undo}
+      </button>
+    </div>
+    <div class="sq-bar" aria-hidden="true"><span data-bar></span></div>
+    <p class="sq-q" id={`sq-q-${lang}`}>{T.q}</p>
+    <div class="sq-duel" role="group" aria-labelledby={`sq-q-${lang}`}>
+      {[0, 1].map((side) => (
+        <button class="sq-card" type="button" data-side={side}>
+          <img class="sq-photo" alt="" width="720" height="1280" decoding="async" draggable="false" />
+          <span class="sq-shade" aria-hidden="true"></span>
+          <span class="sq-copy"><span class="sq-first"></span></span>
+        </button>
+      ))}
+      <span class="sq-or" aria-hidden="true">{T.or}</span>
+    </div>
+    <div class="sq-under">
+      <button class="sq-quiet" type="button" data-neither>{T.neither}</button>
+      <p class="sq-keys">{T.keys}</p>
+    </div>
+
+    <div class="sq-taste" aria-hidden="true">
+      <p class="sq-taste-title">{T.tasteTitle}</p>
+      <p class="sq-taste-empty" data-taste-empty>{T.tasteEmpty}</p>
+      <ol class="sq-words" data-words></ol>
+      <div class="sq-poles">
+        <div class="sq-pole"><span>{T.poleShort}</span><span class="sq-track"><i data-needle="len"></i></span><span>{T.poleLong}</span></div>
+        <div class="sq-pole"><span>{T.poleFamiliar}</span><span class="sq-track"><i data-needle="rare"></i></span><span>{T.poleRare}</span></div>
+      </div>
+    </div>
+    <p class="sq-sr" aria-live="polite" data-live></p>
+  </div>
+
+  <!-- Step 3 (couple): hand over -->
+  <div class="sq-step sq-hand" data-step="hand" hidden>
+    <button class="sq-back" type="button" data-flip aria-label={T.handBtn}>
+      <span class="sq-back-face">
+        <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true">
+          <path d={LEAF_L} fill="var(--terra)" />
+          <path d={LEAF_R} fill="#E6D3BA" />
+          <path d={LEAF_R} fill="var(--gold)" clip-path={`url(#${uid}-clip)`} />
+          <circle cx="32" cy="9" r="4" fill="var(--gold)" />
+        </svg>
+        <span class="sq-back-who">{T.handCard}</span>
+        <span class="sq-back-meta" data-hand-meta></span>
+      </span>
+    </button>
+    <h2 class="sq-title">{T.handTitle}</h2>
+    <p class="sq-hint">{T.handText}</p>
+    <button class="btn btn-ink sq-primary" type="button" data-p2>{T.handBtn}</button>
+  </div>
+
+  <!-- Step 4: result -->
+  <div class="sq-step" data-step="result" hidden>
+    <article class="sq-result" data-result-card>
+      <p class="sq-res-label" data-res-label tabindex="-1"></p>
+      <h2 class="sq-res-title" data-res-title></h2>
+      <p class="sq-res-text" data-res-text></p>
+      <p class="sq-res-shape" data-res-shape></p>
+      <ul class="sq-res-words" data-res-words></ul>
+      <p class="sq-res-less" data-res-less></p>
+      <div class="sq-res-chosen" data-res-chosen-wrap>
+        <p class="sq-res-chosen-label">{T.youChose}</p>
+        <ul class="sq-fan" data-fan></ul>
+      </div>
+    </article>
+
+    <div class="sq-names-head">
+      <h3 class="sq-names-title" data-names-title></h3>
+      <div class="sq-filter" role="radiogroup" aria-label={T.filterLabel} data-filter>
+        <button type="button" role="radio" data-f="all">{T.fAll}</button>
+        <button type="button" role="radio" data-f="f">{T.fF}</button>
+        <button type="button" role="radio" data-f="m">{T.fM}</button>
+      </div>
+    </div>
+    <ul class="sq-grid" data-grid></ul>
+    <p class="sq-nomore" data-nomore hidden>{T.noMore}</p>
+    <button class="btn btn-ghost sq-more" type="button" data-more>{T.more}</button>
+
+    <details class="sq-how">
+      <summary>{T.how}</summary>
+      <p>{T.howText}</p>
+    </details>
+    <div class="sq-actions">
+      <button class="btn btn-ghost" type="button" data-partner>{T.partner}</button>
+      <button class="btn btn-ghost" type="button" data-again>{T.again}</button>
+    </div>
+    <aside class="sq-cta">
+      <h3>{T.ctaTitle}</h3>
+      <p>{T.ctaText}</p>
+      <div class="sq-cta-btns">
+        <a class="btn btn-ink store-ios-btn" href={appStoreUrl} data-cta-location="tool_style_quiz" data-cta-message="private_overlap">{T.ios}</a>
+        <a class="btn btn-ghost store-android-btn" href={playUrl} data-cta-location="tool_style_quiz" data-cta-message="private_overlap">{T.android}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  import { loadNames, photoFor, nameUrl, track, buzz, reduceMotion, type LiteName, type G } from '@/lib/tool-client';
+
+  type Strings = { lang: 'en' | 'de'; t: Record<string, string>; deTags: Record<string, string>; enTags: Record<string, string>; deOrigins: Record<string, string> };
+  type QName = LiteName & { fam: string | null; fame: number; rare: number };
+  type Pick = { a: QName; b: QName; pick: 0 | 1 | -1 };
+  type Taste = {
+    p: Map<string, number>; w: Map<string, number>; op: Map<string, number>;
+    len: number; rare: number; syl: number; picks: QName[]; skips: number;
+  };
+
+  const ROUNDS = 12;
+  const MAX_SHOWN = 20; // pairs incl. skips, so "neither" can't loop forever
+  const PAGE = 12;
+  const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+  const TOOL = 'style_quiz';
+  const LOCAL: Record<string, string[]> = { en: ['US', 'GB', 'CA', 'AU', 'IE'], de: ['DE', 'AT', 'CH'] };
+  const family = (o: string | null) => {
+    if (!o) return null;
+    const f = o.split(/[\/,;(]| via | or |-/)[0].replace(/\b(native|origin|roots?)\b/gi, '').trim();
+    return !f || /^(uncertain|unknown|various|modern|invented|literary)$/i.test(f) ? null : f;
+  };
+
+  function init(root: HTMLElement) {
+    const S: Strings = JSON.parse(root.dataset.strings || '{}');
+    const t = S.t;
+    const leavesSvg = root.dataset.leaves || '';
+    const reduce = reduceMotion();
+    const q = <E extends Element = HTMLElement>(sel: string) => root.querySelector(sel) as unknown as E;
+    const steps = root.querySelectorAll<HTMLElement>('.sq-step');
+    const show = (name: string, focusSel?: string) => {
+      steps.forEach((el) => { el.hidden = el.dataset.step !== name; });
+      const f = focusSel ? q(focusSel) : root.querySelector<HTMLElement>(`[data-step="${name}"] .sq-title, [data-step="${name}"] .sq-round`);
+      if (f && name !== 'start') { if (!f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
+      const top = root.getBoundingClientRect().top + window.scrollY - 80;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+    };
+
+    // Display words for tags. German shows only tags we can say in German.
+    const word = (tag: string) => S.lang === 'de' ? S.deTags[tag] ?? null : (S.enTags[tag] ?? tag.replace(/[_]+/g, ' '));
+    const joinWords = (ws: string[]) => ws.length < 2 ? ws.join('') : ws.slice(0, -1).join(', ') + ' ' + t.and + ' ' + ws[ws.length - 1];
+    const cap = (s: string) => s.charAt(0).toLocaleUpperCase(S.lang) + s.slice(1);
+    const originWord = (fam: string) => S.lang === 'de' ? S.deOrigins[fam] ?? null : fam;
+
+    // ---------- catalogue ----------
+    let all: QName[] = [];
+    let pools: Record<'f' | 'm', QName[]> = { f: [], m: [] };
+    let recPool: QName[] = [];
+
+    const prepare = async () => {
+      const cat = await loadNames();
+      const local = LOCAL[S.lang];
+      const uniq = [...cat.byKey.values()].filter((n) => n.tags.length > 0 && n.name.length > 1);
+      // Familiarity: how widely a name is used, plus a nudge for names used
+      // where the reader lives, so German readers see names they know.
+      const scored = uniq.map((n) => ({ ...n, fam: family(n.origin), fame: n.pop + (n.cc.some((c) => local.includes(c)) ? 6000 : 0), rare: 0 }));
+      scored.sort((x, y) => y.fame - x.fame || x.name.localeCompare(y.name));
+      recPool = scored.slice(0, 6000);
+      recPool.forEach((n, i) => { n.rare = recPool.length > 1 ? i / (recPool.length - 1) : 0.5; });
+      all = recPool;
+      // Quiz pairs come from the best-known names only, so cards read as names.
+      const quizBy = (g: 'f' | 'm') => recPool.filter((n) => n.g === g || n.g === 'u').slice(0, 700);
+      pools = { f: quizBy('f'), m: quizBy('m') };
+    };
+
+    // ---------- taste model ----------
+    const tasteOf = (hist: Pick[]): Taste => {
+      const w = new Map<string, number>(), ex = new Map<string, number>();
+      const ow = new Map<string, number>(), oex = new Map<string, number>();
+      const add = (m: Map<string, number>, k: string, v: number) => m.set(k, (m.get(k) ?? 0) + v);
+      let lenS = 0, lenC = 0, rareS = 0, rareC = 0, skips = 0;
+      const picks: QName[] = [];
+      for (const h of hist) {
+        if (h.pick < 0) {
+          skips++;
+          for (const tg of new Set([...h.a.tags, ...h.b.tags])) { add(w, tg, -0.3); add(ex, tg, 0.5); }
+          continue;
+        }
+        const win = h.pick === 0 ? h.a : h.b, lose = h.pick === 0 ? h.b : h.a;
+        picks.push(win);
+        for (const tg of win.tags) if (!lose.tags.includes(tg)) { add(w, tg, 1); add(ex, tg, 1); }
+        for (const tg of lose.tags) if (!win.tags.includes(tg)) { add(w, tg, -1); add(ex, tg, 1); }
+        if (win.fam && lose.fam && win.fam !== lose.fam) {
+          add(ow, win.fam, 1); add(ow, lose.fam, -1); add(oex, win.fam, 1); add(oex, lose.fam, 1);
+        } else if (win.fam && win.fam === lose.fam) add(ow, win.fam, 0.25);
+        if (win.syl && lose.syl && win.syl !== lose.syl) { lenS += Math.sign(win.syl - lose.syl); lenC++; }
+        if (Math.abs(win.rare - lose.rare) > 0.04) { rareS += Math.sign(win.rare - lose.rare); rareC++; }
+      }
+      const p = new Map<string, number>(), op = new Map<string, number>();
+      w.forEach((v, k) => p.set(k, v / ((ex.get(k) ?? 0) + 1)));
+      ow.forEach((v, k) => op.set(k, v / ((oex.get(k) ?? 0) + 1)));
+      const sylPicks = picks.filter((n) => n.syl > 0);
+      return {
+        p, w, op, picks, skips,
+        len: lenS / (lenC + 2), rare: rareS / (rareC + 2),
+        syl: sylPicks.length ? sylPicks.reduce((s, n) => s + n.syl, 0) / sylPicks.length : 0,
+      };
+    };
+
+    // How well a name fits a taste (higher is better).
+    const fit = (n: QName, ts: Taste) => {
+      let tagScore = 0;
+      for (const tg of n.tags) tagScore += ts.p.get(tg) ?? 0;
+      let s = tagScore / Math.sqrt(n.tags.length);
+      if (n.fam) s += 0.6 * (ts.op.get(n.fam) ?? 0);
+      if (ts.syl && n.syl) s -= 0.22 * Math.abs(n.syl - ts.syl);
+      s -= 0.6 * Math.abs(n.rare - (0.35 + ts.rare * 0.5)) * (Math.abs(ts.rare) > 0.1 ? 1 : 0.4);
+      return s;
+    };
+
+    // ---------- pair selection ----------
+    const shuffle = <X,>(a: X[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+    const exposure = (hist: Pick[]) => {
+      const m = new Map<string, number>();
+      for (const h of hist) for (const tg of [...h.a.tags, ...h.b.tags]) m.set(tg, (m.get(tg) ?? 0) + 1);
+      return m;
+    };
+    const nextPair = (hist: Pick[], seen: Set<string>, gender: 'f' | 'm', round: number): [QName, QName] | null => {
+      const pool = pools[gender].filter((n) => !seen.has(n.key));
+      if (pool.length < 2) return null;
+      const ts = tasteOf(hist);
+      const exp = exposure(hist);
+      const progress = Math.min(1, round / (ROUNDS - 1));
+      const learned = hist.some((h) => h.pick >= 0);
+      // Later rounds: draw from names that already fit, so close calls refine.
+      const ranked = learned && progress > 0.3 ? pool.map((n) => ({ n, s: fit(n, ts) })).sort((x, y) => y.s - x.s) : null;
+      const source = ranked ? ranked.slice(0, Math.max(40, Math.round(pool.length * (1 - progress * 0.75)))).map((x) => x.n) : pool;
+      const cand = shuffle(source).slice(0, 90);
+      let best: { u: number; pair: [QName, QName] }[] = [];
+      for (let i = 0; i < cand.length; i++) for (let j = i + 1; j < cand.length; j++) {
+        const a = cand[i], b = cand[j];
+        const aOnly = a.tags.filter((x) => !b.tags.includes(x)), bOnly = b.tags.filter((x) => !a.tags.includes(x));
+        const sym = aOnly.length + bOnly.length;
+        const union = new Set([...a.tags, ...b.tags]).size;
+        const famDiff = a.fam !== b.fam;
+        if (sym < 2 && !famDiff) continue; // must differ clearly
+        let u = sym / union + (famDiff ? 0.35 : 0) + Math.min(Math.abs(a.syl - b.syl), 2) * 0.12 + Math.abs(a.rare - b.rare) * 0.3;
+        let nov = 0;
+        for (const x of [...aOnly, ...bOnly]) nov += 1 / (1 + (exp.get(x) ?? 0));
+        u += (1 - progress) * 1.4 * (nov / (sym + 1));
+        if (learned) {
+          const fa = fit(a, ts), fb = fit(b, ts);
+          u += progress * 0.8 * ((fa + fb) / 2) - progress * 0.5 * Math.abs(fa - fb);
+        }
+        if (a.name[0] === b.name[0]) u -= 0.25;
+        if (best.length < 4 || u > best[best.length - 1].u) {
+          best.push({ u, pair: [a, b] }); best.sort((x, y) => y.u - x.u); best = best.slice(0, 4);
+        }
+      }
+      if (!best.length) { const s = shuffle(pool); return [s[0], s[1]]; }
+      // A little chance among the top pairs, so replays don't repeat.
+      const pick = best[Math.floor(Math.random() * Math.min(3, best.length))].pair;
+      return Math.random() < 0.5 ? pick : [pick[1], pick[0]];
+    };
+
+    // ---------- run state ----------
+    let quizGender: 'f' | 'm' | 'u' = 'u';
+    let partner = 0; // 0 solo / partner 1, 1 partner 2
+    let couple = false;
+    let hist: Pick[] = [];
+    let seen = new Set<string>();
+    let pair: [QName, QName] | null = null;
+    let shown = 0;
+    let busy = false;
+    const tastes: Taste[] = [];
+    const allSeen = new Set<string>();
+    const cards = root.querySelectorAll<HTMLButtonElement>('.sq-card');
+    const undoBtn = q<HTMLButtonElement>('[data-undo]');
+    const live = q('[data-live]');
+    const answered = () => hist.filter((h) => h.pick >= 0).length;
+    const roundGender = (): 'f' | 'm' => quizGender === 'u' ? (hist.length % 2 === 0 ? 'f' : 'm') : quizGender;
+
+    const status = q('[data-status]');
+    const startQuiz = async (g: 'f' | 'm' | 'u') => {
+      quizGender = g;
+      status.textContent = t.loading;
+      root.setAttribute('aria-busy', 'true');
+      try { if (!all.length) await prepare(); }
+      catch { root.removeAttribute('aria-busy'); status.textContent = ''; q('[data-errtext]').textContent = t.errText; show('error'); return; }
+      root.removeAttribute('aria-busy'); status.textContent = '';
+      if (pools.f.length + pools.m.length < 8 || (g !== 'u' && pools[g].length < 8)) { q('[data-errtext]').textContent = t.errSmall; show('error'); return; }
+      track('tool_started', { tool: TOOL, lang: S.lang, gender: g === 'u' ? 'any' : g });
+      couple = false; partner = 0; tastes.length = 0; allSeen.clear();
+      beginRun();
+    };
+    const beginRun = () => {
+      hist = []; seen = new Set(); shown = 0; prevWords.clear(); wordsEl.innerHTML = '';
+      root.dataset.player = String(partner + 1);
+      show('duel');
+      nextRound();
+    };
+
+    const nextRound = () => {
+      if (answered() >= ROUNDS || shown >= MAX_SHOWN) { finish(); return; }
+      const p = nextPair(hist, seen, roundGender(), answered());
+      if (!p) { finish(); return; }
+      pair = p; shown++;
+      p.forEach((n) => seen.add(n.key));
+      paint();
+    };
+
+    const paint = () => {
+      if (!pair) return;
+      const used = new Set<string>();
+      cards.forEach((c, i) => {
+        const n = pair![i];
+        const first = c.querySelector('.sq-first') as HTMLElement;
+        first.textContent = n.name;
+        // One size for both names, so the longer name doesn't look weaker.
+        first.style.setProperty('--len', String(Math.max(pair![0].name.length, pair![1].name.length, 5)));
+        const img = c.querySelector('.sq-photo') as HTMLImageElement;
+        const src = photoFor(n.name, n.g as G, used);
+        if (img.getAttribute('src') !== src) img.src = src;
+        c.setAttribute('aria-label', n.name);
+        c.classList.remove('is-picked', 'is-dropped');
+        c.style.transform = '';
+        if (!reduce) { c.classList.remove('is-in'); void c.offsetWidth; c.classList.add('is-in'); }
+      });
+      const done = answered();
+      q('[data-round]').textContent = (partner === 1 ? t.partner2 + ' · ' : '') + fill(t.round, { i: Math.min(done + 1, ROUNDS), n: ROUNDS });
+      (q('[data-bar]') as HTMLElement).style.width = `${(done / ROUNDS) * 100}%`;
+      undoBtn.disabled = hist.length === 0;
+      renderTaste();
+    };
+
+    // ---------- live taste panel ----------
+    const wordsEl = q('[data-words]');
+    const prevWords = new Map<string, HTMLLIElement>();
+    const renderTaste = () => {
+      const ts = tasteOf(hist);
+      const top = [...ts.w.entries()].filter(([k, v]) => v > 0 && word(k)).sort((x, y) => y[1] - x[1] || (ts.p.get(y[0])! - ts.p.get(x[0])!)).slice(0, 5);
+      const max = Math.max(1, ...top.map(([, v]) => v));
+      (q('[data-taste-empty]') as HTMLElement).hidden = top.length > 0;
+      const keep = new Set(top.map(([k]) => k));
+      prevWords.forEach((li, k) => { if (!keep.has(k)) { li.remove(); prevWords.delete(k); } });
+      top.forEach(([k, v], i) => {
+        let li = prevWords.get(k);
+        if (!li) {
+          li = document.createElement('li');
+          li.className = 'sq-word' + (reduce ? '' : ' is-new');
+          li.innerHTML = '<span class="sq-word-name"></span><span class="sq-word-bar"><i></i></span>';
+          (li.querySelector('.sq-word-name') as HTMLElement).textContent = word(k)!;
+          wordsEl.append(li); prevWords.set(k, li);
+          void li.offsetWidth;
+        }
+        li.style.order = String(i);
+        (li.querySelector('i') as HTMLElement).style.width = `${Math.max(8, (v / max) * 100)}%`;
+      });
+      (q('[data-needle="len"]') as HTMLElement).style.left = `${50 + ts.len * 50}%`;
+      (q('[data-needle="rare"]') as HTMLElement).style.left = `${50 + ts.rare * 50}%`;
+    };
+
+    const choose = (side: 0 | 1 | -1) => {
+      if (!pair || busy) return;
+      busy = true;
+      if (side >= 0) {
+        cards[side].classList.add('is-picked');
+        cards[1 - side].classList.add('is-dropped');
+        live.textContent = fill(t.live, { name: pair[side].name });
+        buzz(8);
+      } else {
+        cards.forEach((c) => c.classList.add('is-dropped'));
+        buzz(4);
+      }
+      hist.push({ a: pair[0], b: pair[1], pick: side });
+      allSeen.add(pair[0].key); allSeen.add(pair[1].key);
+      renderTaste(); // the panel moves with the tap, before the next pair arrives
+      if (answered() === Math.ceil(ROUNDS / 2) && side >= 0) track('tool_step', { tool: TOOL, lang: S.lang, step: 'halfway', partner: partner + 1 });
+      setTimeout(() => { busy = false; nextRound(); }, reduce ? 0 : 300);
+    };
+
+    cards.forEach((c, i) => {
+      const side = i as 0 | 1;
+      let x0 = 0, y0 = 0, dx = 0, dy = 0, down = false, moved = false;
+      c.addEventListener('pointerdown', (e) => {
+        if (busy) return;
+        down = true; moved = false; x0 = e.clientX; y0 = e.clientY; dx = dy = 0;
+        try { c.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+      });
+      c.addEventListener('pointermove', (e) => {
+        if (!down) return;
+        dx = e.clientX - x0; dy = e.clientY - y0;
+        if (!moved && Math.hypot(dx, dy) > 6) { moved = true; c.classList.add('is-dragging'); }
+        if (moved && !reduce) c.style.transform = `translate(${dx * 0.6}px, ${dy * 0.6}px) rotate(${dx * 0.04}deg)`;
+      });
+      c.addEventListener('pointerup', () => {
+        if (!down) return;
+        down = false; c.classList.remove('is-dragging');
+        if (!moved) return;
+        if (Math.hypot(dx, dy) > 56) choose(side); else c.style.transform = '';
+      });
+      c.addEventListener('pointercancel', () => { down = false; moved = false; c.classList.remove('is-dragging'); c.style.transform = ''; });
+      c.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; return; } choose(side); });
+    });
+    root.addEventListener('keydown', (e) => {
+      if (q<HTMLElement>('[data-step="duel"]').hidden) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); choose(0); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); choose(1); }
+    });
+    q('[data-neither]').addEventListener('click', () => choose(-1));
+    undoBtn.addEventListener('click', () => {
+      if (!hist.length || busy || !pair) return;
+      // The current pair goes back to the pool; the last answered pair returns.
+      pair.forEach((n) => seen.delete(n.key));
+      const last = hist.pop()!;
+      pair = [last.a, last.b];
+      paint();
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-gender]').forEach((b) => b.addEventListener('click', () => {
+      root.querySelectorAll('[data-gender]').forEach((x) => x.classList.toggle('is-on', x === b));
+      buzz(6);
+      startQuiz(b.dataset.gender as 'f' | 'm' | 'u');
+    }));
+    q('[data-retry]').addEventListener('click', () => { show('start'); root.querySelectorAll('[data-gender]').forEach((x) => x.classList.remove('is-on')); });
+
+    // ---------- finish ----------
+    const finish = () => {
+      const ts = tasteOf(hist);
+      tastes[partner] = ts;
+      if (partner === 0 && !couple) {
+        track('tool_completed', { tool: TOOL, lang: S.lang, mode: 'solo', rounds: answered(), skips: ts.skips });
+      }
+      if (partner === 1) {
+        track('tool_completed', { tool: TOOL, lang: S.lang, mode: 'couple', rounds: answered(), skips: ts.skips });
+      }
+      renderResult();
+    };
+
+    // Style words of a taste: positive tags, strongest first, sayable in this language.
+    // Tags that contradict the measured length or familiarity are left out.
+    const clash = (k: string, ts: Taste) =>
+      (ts.rare < -0.2 && /^(rare|uncommon|unique)$/.test(k)) || (ts.rare > 0.2 && /^(popular|familiar|common)$/.test(k))
+      || (ts.len > 0.25 && k === 'short') || (ts.len < -0.25 && k === 'long');
+    const styleTags = (ts: Taste) => [...ts.p.entries()]
+      .filter(([k, v]) => v > 0.05 && (ts.w.get(k) ?? 0) > 0.5 && word(k) && !clash(k, ts))
+      .sort((x, y) => y[1] - x[1] || (ts.w.get(y[0])! - ts.w.get(x[0])!));
+    const uniqWords = (tags: string[]) => { const out: string[] = []; for (const tg of tags) { const w = word(tg)!; if (!out.includes(w)) out.push(w); } return out; };
+    const titleOf = (ts: Taste) => { const ws = uniqWords(styleTags(ts).map(([k]) => k)).slice(0, 2); return ws.length ? cap(joinWords(ws)) : t.open; };
+
+    let filterG: 'all' | 'f' | 'm' = 'all';
+    let shownCount = PAGE;
+    let ranked: QName[] = [];
+
+    const rankNames = () => {
+      const ex = allSeen; // names already shown in the quiz (either partner)
+      const scoreOf = (n: QName) => {
+        if (tastes.length < 2) return fit(n, tastes[0]);
+        return Math.min(fit(n, tastes[0]), fit(n, tastes[1])); // must fit both of you
+      };
+      const out = recPool.filter((n) => !ex.has(n.key) && (filterG === 'all' || n.g === filterG || n.g === 'u'))
+        .map((n) => ({ n, s: scoreOf(n) })).sort((x, y) => y.s - x.s || y.n.fame - x.n.fame);
+      // Variety: no two names that start with the same three letters, and at
+      // most a quarter of each page from one origin.
+      const stems = new Set<string>();
+      const fams = new Map<string, number>();
+      ranked = [];
+      for (const { n } of out) {
+        const st = n.key.slice(0, 3);
+        if (stems.has(st)) continue;
+        const fc = n.fam ? fams.get(n.fam) ?? 0 : 0;
+        if (n.fam && fc >= 3 * (Math.floor(ranked.length / PAGE) + 1)) continue;
+        if (n.fam) fams.set(n.fam, fc + 1);
+        stems.add(st); ranked.push(n);
+        if (ranked.length >= 60) break;
+      }
+    };
+
+    // Under each suggested name: its strongest style word that isn't already
+    // in the title (so cards don't all repeat it), plus its origin.
+    let titleWords: string[] = [];
+    const tagLine = (n: QName) => {
+      const pv = (tg: string) => Math.min(...tastes.map((ts) => ts.p.get(tg) ?? 0));
+      const good = uniqWords(n.tags.filter((tg) => pv(tg) > 0.05 && word(tg)).sort((a, b) => pv(b) - pv(a)));
+      const w = good.find((x) => !titleWords.includes(x));
+      const o = n.fam ? (S.lang === 'de' ? (S.deOrigins[n.fam] ? cap(S.deOrigins[n.fam].replace(/en$/, '')) : null) : n.fam) : null;
+      return [w, o].filter(Boolean).join(' · ');
+    };
+
+    const renderGrid = (fresh = 0) => {
+      const grid = q('[data-grid]');
+      if (!fresh) grid.innerHTML = '';
+      const used = new Set<string>();
+      const list = ranked.slice(0, shownCount);
+      // Rebuild photo assignment in order, so photos never repeat in the grid.
+      const photos = list.map((n) => photoFor(n.name, n.g as G, used));
+      list.forEach((n, i) => {
+        if (i < fresh) return;
+        const li = document.createElement('li');
+        li.className = 'sq-cell' + (reduce ? '' : ' is-in');
+        li.style.setProperty('--i', String(i - fresh));
+        const a = document.createElement('a');
+        a.className = 'sq-pick'; a.href = nameUrl(n.name, S.lang);
+        a.innerHTML = '<img class="sq-photo" alt="" width="720" height="1280" loading="lazy" decoding="async" /><span class="sq-shade" aria-hidden="true"></span><span class="sq-copy"><span class="sq-pick-name"></span><span class="sq-pick-tags"></span></span>';
+        (a.querySelector('img') as HTMLImageElement).src = photos[i];
+        const nm = a.querySelector('.sq-pick-name') as HTMLElement; nm.textContent = n.name; nm.style.setProperty('--len', String(Math.max(n.name.length, 5)));
+        (a.querySelector('.sq-pick-tags') as HTMLElement).textContent = tagLine(n);
+        li.append(a); grid.append(li);
+      });
+      const more = q<HTMLButtonElement>('[data-more]');
+      const end = shownCount >= ranked.length;
+      more.hidden = end;
+      q<HTMLElement>('[data-nomore]').hidden = !end || ranked.length <= PAGE;
+      root.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => {
+        const on = b.dataset.f === filterG;
+        b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1;
+      });
+    };
+
+    const renderResult = () => {
+      const solo = tastes.length < 2;
+      const ts = tastes[tastes.length - 1];
+      const label = q('[data-res-label]'), title = q('[data-res-title]'), text = q('[data-res-text]'), shape = q('[data-res-shape]');
+      const wordsList = q('[data-res-words]'), less = q('[data-res-less]');
+      wordsList.innerHTML = '';
+      const card = q('[data-result-card]');
+      card.classList.toggle('is-couple', !solo);
+      q<HTMLElement>('[data-res-chosen-wrap]').hidden = !solo;
+
+      if (solo) {
+        const tags = styleTags(ts);
+        const ws = uniqWords(tags.map(([k]) => k));
+        label.textContent = t.resLabel;
+        title.textContent = titleOf(ts);
+        text.textContent = ws.length ? fill(t.resSentence, { words: joinWords(ws.slice(0, 3)) }) : t.openText;
+        const lenTxt = ts.len < -0.25 || (ts.syl && ts.syl < 2.2 && ts.len <= 0) ? t.lenShort : ts.len > 0.25 || ts.syl >= 3 ? t.lenLong : t.lenMid;
+        const famTxt = ts.rare < -0.2 ? t.famFamiliar : ts.rare > 0.2 ? t.famRare : t.famMid;
+        const origins = [...ts.op.entries()].filter(([k, v]) => v > 0.2 && originWord(k)).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => originWord(k)!);
+        const originTxt = origins.length ? fill(t.originPart, { o: joinWords(origins) }) : '';
+        shape.textContent = ts.picks.length ? fill(t.resShape, { len: lenTxt, fam: famTxt, origin: originTxt }) : '';
+        // Word weights: the same bars as during the quiz, now final.
+        const max = Math.max(1, ...tags.slice(0, 5).map(([k]) => ts.w.get(k) ?? 0));
+        const done = new Set<string>();
+        tags.forEach(([k]) => {
+          const w = word(k)!; if (done.has(w) || done.size >= 5) return; done.add(w);
+          const li = document.createElement('li');
+          li.innerHTML = '<span class="sq-word-name"></span><span class="sq-word-bar"><i></i></span>';
+          (li.querySelector('.sq-word-name') as HTMLElement).textContent = w;
+          (li.querySelector('i') as HTMLElement).style.width = `${Math.max(8, ((ts.w.get(k) ?? 0) / max) * 100)}%`;
+          wordsList.append(li);
+        });
+        const neg = uniqWords([...ts.p.entries()].filter(([k, v]) => v < -0.25 && (ts.w.get(k) ?? 0) < -0.5 && word(k) && !done.has(word(k)!)).sort((a, b) => a[1] - b[1]).map(([k]) => k)).slice(0, 2);
+        less.textContent = neg.length ? fill(t.less, { words: joinWords(neg) }) : '';
+        // A fan of the names they chose (photo cards), the personal touch.
+        const fan = q('[data-fan]'); fan.innerHTML = '';
+        const used = new Set<string>();
+        ts.picks.slice(-3).reverse().forEach((n, i) => {
+          const li = document.createElement('li');
+          li.className = 'sq-fan-card';
+          li.style.setProperty('--r', `${(i - 1) * 6}deg`);
+          li.innerHTML = '<img class="sq-photo" alt="" width="720" height="1280" decoding="async" /><span class="sq-shade" aria-hidden="true"></span><span class="sq-fan-name"></span>';
+          (li.querySelector('img') as HTMLImageElement).src = photoFor(n.name, n.g as G, used);
+          (li.querySelector('.sq-fan-name') as HTMLElement).textContent = n.name;
+          fan.append(li);
+        });
+      } else {
+        const [A, B] = tastes;
+        const shared = [...A.p.keys()].filter((k) => (A.p.get(k)! > 0.05) && (B.p.get(k) ?? 0) > 0.05 && word(k))
+          .sort((x, y) => Math.min(B.p.get(y)!, A.p.get(y)!) - Math.min(B.p.get(x)!, A.p.get(x)!));
+        const sw = uniqWords(shared).slice(0, 4);
+        // The logo's leaves mark where the two tastes overlap.
+        label.innerHTML = leavesSvg + '<span></span>';
+        (label.querySelector('span') as HTMLElement).textContent = t.resLabelCouple;
+        title.textContent = sw.length ? cap(joinWords(sw.slice(0, 3))) : t.sharedNone;
+        text.textContent = sw.length ? '' : t.sharedNoneText;
+        shape.textContent = `${t.p1}: ${titleOf(A)} · ${t.p2}: ${titleOf(B)}`;
+        less.textContent = '';
+      }
+      titleWords = (title.textContent || '').toLocaleLowerCase(S.lang).split(/,? (?:and|und) |, /);
+      q('[data-names-title]').textContent = solo ? t.namesTitle : t.namesTitleCouple;
+      q<HTMLElement>('[data-partner]').hidden = !solo;
+      filterG = quizGender === 'u' ? 'all' : quizGender;
+      shownCount = PAGE;
+      rankNames();
+      renderGrid();
+      if (!reduce) { card.classList.remove('is-in'); void card.offsetWidth; card.classList.add('is-in'); }
+      buzz(16);
+      show('result', '[data-res-label]');
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => {
+      filterG = b.dataset.f as 'all' | 'f' | 'm';
+      shownCount = PAGE; rankNames(); renderGrid();
+      track('tool_step', { tool: TOOL, lang: S.lang, step: 'filter' });
+    }));
+    q('[data-filter]').addEventListener('keydown', (e) => {
+      const ke = e as KeyboardEvent;
+      if (ke.key !== 'ArrowLeft' && ke.key !== 'ArrowRight') return;
+      const order = ['all', 'f', 'm'] as const;
+      const i = (order.indexOf(filterG) + (ke.key === 'ArrowRight' ? 1 : 2)) % 3;
+      ke.preventDefault();
+      const b = root.querySelector<HTMLButtonElement>(`[data-f="${order[i]}"]`)!; b.click(); b.focus();
+    });
+    q('[data-more]').addEventListener('click', () => {
+      const before = shownCount;
+      shownCount += PAGE;
+      renderGrid(before);
+      const firstNew = q('[data-grid]').children[before] as HTMLElement | undefined;
+      firstNew?.querySelector('a')?.focus({ preventScroll: true });
+      track('tool_step', { tool: TOOL, lang: S.lang, step: 'show_more', shown: Math.min(shownCount, ranked.length) });
+    });
+    q('[data-again]').addEventListener('click', () => {
+      tastes.length = 0; couple = false; partner = 0;
+      root.querySelectorAll('[data-gender]').forEach((x) => x.classList.remove('is-on'));
+      show('start');
+      root.querySelector<HTMLElement>('[data-gender]')?.focus({ preventScroll: true });
+    });
+    q('[data-partner]').addEventListener('click', () => {
+      couple = true;
+      q('[data-hand-meta]').textContent = fill(t.handMeta, { n: tastes[0].picks.length });
+      root.querySelector('.sq-back')!.classList.remove('is-flipped');
+      track('tool_step', { tool: TOOL, lang: S.lang, step: 'handover' });
+      show('hand');
+    });
+    let flipping = false;
+    const startP2 = () => {
+      if (flipping) return;
+      flipping = true;
+      root.querySelector('.sq-back')!.classList.add('is-flipped');
+      buzz(12);
+      track('tool_step', { tool: TOOL, lang: S.lang, step: 'partner2_started' });
+      setTimeout(() => { flipping = false; partner = 1; beginRun(); }, reduce ? 0 : 420);
+    };
+    q('[data-p2]').addEventListener('click', startP2);
+    q('[data-flip]').addEventListener('click', startP2);
+
+    // Real For You photos on the three choices, gender-matched like the app.
+    root.querySelectorAll<HTMLButtonElement>('[data-gender]').forEach((btn) => {
+      const g = btn.dataset.gender as G;
+      const used = new Set<string>();
+      btn.querySelectorAll('img').forEach((im, i) => { const gi: G = g === 'u' ? (['f', 'u', 'm'] as G[])[i] : g; im.src = photoFor(`${g}-tile-${i}`, gi, used); });
+    });
+
+    // Warm the catalogue when the tool scrolls into view, so the first tap is instant.
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); prepare().catch(() => { /* retried on tap */ }); } });
+      io.observe(root);
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('.stylequiz').forEach(init);
+</script>
+
+<style is:global>
+  /* Global on purpose: words, cards and grid cells are created by the script,
+     so Astro's scoped attributes would miss them, and .post p / .post ul would
+     win. Every selector is prefixed with .stylequiz. One easing curve. */
+  .stylequiz {
+    --sq-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --sq-sand: #E6D3BA;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(20px, 5vw, 32px);
+    margin: 28px 0 40px;
+    box-shadow: 0 1px 2px rgba(42, 38, 34, 0.05), 0 8px 24px rgba(42, 38, 34, 0.06);
+  }
+  .stylequiz .sq-defs { position: absolute; }
+  .stylequiz .sq-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .stylequiz .sq-title { font-family: var(--serif); font-size: clamp(24px, 4vw, 28px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.15; margin: 0 0 8px; }
+  .stylequiz .sq-title:focus, .stylequiz .sq-round:focus, .stylequiz .sq-res-label:focus { outline: none; }
+  .stylequiz .sq-hint { color: var(--ink-2); margin: 0 0 20px; font-size: 15px; line-height: 1.6; }
+  .stylequiz :focus-visible { outline: 2px solid var(--terra-deep); outline-offset: 2px; }
+  .stylequiz ul, .stylequiz ol { list-style: none; padding: 0; margin: 0; }
+  .stylequiz li { margin: 0; font-size: inherit; line-height: inherit; }
+  .stylequiz .sq-primary { margin-top: 8px; width: 100%; height: 52px; font-size: 15px; border-radius: 12px; }
+  .stylequiz .sq-quiet { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 8px 0; font: 500 14px var(--sans); color: var(--ink-2); cursor: pointer; transition: color 0.15s var(--sq-ease); }
+  .stylequiz .sq-quiet:hover { color: var(--ink); }
+  .stylequiz .sq-quiet:disabled { color: var(--ink-3); opacity: 0.45; cursor: default; }
+  .stylequiz .sq-quiet svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- who ---------- */
+  .stylequiz .sq-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stylequiz .sq-gtile {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 12px 16px 16px; min-height: 132px; text-align: left;
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; cursor: pointer; color: var(--ink);
+    transition: border-color 0.15s var(--sq-ease), transform 0.12s var(--sq-ease), box-shadow 0.2s var(--sq-ease);
+  }
+  .stylequiz .sq-gtile:hover { border-color: var(--ink-3); }
+  .stylequiz .sq-gtile:active { transform: scale(0.98); }
+  .stylequiz .sq-gtile.is-on { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  .stylequiz .sq-gstack { position: relative; width: 52px; height: 44px; margin-bottom: 12px; flex: none; }
+  .stylequiz .sq-gstack img { position: absolute; bottom: 0; width: 24px; height: 32px; object-fit: cover; border-radius: 6px; background: var(--bg-deep); box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(42, 38, 34, 0.12); transition: transform 0.3s var(--sq-ease); }
+  .stylequiz .sq-gstack img:nth-child(1) { left: 0; transform: rotate(-10deg); }
+  .stylequiz .sq-gstack img:nth-child(2) { left: 14px; z-index: 1; }
+  .stylequiz .sq-gstack img:nth-child(3) { left: 28px; transform: rotate(10deg); }
+  .stylequiz .sq-gtile:hover .sq-gstack img:nth-child(1) { transform: rotate(-14deg) translateX(-2px); }
+  .stylequiz .sq-gtile:hover .sq-gstack img:nth-child(3) { transform: rotate(14deg) translateX(2px); }
+  .stylequiz .sq-glabel { font-family: var(--serif); font-size: 20px; line-height: 1.15; }
+  .stylequiz .sq-gsub { font-size: 13px; color: var(--ink-3); line-height: 1.4; }
+  .stylequiz .sq-status { min-height: 20px; margin: 12px 0 0; font-size: 13px; color: var(--ink-3); }
+  @media (max-width: 520px) {
+    .stylequiz .sq-who { grid-template-columns: 1fr; }
+    .stylequiz .sq-gtile { flex-direction: row; flex-wrap: wrap; align-items: center; min-height: 72px; column-gap: 16px; padding: 12px 16px; }
+    .stylequiz .sq-gstack { margin: 0; }
+    .stylequiz .sq-gtile .sq-glabel { flex: 1; }
+    .stylequiz .sq-gtile .sq-gsub { flex-basis: 100%; padding-left: 68px; margin-top: -8px; }
+  }
+
+  /* ---------- duel ---------- */
+  .stylequiz .sq-duelhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .stylequiz .sq-round { font: 400 12px/1 var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .stylequiz .sq-bar { height: 2px; background: var(--line); border-radius: 2px; margin: 8px 0 20px; overflow: hidden; }
+  .stylequiz .sq-bar span { display: block; height: 100%; width: 0; background: var(--ink); transition: width 0.3s var(--sq-ease); }
+  .stylequiz .sq-q { font-family: var(--serif); font-size: 20px; line-height: 1.25; color: var(--ink); margin: 0 0 12px; }
+  .stylequiz .sq-duel { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stylequiz .sq-or {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+    width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+    background: var(--paper); border: 1px solid var(--line); font-size: 12px; color: var(--ink-2); pointer-events: none;
+  }
+  .stylequiz .sq-card {
+    position: relative; aspect-ratio: 3 / 4; padding: 0; overflow: hidden; cursor: pointer;
+    border: 0; border-radius: 16px; background: var(--ink); color: var(--paper); text-align: left;
+    box-shadow: 0 8px 24px rgba(42, 38, 34, 0.14);
+    transition: transform 0.28s var(--sq-ease), opacity 0.28s var(--sq-ease), box-shadow 0.2s var(--sq-ease);
+    -webkit-tap-highlight-color: transparent; touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  .stylequiz .sq-card:active { transform: scale(0.98); }
+  .stylequiz .sq-card.is-dragging { transition: none; box-shadow: 0 20px 40px rgba(42, 38, 34, 0.24); z-index: 3; cursor: grabbing; }
+  .stylequiz .sq-card.is-in { animation: sq-rise 0.34s var(--sq-ease) both; }
+  .stylequiz .sq-card.is-in + .sq-card.is-in { animation-delay: 50ms; }
+  .stylequiz .sq-card.is-picked { transform: translateY(-6px) scale(1.02) !important; box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--gold), 0 20px 40px rgba(42, 38, 34, 0.24); }
+  .stylequiz .sq-card.is-dropped { transform: translateY(16px) scale(0.94) !important; opacity: 0; }
+  .stylequiz .sq-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .stylequiz .sq-photo:not([src]), .stylequiz .sq-photo[src=""] { display: none; }
+  .stylequiz .sq-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(42, 38, 34, 0) 38%, rgba(42, 38, 34, 0.82) 100%); }
+  .stylequiz .sq-copy { container-type: inline-size; position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .stylequiz .sq-first { font-family: var(--serif); font-size: clamp(22px, calc(100cqw * 1.7 / var(--len, 6)), 44px); line-height: 1; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .stylequiz .sq-under { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
+  .stylequiz .sq-keys { font-size: 12px; color: var(--ink-3); margin: 0; }
+  @media (hover: none) { .stylequiz .sq-keys { display: none; } }
+
+  /* Live taste: words gain weight, needles move with every pick. */
+  .stylequiz .sq-taste { margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .stylequiz .sq-taste-title { margin: 0 0 12px; font-size: 13px; color: var(--ink-3); }
+  .stylequiz .sq-taste-empty { margin: 0 0 12px; font-size: 14px; color: var(--ink-3); }
+  .stylequiz .sq-taste-empty[hidden] { display: none; }
+  .stylequiz .sq-words { display: flex; flex-direction: column; gap: 8px; }
+  .stylequiz .sq-word, .stylequiz .sq-res-words li { display: grid; grid-template-columns: minmax(96px, 36%) 1fr; align-items: center; gap: 12px; }
+  .stylequiz .sq-word.is-new { animation: sq-rise 0.32s var(--sq-ease) both; }
+  .stylequiz .sq-word-name { font-family: var(--serif); font-size: 17px; line-height: 1.2; overflow-wrap: anywhere; }
+  .stylequiz .sq-word-bar { height: 8px; border-radius: 4px; background: var(--bg-deep); overflow: hidden; }
+  .stylequiz .sq-word-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--terra); transition: width 0.4s var(--sq-ease); }
+  .stylequiz .sq-poles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-top: 16px; }
+  .stylequiz .sq-pole { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-3); }
+  .stylequiz .sq-track { position: relative; height: 16px; }
+  .stylequiz .sq-track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line); }
+  .stylequiz .sq-track::after { content: ''; position: absolute; left: 50%; top: 4px; bottom: 4px; width: 1px; background: var(--line); }
+  .stylequiz .sq-track i { position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); transform: translate(-50%, -50%); transition: left 0.4s var(--sq-ease); z-index: 1; }
+  @media (max-width: 520px) { .stylequiz .sq-poles { grid-template-columns: 1fr; } }
+
+  /* ---------- hand over ---------- */
+  .stylequiz .sq-hand { text-align: center; padding: 8px 0 4px; perspective: 900px; }
+  .stylequiz .sq-back {
+    position: relative; display: block; width: min(200px, 56%); aspect-ratio: 3 / 4; margin: 0 auto 24px; padding: 0; cursor: pointer;
+    border: 0; border-radius: 16px; background: none; transform-style: preserve-3d;
+    transition: transform 0.42s var(--sq-ease); -webkit-tap-highlight-color: transparent;
+  }
+  .stylequiz .sq-back.is-flipped { transform: rotateY(180deg) scale(0.96); }
+  .stylequiz .sq-back-face {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 16px; background: var(--night); color: var(--paper); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 20px 40px rgba(42, 38, 34, 0.24);
+  }
+  .stylequiz .sq-back-face::after { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(251, 247, 240, 0.1); border-radius: 10px; pointer-events: none; }
+  .stylequiz .sq-back-who { font-family: var(--serif); font-size: 20px; margin-top: 8px; }
+  .stylequiz .sq-back-meta { font: 400 11px/1.4 var(--mono); color: rgba(251, 247, 240, 0.6); }
+
+  /* ---------- result card: the one rich moment ---------- */
+  .stylequiz .sq-result {
+    position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr; gap: 0;
+    padding: clamp(24px, 5vw, 32px); border-radius: 20px; background: var(--night); color: var(--paper);
+    box-shadow: 0 20px 40px rgba(42, 38, 34, 0.18);
+  }
+  .stylequiz .sq-result.is-in { animation: sq-rise 0.5s var(--sq-ease) both; }
+  .stylequiz .sq-res-label { margin: 0 0 8px; font-size: 14px; color: rgba(251, 247, 240, 0.7); }
+  .stylequiz .sq-res-title { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 8vw, 56px); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 16px; color: var(--paper); overflow-wrap: anywhere; }
+  .stylequiz .sq-res-text { font-size: 16px; line-height: 1.6; color: rgba(251, 247, 240, 0.92); margin: 0 0 4px; max-width: 46ch; }
+  .stylequiz .sq-res-shape { font-size: 15px; line-height: 1.6; color: rgba(251, 247, 240, 0.72); margin: 0 0 20px; max-width: 46ch; }
+  .stylequiz .sq-res-shape:empty, .stylequiz .sq-res-text:empty { display: none; }
+  .stylequiz .is-couple .sq-res-label { display: inline-flex; align-items: center; gap: 8px; }
+  .stylequiz .sq-res-words { display: flex; flex-direction: column; gap: 8px; margin: 0 0 16px; max-width: 420px; }
+  .stylequiz .sq-res-words .sq-word-name { color: var(--paper); }
+  .stylequiz .sq-res-words .sq-word-bar { background: rgba(251, 247, 240, 0.12); }
+  .stylequiz .sq-res-words .sq-word-bar i { animation: sq-grow 0.6s var(--sq-ease) 0.2s both; }
+  .stylequiz .sq-res-less { font-size: 14px; color: rgba(251, 247, 240, 0.6); margin: 0; }
+  .stylequiz .sq-res-less:empty { display: none; }
+  .stylequiz .sq-res-chosen { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(251, 247, 240, 0.12); }
+  .stylequiz .sq-res-chosen[hidden] { display: none; }
+  .stylequiz .sq-res-chosen-label { margin: 0 0 12px; font-size: 13px; color: rgba(251, 247, 240, 0.6); }
+  .stylequiz .sq-fan { display: flex; gap: 0; padding-left: 8px; }
+  .stylequiz .sq-fan-card {
+    position: relative; width: 96px; aspect-ratio: 3 / 4; margin-left: -8px; border-radius: 12px; overflow: hidden; background: var(--ink);
+    box-shadow: 0 0 0 2px var(--night), 0 8px 20px rgba(0, 0, 0, 0.3); transform: rotate(var(--r, 0deg));
+    animation: sq-deal 0.45s var(--sq-ease) both;
+  }
+  .stylequiz .sq-fan-card:nth-child(2) { animation-delay: 80ms; }
+  .stylequiz .sq-fan-card:nth-child(3) { animation-delay: 160ms; }
+  .stylequiz .sq-fan-name { position: absolute; left: 8px; right: 8px; bottom: 8px; font-family: var(--serif); font-size: 15px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (min-width: 720px) {
+    .stylequiz .sq-result { grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; }
+    .stylequiz .sq-result > * { grid-column: 1; }
+    .stylequiz .sq-result > .sq-res-label, .stylequiz .sq-result > .sq-res-title, .stylequiz .sq-result > .sq-res-text, .stylequiz .sq-result > .sq-res-shape { grid-column: 1 / -1; }
+    .stylequiz .sq-result > .sq-res-chosen { grid-column: 2; grid-row: 5 / span 2; align-self: end; margin: 0; padding: 0; border: 0; }
+    .stylequiz .sq-fan-card { width: 112px; }
+  }
+
+  /* ---------- names ---------- */
+  .stylequiz .sq-names-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 32px 0 16px; }
+  .stylequiz .sq-names-title { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.2; margin: 0; }
+  .stylequiz .sq-filter { display: inline-flex; padding: 4px; gap: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+  .stylequiz .sq-filter button { height: 36px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: none; font: 500 13px var(--sans); color: var(--ink-2); cursor: pointer; transition: background-color 0.15s var(--sq-ease), color 0.15s var(--sq-ease); }
+  .stylequiz .sq-filter button[aria-checked="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(42, 38, 34, 0.1); }
+  .stylequiz .sq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (min-width: 640px) { .stylequiz .sq-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px) { .stylequiz .sq-grid { grid-template-columns: repeat(4, 1fr); } }
+  .stylequiz .sq-cell.is-in { animation: sq-rise 0.4s var(--sq-ease) both; animation-delay: calc(min(var(--i), 8) * 40ms); }
+  .stylequiz .sq-grid a.sq-pick {
+    position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 16px; background: var(--ink);
+    color: var(--paper); border: 0; text-decoration: none; box-shadow: 0 4px 16px rgba(42, 38, 34, 0.1);
+    transition: transform 0.2s var(--sq-ease), box-shadow 0.2s var(--sq-ease);
+  }
+  .stylequiz .sq-grid a.sq-pick:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(42, 38, 34, 0.16); border: 0; }
+  .stylequiz .sq-pick-name { font-family: var(--serif); font-size: clamp(20px, calc(100cqw * 1.6 / var(--len, 6)), 34px); line-height: 1; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .stylequiz .sq-pick-tags { font-size: 12px; color: rgba(251, 247, 240, 0.8); line-height: 1.3; }
+  .stylequiz .sq-pick-tags:empty { display: none; }
+  .stylequiz .sq-more { width: 100%; height: 48px; margin-top: 16px; }
+  .stylequiz .sq-more[hidden] { display: none; }
+  .stylequiz .sq-nomore { margin: 16px 0 0; font-size: 14px; color: var(--ink-3); text-align: center; }
+  .stylequiz .sq-nomore[hidden] { display: none; }
+  .stylequiz .sq-how { margin: 24px 0 16px; font-size: 14px; color: var(--ink-2); }
+  .stylequiz .sq-how summary { cursor: pointer; color: var(--ink-2); padding: 8px 0; font-weight: 500; }
+  .stylequiz .sq-how p { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+  .stylequiz .sq-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .stylequiz .sq-actions .btn { height: 44px; }
+  .stylequiz .sq-actions .btn[hidden] { display: none; }
+  .stylequiz .sq-cta { margin-top: 32px; padding: 24px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); }
+  .stylequiz .sq-cta h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.2; margin: 0 0 8px; }
+  .stylequiz .sq-cta p { font-size: 15px; color: var(--ink-2); margin: 0 0 20px; line-height: 1.6; }
+  .stylequiz .sq-cta-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .stylequiz .sq-cta-btns .btn { height: 48px; padding: 0 20px; font-size: 15px; }
+  .os-ios .stylequiz .store-android-btn, .os-android .stylequiz .store-ios-btn { display: none; }
+  .os-ios .stylequiz .store-ios-btn, .os-android .stylequiz .store-android-btn { flex: 1; }
+  .os-android .stylequiz .store-android-btn { background: var(--ink); color: var(--paper); border: 0; }
+
+  @keyframes sq-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes sq-grow { from { width: 0; } }
+  @keyframes sq-deal { from { opacity: 0; transform: translateY(12px) rotate(0deg); } to { opacity: 1; transform: rotate(var(--r, 0deg)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .stylequiz *, .stylequiz *::before, .stylequiz *::after { animation: none !important; transition: none !important; }
+  }
+</style>

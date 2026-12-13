@@ -1,0 +1,136 @@
+---
+/**
+ * /de/tools/babynamen-stil-test: Welcher Namensstil passt zu euch? (tool_id style_quiz)
+ * Gleiches Werkzeug wie /tools/baby-name-style-quiz, auf Deutsch geschrieben.
+ * Zielt auf "wie finden wir den richtigen Namen", "Babynamen finden",
+ * "Vorname finden" (docs/growth/KEYWORD_MAP.csv: Ratgeber + Stil-Test).
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import StyleQuiz from '../../../components/StyleQuiz.astro';
+
+const B = 'https://www.namore.app';
+const canonical = `${B}/de/tools/babynamen-stil-test`;
+const alternates = [
+  { hreflang: 'en', href: `${B}/tools/baby-name-style-quiz` },
+  { hreflang: 'de', href: canonical },
+  { hreflang: 'x-default', href: `${B}/tools/baby-name-style-quiz` },
+];
+
+const faqs = [
+  {
+    q: 'Wie finden wir heraus, welcher Namensstil zu uns passt?',
+    a: 'Achtet darauf, zu welchen Namen ihr immer wieder zurückkommt und was sie verbindet: der Klang, die Länge, die Herkunft und wie oft man sie hört. Der Test nimmt euch das ab. Du wählst zwölfmal zwischen zwei echten Namen, und er zeigt die Stilwörter, die deine Wahl gemeinsam hat.',
+  },
+  {
+    q: 'Welche Namensstile gibt es?',
+    a: 'Gängige Beschreibungen sind klassisch, nostalgisch, modern, naturverbunden, sanft, stark, literarisch und international. Die meisten Namen passen zu mehreren davon, und die meisten Eltern mögen eine Mischung. Deshalb zeigt der Test eure wichtigsten Wörter mit Gewicht statt eines festen Etiketts.',
+  },
+  {
+    q: 'Können wir den Test zu zweit machen?',
+    a: 'Ja. Nach deinem Ergebnis gibst du das Handy weiter. Dein Partner bekommt neue Paare und sieht deine Wahl nicht. Danach seht ihr die Stilwörter, die ihr teilt, und Namen, die zu euch beiden passen.',
+  },
+  {
+    q: 'Wird gespeichert, was ich wähle?',
+    a: 'Nein. Deine Wahl und dein Ergebnis bleiben in diesem Browser-Tab und sind weg, sobald du ihn schließt. Wir zählen nur, dass der Test benutzt wurde und wie viele Runden er hatte.',
+  },
+  {
+    q: 'Woher kommen die vorgeschlagenen Namen?',
+    a: 'Aus demselben Katalog mit über 18.500 Namen, den auch die Namore-App nutzt. Jeder Vorschlag führt zu einer eigenen Seite mit Bedeutung, Herkunft und Aussprache.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${B}/de/` },
+        { '@type': 'ListItem', position: 2, name: 'Babynamen-Stil-Test', item: canonical },
+      ],
+    },
+    {
+      '@type': 'WebApplication',
+      name: 'Babynamen-Stil-Test',
+      url: canonical,
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Alle (Webbrowser)',
+      inLanguage: 'de-DE',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      description: 'Zwölfmal zwischen zwei echten Babynamen wählen. Der Test erkennt euren Namensstil, beschreibt ihn in einfachen Worten und schlägt passende Namen vor. Auch zu zweit.',
+      publisher: { '@type': 'Organization', name: 'Namore', url: `${B}/` },
+    },
+    {
+      '@type': 'FAQPage',
+      inLanguage: 'de-DE',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang="de"
+  title="Babynamen-Stil-Test: Welcher Namensstil passt? | Namore"
+  description="Wähl zwölfmal zwischen zwei echten Namen und sieh euren Namensstil in einfachen Worten, dazu passende Namen. Auch zu zweit. Kostenlos, ohne Anmeldung."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post" lang="de">
+    <header class="post-head">
+      <p class="post-kicker">Kostenloses Werkzeug · etwa zwei Minuten</p>
+      <h1>Babynamen-Stil-Test: Welcher Namensstil passt zu euch?</h1>
+      <p class="post-standfirst">
+        Ihr müsst euren Stil nicht kennen, um ihn zu finden. Wählt zwölfmal zwischen zwei echten
+        Namen. Der Test zeigt, welche Stilwörter eure Wahl verbindet, und schlägt Namen vor, die
+        dazu passen.
+      </p>
+    </header>
+
+    <StyleQuiz lang="de" />
+
+    <h2>Was ein Namensstil ist</h2>
+    <p>
+      Ein Stil ist das, was die Namen verbindet, die euch gefallen. Manche Eltern mögen klassische
+      Namen, die es seit Jahrhunderten gibt, andere sanfte Namen mit offenen Vokalen, kurze und
+      kräftige Namen oder Namen aus der Natur. Auch die Länge zählt und wie oft man einen Namen
+      im Alltag hört.
+    </p>
+    <p>
+      Kaum jemand kann seinen Stil vorher benennen, aber fast alle erkennen ihn sofort, wenn zwei
+      Namen nebeneinander stehen. Deshalb fragt der Test nicht nach Beschreibungen, sondern lässt
+      euch wählen. Jedes Paar prüft, was noch unklar ist. So reichen zwölf Entscheidungen, um ein
+      Muster zu sehen.
+    </p>
+
+    <h2>Was ihr mit dem Ergebnis macht</h2>
+    <ul>
+      <li><strong>Mit euren Wörtern suchen:</strong> Nutzt eure zwei wichtigsten Stilwörter als Filter, wenn ihr lange Listen durchgeht.</li>
+      <li><strong>Auf Länge und Bekanntheit achten:</strong> Waren eure Namen meist kurz und vertraut, fühlt sich ein langer, seltener Name oft fremd an, auch wenn er schön ist.</li>
+      <li><strong>Zu zweit vergleichen:</strong> Lasst den Partner den Test auf demselben Handy machen. Gemeinsame Wörter sind eure Basis, Namen, die zu euch beiden passen, eine gute erste Liste.</li>
+    </ul>
+    <p>
+      Habt ihr schon eine Liste? <a href="/de/tools/babynamen-ranking">Rankt sie zu zweit</a> und
+      seht, welcher Name bei euch beiden oben steht. Sucht ihr einen Namen fürs zweite Kind? Der
+      <a href="/de/tools/geschwisternamen-finder">Geschwisternamen-Finder</a> sucht Namen, die zum
+      großen Bruder oder zur großen Schwester passen. Mehr zu jedem Stil steht in unserem Ratgeber
+      <a href="/de/blog/namensstile">Namensstile</a>.
+    </p>
+
+    <h2>Häufige Fragen</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <nav class="post-foot" aria-label="Mehr von Namore">
+      <p><a href="/de/blog/namensstile">Namensstile erklärt</a> · <a href="/de/tools/namensgenerator-fuer-paare">Namensgenerator für Paare</a> · <a href="/de/tools/babynamen-ranking">Namensliste zu zweit ranken</a> · <a href="/de/tools/geschwisternamen-finder">Geschwisternamen-Finder</a> · <a href="/de/blog/wie-finden-wir-den-richtigen-namen">Wie finden wir den richtigen Namen?</a> · <a href="/de/vornamen">Vornamen entdecken</a> · <a href="/tools/baby-name-style-quiz" lang="en">In English</a></p>
+    </nav>
+  </article>
+</BaseLayout>
