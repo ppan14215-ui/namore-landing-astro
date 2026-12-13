@@ -1,0 +1,135 @@
+---
+/**
+ * /tools/baby-name-generator-for-couples: names in the overlap of two tastes.
+ * Built 2026-12-13 (backlog B11). Each partner adds 2 to 5 names they love,
+ * hidden from the other; the tool suggests names that fit both tastes.
+ * Close to what the app does, so the page is honest that this is a guess
+ * from a few names and the app is the full version. DE twin:
+ * /de/tools/namensgenerator-fuer-paare.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CouplesGenerator from '../../components/CouplesGenerator.astro';
+
+const B = 'https://www.namore.app';
+const canonical = `${B}/tools/baby-name-generator-for-couples`;
+const alternates = [
+  { hreflang: 'en', href: canonical },
+  { hreflang: 'de', href: `${B}/de/tools/namensgenerator-fuer-paare` },
+  { hreflang: 'x-default', href: canonical },
+];
+
+const faqs = [
+  {
+    q: 'How does a baby name generator for couples work?',
+    a: 'Each of you adds a few names you love, without seeing the other’s list. The generator reads what your names have in common: style, origin, length and how widely they are used. Then it suggests names that fit both tastes and ranks them so a name only one of you would like cannot come out on top.',
+  },
+  {
+    q: 'Why add names separately?',
+    a: 'Once you see your partner’s favourites, your own list shifts towards them or away from them. Adding names separately keeps both tastes honest, so the overlap you see is real.',
+  },
+  {
+    q: 'Does my partner see the names I entered?',
+    a: 'No. Your names are hidden before the phone is handed over, and the result only shows the traits that link a suggestion to each of you, never the other person’s names. If you both entered the same name, the tool tells you.',
+  },
+  {
+    q: 'How many names should each of us add?',
+    a: 'Between 2 and 5. Two names give a rough direction, five give a clearer picture. Pick names you really love, not names you think your partner will accept.',
+  },
+  {
+    q: 'Is anything saved or sent?',
+    a: 'No. Both lists stay in this browser tab and are gone when you close it. We only count that the tool was used and how many names each of you added.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${B}/` },
+        { '@type': 'ListItem', position: 2, name: 'Baby name generator for couples', item: canonical },
+      ],
+    },
+    {
+      '@type': 'WebApplication',
+      name: 'Baby name generator for couples',
+      url: canonical,
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Any (web browser)',
+      inLanguage: 'en',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: 'Each partner adds a few names they love, hidden from the other. The generator suggests baby names that fit both tastes and shows how much each one leans to either partner.',
+      publisher: { '@type': 'Organization', name: 'Namore', url: `${B}/` },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Baby Name Generator for Couples | Namore"
+  description="Each of you adds names you love, hidden from the other. See baby names that fit both tastes and which way each one leans. Free, no sign-up."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-kicker">Free tool · for two, on one phone</p>
+      <h1>Baby name generator for couples</h1>
+      <p class="post-standfirst">
+        Each of you adds two to five names you love, without seeing the other’s. The generator
+        reads both tastes from our catalogue and suggests names in the overlap, the names you are
+        most likely to both like.
+      </p>
+    </header>
+
+    <CouplesGenerator lang="en" />
+
+    <h2>How the suggestions are made</h2>
+    <p>
+      Every name you add carries information: its style (classic, soft, short, nature and so on),
+      its origin, its number of syllables and how widely it is used. Together, your few names
+      describe a taste. The generator builds one taste per partner and scores every name in our
+      catalogue of 18,500+ against both.
+    </p>
+    <p>
+      The ranking uses the weaker of the two fits more than the stronger one, so a name that one
+      of you would love and the other would not cannot win. Names in the gold middle fit you both
+      about equally; names nearer a leaf lean towards that partner’s taste. None of your own names
+      come back as suggestions, and neither do their spelling variants.
+    </p>
+
+    <h2>What to do with the result</h2>
+    <ul>
+      <li><strong>Say the top few out loud</strong>, with your last name. The <a href="/tools/first-and-last-name-checker">first and last name checker</a> helps with that.</li>
+      <li><strong>Make a shortlist</strong> of the ones you both smiled at, then <a href="/tools/baby-name-ranker">rank it together</a>.</li>
+      <li><strong>Find your words for your style</strong> with the <a href="/tools/baby-name-style-quiz">baby name style quiz</a>, or read about <a href="/blog/baby-name-styles">baby name styles</a>.</li>
+    </ul>
+    <p>
+      Still far apart? Our guide <a href="/blog/how-to-agree-on-a-baby-name">how to agree on a
+      baby name</a> walks through private lists, vetoes and middle names. If you already have
+      children, the <a href="/tools/sibling-name-finder">sibling name finder</a> looks for names
+      that go with theirs.
+    </p>
+
+    <h2>Common questions</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <nav class="post-foot" aria-label="More from Namore">
+      <p><a href="/tools/baby-name-ranker">Baby name ranker for two</a> · <a href="/tools/sibling-name-finder">Sibling name finder</a> · <a href="/blog/how-to-choose-a-baby-name">How to choose a baby name</a> · <a href="/blog/baby-name-app-for-couples">Baby name app for couples</a> · <a href="/names">Browse 18,500+ baby names</a> · <a href="/de/tools/namensgenerator-fuer-paare" lang="de">Auf Deutsch</a></p>
+    </nav>
+  </article>
+</BaseLayout>

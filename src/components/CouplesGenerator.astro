@@ -1,0 +1,745 @@
+---
+/**
+ * CouplesGenerator: "baby name generator for couples" (EN + DE).
+ *
+ * Built 2026-12-13 (SEO/GEO mandate, backlog B11). Each partner adds 2 to 5
+ * names they love, partner 1 first, then the phone goes over face down
+ * (like the ranker) and partner 2 adds theirs without seeing partner 1's.
+ *
+ * Each list becomes a taste from the catalogue (style tags, origin roots,
+ * syllables, popularity band; src/lib/name-match.ts). Suggestions are names
+ * that fit both tastes, ranked by the harmonic mean of the two fits, so a
+ * name only one of you would like cannot rank high.
+ *
+ * Signature: the logo's two leaves, one per partner, drawn large; their
+ * overlap turns gold when both lists are in. Each suggestion sits between
+ * the leaves by how much it leans to either partner. Tap one for its card.
+ * The result never shows either partner's names, only the traits that link
+ * a suggestion to each taste (same principle as the app: you only see what
+ * you share). A name both partners typed is shown as "you both brought".
+ *
+ * Analytics: tool_started / tool_step / tool_completed with counts only
+ * (tool: couples_generator). NEVER names, picks or results.
+ */
+export interface Props {
+  lang: 'en' | 'de';
+}
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    p1: 'Partner 1',
+    p2: 'Partner 2',
+    addTitle: 'Names you love',
+    hint1: 'Add 2 to 5 names you love. Partner 2 will not see them.',
+    hint2: 'Add 2 to 5 names you love. Partner 1’s names are hidden.',
+    inputLabel: 'Add a name you love',
+    placeholder: 'Start typing, e.g. Clara',
+    add: 'Add',
+    tasteLabel: 'Your taste so far',
+    tasteEmpty: 'Builds up as you add names',
+    syl: '{n} syllables',
+    syl1: '1 syllable',
+    need: (n: number) => `Add ${n} more name${n === 1 ? '' : 's'}`,
+    hideBtn: 'Hide my names and hand over',
+    doneBtn: 'Show where we meet',
+    max: 'Five is the maximum. Remove one to swap it',
+    dup: 'Already on your list',
+    notFound: 'We could not find that name. Pick one from the list as you type',
+    remove: 'Remove {name}',
+    handTitle: 'Hand the phone over',
+    handText: 'Partner 1’s names are now face down. Partner 2 adds their own without seeing them.',
+    handMeta: '{n} names · hidden',
+    handBtn: 'I’m partner 2, start',
+    resultTitle: 'Where your tastes meet',
+    resultHint: 'Names closer to a leaf lean to that partner. The gold middle fits you both. Tap a name for its card',
+    both: 'You both brought {name}',
+    genderLabel: 'Show',
+    girl: 'Girls',
+    boy: 'Boys',
+    either: 'All',
+    more: 'More names',
+    again: 'Start over',
+    leanMid: 'Right in the middle, fits you both',
+    leanA: 'Leans a little to partner 1',
+    leanB: 'Leans a little to partner 2',
+    leanA2: 'Leans to partner 1',
+    leanB2: 'Leans to partner 2',
+    side1: 'Partner 1’s side',
+    side2: 'Partner 2’s side',
+    none: 'nothing specific, close in sound and use',
+    about: 'Meaning and origin of {name}',
+    empty: 'No names fit both of you with this filter. Try All',
+    ctaTitle: 'This was a guess from a few names',
+    ctaText: 'In Namore you each swipe on your own phone through 18,500+ names. Your likes stay hidden and only names you both liked become matches, then a final round ranks them. Free to start, no account, no ads.',
+    ios: 'Get it for iPhone',
+    android: 'Get it for Android',
+    viz: 'Suggestions between your two tastes',
+    pillLabel: '{name}, {lean}',
+    and: 'and',
+    loadError: 'The name list did not load. Check your connection and try again',
+    loading: 'Loading the name list',
+  },
+  de: {
+    p1: 'Person 1',
+    p2: 'Person 2',
+    addTitle: 'Namen, die du liebst',
+    hint1: 'Trag 2 bis 5 Namen ein, die du liebst. Person 2 sieht sie nicht.',
+    hint2: 'Trag 2 bis 5 Namen ein, die du liebst. Die Namen von Person 1 sind verdeckt.',
+    inputLabel: 'Namen hinzufügen, den du liebst',
+    placeholder: 'Tippen, z. B. Clara',
+    add: 'Hinzufügen',
+    tasteLabel: 'Dein Geschmack bis jetzt',
+    tasteEmpty: 'Entsteht, während du Namen einträgst',
+    syl: '{n} Silben',
+    syl1: '1 Silbe',
+    need: (n: number) => `Noch ${n} Namen eintragen`,
+    hideBtn: 'Namen verdecken und weitergeben',
+    doneBtn: 'Zeigen, wo wir uns treffen',
+    max: 'Mehr als fünf geht nicht. Entfern einen, um zu tauschen',
+    dup: 'Steht schon auf deiner Liste',
+    notFound: 'Diesen Namen finden wir nicht. Wähl beim Tippen einen aus der Liste',
+    remove: '{name} entfernen',
+    handTitle: 'Jetzt das Handy weitergeben',
+    handText: 'Die Namen von Person 1 liegen jetzt verdeckt. Person 2 trägt eigene ein, ohne sie zu sehen.',
+    handMeta: '{n} Namen · verdeckt',
+    handBtn: 'Ich bin Person 2, los',
+    resultTitle: 'Hier trifft sich euer Geschmack',
+    resultHint: 'Je näher ein Name an einem Blatt steht, desto mehr passt er zu dieser Person. Die goldene Mitte passt zu euch beiden. Tippt einen Namen an',
+    both: 'Ihr habt beide {name} mitgebracht',
+    genderLabel: 'Zeigen',
+    girl: 'Mädchen',
+    boy: 'Jungen',
+    either: 'Alle',
+    more: 'Mehr Namen',
+    again: 'Neu starten',
+    leanMid: 'Genau in der Mitte, passt zu euch beiden',
+    leanA: 'Etwas näher bei Person 1',
+    leanB: 'Etwas näher bei Person 2',
+    leanA2: 'Näher bei Person 1',
+    leanB2: 'Näher bei Person 2',
+    side1: 'Seite von Person 1',
+    side2: 'Seite von Person 2',
+    none: 'nichts Bestimmtes, ähnlich in Klang und Verbreitung',
+    about: 'Bedeutung und Herkunft von {name}',
+    empty: 'Mit diesem Filter passt kein Name zu euch beiden. Probiert Alle',
+    ctaTitle: 'Das war eine Schätzung aus wenigen Namen',
+    ctaText: 'In Namore wischt jeder auf dem eigenen Handy durch über 18.500 Namen. Eure Likes bleiben verdeckt, nur Namen, die ihr beide mögt, werden zum Treffer, und eine Endrunde bringt sie in eine Reihenfolge. Kostenlos starten, ohne Konto, ohne Werbung.',
+    ios: 'Für iPhone laden',
+    android: 'Für Android laden',
+    viz: 'Vorschläge zwischen eurem Geschmack',
+    pillLabel: '{name}, {lean}',
+    and: 'und',
+    loadError: 'Die Namensliste hat nicht geladen. Prüf die Verbindung und versuch es noch einmal',
+    loading: 'Namensliste wird geladen',
+  },
+}[lang];
+
+const cc = lang === 'de' ? 'de/' : '';
+const utm = 'utm_source=tool&utm_medium=organic&utm_campaign=couples_generator&utm_content=' + lang;
+const appStoreUrl = `https://apps.apple.com/${cc}app/id6766572995?${utm}`;
+const playUrl = `https://play.google.com/store/apps/details?id=com.julian.namore${lang === 'de' ? '&hl=de&gl=DE' : ''}&${utm}`;
+
+const clientStrings = { ...T, lang, need1: T.need(1), needN: T.need(2).replace('2', '{n}') };
+
+const LEAF_L = 'M32 58C15 53 8 37 12 16C25 21 34 30 37 43C38 50 35 55 32 58Z';
+const LEAF_R = 'M32 58C49 53 56 37 52 16C39 21 30 30 27 43C26 50 29 55 32 58Z';
+// The big leaves of the result: the logo's two leaves laid on their sides,
+// one per partner, overlapping in the middle.
+const BIG_L = 'M4 128C30 10 200 -14 254 104C214 246 44 250 4 128Z';
+const BIG_R = 'M396 128C370 10 200 -14 146 104C186 246 356 250 396 128Z';
+const uid = `cg-${lang}`;
+---
+
+<section class="couplg" data-strings={JSON.stringify(clientStrings)} aria-label={T.resultTitle}>
+  <svg width="0" height="0" class="cg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id={`${uid}-clip`}><path d={LEAF_L} /></clipPath>
+      <clipPath id={`${uid}-bigclip`}><path d={BIG_L} /></clipPath>
+    </defs>
+  </svg>
+
+  <!-- Steps 1 and 3: one partner adds names -->
+  <div class="cg-step" data-step="add">
+    <div class="cg-who-row">
+      <svg class="cg-who-mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+        <path d={LEAF_L} class="cg-mark-l" />
+        <path d={LEAF_R} class="cg-mark-r" />
+      </svg>
+      <span class="cg-who" data-who>{T.p1}</span>
+    </div>
+    <h2 class="cg-title">{T.addTitle}</h2>
+    <p class="cg-hint" data-hint>{T.hint1}</p>
+    <form class="cg-add" data-add>
+      <div class="cg-combo">
+        <label class="cg-sr" for={`cg-input-${lang}`}>{T.inputLabel}</label>
+        <input id={`cg-input-${lang}`} class="cg-input" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder={T.placeholder} data-input />
+        <ul class="cg-ta" id={`cg-ta-${lang}`} data-ta hidden></ul>
+      </div>
+      <button class="cg-addbtn" type="submit" aria-label={T.add}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      </button>
+    </form>
+    <p class="cg-msg" data-msg role="status" aria-live="polite"></p>
+    <ol class="cg-tiles" data-tiles></ol>
+    <div class="cg-taste">
+      <p class="cg-taste-label">{T.tasteLabel}</p>
+      <p class="cg-taste-chips" data-taste aria-live="polite"><span class="cg-taste-empty">{T.tasteEmpty}</span></p>
+    </div>
+    <button class="btn btn-ink cg-primary" type="button" data-next disabled>{T.need(2)}</button>
+  </div>
+
+  <!-- Step 2: hand over -->
+  <div class="cg-step cg-hand" data-step="hand" hidden>
+    <button class="cg-back" type="button" data-flip aria-label={T.handBtn}>
+      <span class="cg-back-face">
+        <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true">
+          <path d={LEAF_L} fill="var(--terra)" />
+          <path d={LEAF_R} fill="rgba(251,247,240,0.16)" />
+        </svg>
+        <span class="cg-back-who">{T.p1}</span>
+        <span class="cg-back-meta" data-hand-meta></span>
+      </span>
+    </button>
+    <h2 class="cg-title">{T.handTitle}</h2>
+    <p class="cg-hint">{T.handText}</p>
+    <button class="btn btn-ink cg-primary" type="button" data-p2>{T.handBtn}</button>
+  </div>
+
+  <!-- Step 4: result -->
+  <div class="cg-step" data-step="result" hidden>
+    <h2 class="cg-title" data-result-title>{T.resultTitle}</h2>
+    <p class="cg-hint">{T.resultHint}</p>
+    <fieldset class="cg-seg">
+      <legend class="cg-sr">{T.genderLabel}</legend>
+      <div class="cg-seg-opts">
+        {(['f', 'm', 'any'] as const).map((g) => (
+          <label class="cg-seg-opt">
+            <input type="radio" name={`cg-g-${lang}`} value={g} data-g />
+            <span>{g === 'f' ? T.girl : g === 'm' ? T.boy : T.either}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <p class="cg-both" data-both hidden>
+      <svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true">
+        <path d={LEAF_L} fill="var(--terra)" />
+        <path d={LEAF_R} fill="#E6D3BA" />
+        <path d={LEAF_R} fill="var(--gold)" clip-path={`url(#${uid}-clip)`} />
+      </svg>
+      <span data-both-text></span>
+    </p>
+    <div class="cg-field" role="group" aria-label={T.viz}>
+      <svg class="cg-leaves" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true">
+        <path d={BIG_L} class="cg-big-l" />
+        <path d={BIG_R} class="cg-big-r" />
+        <path d={BIG_R} class="cg-big-o" clip-path={`url(#${uid}-bigclip)`} />
+      </svg>
+      <span class="cg-side cg-side-a" aria-hidden="true">{T.p1}</span>
+      <span class="cg-side cg-side-b" aria-hidden="true">{T.p2}</span>
+      <div class="cg-pills" data-pills></div>
+    </div>
+    <p class="cg-empty" data-empty hidden>{T.empty}</p>
+
+    <figure class="cg-pick" data-pick>
+      <div class="cg-pick-card">
+        <img class="cg-photo" data-pick-photo alt="" width="720" height="1280" decoding="async" />
+        <span class="cg-shade" aria-hidden="true"></span>
+        <figcaption class="cg-pick-copy">
+          <span class="cg-pick-name" data-pick-name></span>
+          <span class="cg-pick-lean" data-pick-lean></span>
+        </figcaption>
+      </div>
+      <dl class="cg-why">
+        <div><dt><i class="cg-dot cg-dot-a"></i>{T.side1}</dt><dd data-why-a></dd></div>
+        <div><dt><i class="cg-dot cg-dot-b"></i>{T.side2}</dt><dd data-why-b></dd></div>
+      </dl>
+      <a class="cg-about" data-about></a>
+    </figure>
+    <p class="cg-sr" aria-live="polite" data-live></p>
+
+    <div class="cg-actions">
+      <button class="btn btn-ghost" type="button" data-more>{T.more}</button>
+      <button class="btn btn-ghost" type="button" data-again>{T.again}</button>
+    </div>
+    <aside class="cg-cta">
+      <h3>{T.ctaTitle}</h3>
+      <p>{T.ctaText}</p>
+      <div class="cg-cta-btns">
+        <a class="btn btn-ink store-ios-btn" href={appStoreUrl} data-cta-location="tool_couples_generator" data-cta-message="private_overlap">{T.ios}</a>
+        <a class="btn btn-ghost store-android-btn" href={playUrl} data-cta-location="tool_couples_generator" data-cta-message="private_overlap">{T.android}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  import { loadNames, photoFor, nameUrl, track, buzz, reduceMotion } from '@/lib/tool-client';
+  import type { Catalog, G, LiteName } from '@/lib/tool-client';
+  import { isVariant, originRoots, fit, tasteOf, lookup, rootLabel, TAG_DE, popBand } from '@/lib/name-match';
+  import type { Taste } from '@/lib/name-match';
+  import { attachTypeahead } from '@/lib/typeahead';
+
+  type S = Record<string, string> & { lang: 'en' | 'de' };
+  const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+  const MIN = 2, MAX = 5, BATCH = 9, POOL = 72;
+  const TOOL = 'couples_generator';
+
+  interface Sug { n: LiteName; s1: number; s2: number; h: number; lean: number; f1: ReturnType<typeof fit>; f2: ReturnType<typeof fit> }
+
+  function init(root: HTMLElement) {
+    const s: S = JSON.parse(root.dataset.strings || '{}');
+    const lang = s.lang;
+    const q = <E extends Element = HTMLElement>(sel: string) => root.querySelector(sel) as unknown as E;
+    const reduce = reduceMotion();
+    let cat: Catalog | null = null;
+    loadNames().then((c) => { cat = c; }).catch(() => { /* type-ahead stays empty; message on submit */ });
+
+    const lists: LiteName[][] = [[], []];
+    let partner = 0;
+    let gender: G | 'any' = 'any';
+    let sugs: Sug[] = [];
+    let page = 0;
+    let sel = 0;
+    let started = false;
+
+    const steps = root.querySelectorAll<HTMLElement>('.cg-step');
+    const show = (name: string) => {
+      steps.forEach((el) => { el.hidden = el.dataset.step !== name; });
+      const first = root.querySelector<HTMLElement>(`[data-step="${name}"] .cg-title`);
+      if (first && name !== 'add') { first.setAttribute('tabindex', '-1'); first.focus({ preventScroll: true }); }
+      const top = root.getBoundingClientRect().top + window.scrollY - 80;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+    };
+
+    // ---------- trait labels ----------
+    const tagLabel = (t: string) => (lang === 'de' ? TAG_DE[t] ?? null : t);
+    const rootText = (r: string) => rootLabel(r, lang);
+    const sylText = (n: number) => (n === 1 ? s.syl1 : fill(s.syl, { n }));
+    function tasteChips(t: Taste): string[] {
+      const out: string[] = [];
+      const tags = [...t.tags.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => tagLabel(k)).filter((x): x is string => !!x);
+      const roots = [...t.roots.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => rootText(k)).filter((x): x is string => !!x);
+      out.push(...tags.slice(0, 2));
+      if (roots[0]) out.push(roots[0]);
+      if (t.n) out.push(sylText(Math.round(t.syl)));
+      return out;
+    }
+    function why(n: LiteName, f: ReturnType<typeof fit>, t: Taste): string {
+      const parts: string[] = [];
+      const tl = f.tags.map(tagLabel).filter((x): x is string => !!x).slice(0, 2);
+      parts.push(...tl);
+      if (f.root && originRoots(n.origin).includes(f.root)) { const r = rootText(f.root); if (r) parts.push(r); }
+      if (n.syl && Math.round(t.syl) === n.syl) parts.push(sylText(n.syl));
+      return parts.length ? parts.join(', ') : s.none;
+    }
+
+    // ---------- step 1/3: add names ----------
+    const input = q<HTMLInputElement>('[data-input]');
+    const msg = q('[data-msg]');
+    const tiles = q('[data-tiles]');
+    const nextBtn = q<HTMLButtonElement>('[data-next]');
+    let fresh = '';
+
+    function renderAdd() {
+      const list = lists[partner];
+      tiles.innerHTML = '';
+      const used = new Set<string>();
+      list.forEach((n) => {
+        const li = document.createElement('li');
+        li.className = 'cg-tile' + (n.name === fresh && !reduce ? ' is-new' : '');
+        const img = document.createElement('img');
+        img.className = 'cg-tile-ph'; img.alt = ''; img.width = 720; img.height = 1280; img.decoding = 'async';
+        img.src = photoFor(n.name, n.g, used);
+        const nm = document.createElement('span'); nm.className = 'cg-tile-name'; nm.textContent = n.name;
+        const x = document.createElement('button');
+        x.type = 'button'; x.className = 'cg-x'; x.setAttribute('aria-label', fill(s.remove, { name: n.name }));
+        x.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+        x.addEventListener('click', () => { lists[partner] = lists[partner].filter((m) => m !== n); msg.textContent = ''; renderAdd(); input.focus(); });
+        li.append(img, nm, x); tiles.append(li);
+      });
+      fresh = '';
+      const chips = q('[data-taste]');
+      const t = tasteOf(list);
+      const c = list.length ? tasteChips(t) : [];
+      chips.innerHTML = '';
+      if (!c.length) { const e = document.createElement('span'); e.className = 'cg-taste-empty'; e.textContent = s.tasteEmpty; chips.append(e); }
+      c.forEach((x) => { const sp = document.createElement('span'); sp.className = 'cg-trait'; sp.textContent = x; chips.append(sp); });
+      const miss = MIN - list.length;
+      nextBtn.disabled = miss > 0;
+      nextBtn.textContent = miss > 0 ? (miss === 1 ? s.need1 : fill(s.needN, { n: miss })) : partner === 0 ? s.hideBtn : s.doneBtn;
+    }
+
+    const addName = (n: LiteName) => {
+      const list = lists[partner];
+      if (list.length >= MAX) { msg.textContent = s.max; return; }
+      if (list.some((m) => m.key === n.key)) { msg.textContent = s.dup; return; }
+      list.push(n); fresh = n.name; msg.textContent = ''; buzz(8);
+      if (!started) { started = true; track('tool_started', { tool: TOOL, lang }); }
+      renderAdd();
+    };
+    const ta = attachTypeahead({
+      input, list: q('[data-ta]'), catalog: () => cat,
+      meta: (n) => { const r = originRoots(n.origin)[0]; return r ? rootLabel(r, lang) ?? '' : ''; },
+      exclude: (n) => lists[partner].some((m) => m.key === n.key),
+      onPick: (n) => { addName(n); input.value = ''; input.focus(); },
+    });
+    q('[data-add]').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = input.value.trim();
+      if (!v) return;
+      if (!cat) {
+        msg.textContent = s.loading;
+        loadNames().then((c) => { cat = c; const hit = lookup(c, v); if (hit) { input.value = ''; addName(hit); } else msg.textContent = s.notFound; }).catch(() => { msg.textContent = s.loadError; });
+        return;
+      }
+      const hit = cat ? lookup(cat, v) : undefined;
+      if (hit) { addName(hit); input.value = ''; ta.close(); }
+      else msg.textContent = s.notFound;
+      input.focus();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (lists[partner].length < MIN) return;
+      if (partner === 0) {
+        track('tool_step', { tool: TOOL, lang, step: 'partner1_done', n_names: lists[0].length });
+        q('[data-hand-meta]').textContent = fill(s.handMeta, { n: lists[0].length });
+        tiles.innerHTML = ''; // partner 1's names leave the screen before the phone moves
+        root.querySelector('.cg-back')!.classList.remove('is-flipped');
+        show('hand');
+      } else finish();
+    });
+
+    let flipping = false;
+    const startP2 = () => {
+      if (flipping) return;
+      flipping = true;
+      root.querySelector('.cg-back')!.classList.add('is-flipped');
+      buzz(12);
+      track('tool_step', { tool: TOOL, lang, step: 'partner2_started' });
+      setTimeout(() => {
+        flipping = false; partner = 1; root.dataset.partner = '1';
+        q('[data-who]').textContent = s.p2; q('[data-hint]').textContent = s.hint2;
+        input.value = ''; msg.textContent = '';
+        renderAdd(); show('add'); input.focus({ preventScroll: true });
+      }, reduce ? 0 : 420);
+    };
+    q('[data-p2]').addEventListener('click', startP2);
+    q('[data-flip]').addEventListener('click', startP2);
+
+    // ---------- scoring ----------
+    let t1: Taste, t2: Taste;
+    function compute() {
+      if (!cat) { sugs = []; return; }
+      const entered = [...lists[0], ...lists[1]];
+      const bands = entered.map((n) => popBand(n.pop));
+      const out: Sug[] = [];
+      for (const n of cat.byKey.values()) {
+        if (gender !== 'any' && n.g !== gender && n.g !== 'u') continue;
+        if (/[\s.]/.test(n.name) || n.name.length < 2) continue;
+        if (entered.some((e) => isVariant(n.name, e.name))) continue;
+        const f1 = fit(n, t1), f2 = fit(n, t2);
+        let s1 = f1.score, s2 = f2.score;
+        // Not rarer than anything either of you picked by more than one band.
+        if (popBand(n.pop) < Math.min(...bands) - 1) { s1 -= 0.08; s2 -= 0.08; }
+        if (s1 <= 0 || s2 <= 0) continue;
+        const h = (2 * s1 * s2) / (s1 + s2);
+        out.push({ n, s1, s2, h, lean: s2 / (s1 + s2), f1, f2 });
+      }
+      out.sort((a, b) => b.h - a.h);
+      sugs = out.slice(0, POOL);
+    }
+
+    // ---------- result ----------
+    const field = q('[data-pills]');
+    const leanText = (l: number) => (Math.abs(l - 0.5) < 0.03 ? s.leanMid : l < 0.5 ? (l < 0.44 ? s.leanA2 : s.leanA) : (l > 0.56 ? s.leanB2 : s.leanB));
+    // Spread the leans across the field so small differences stay visible,
+    // keeping an even lean (0.5) in the gold middle.
+    let spread = 0.05;
+    const xOf = (l: number) => {
+      const u = Math.min(1, Math.max(0, 0.5 + (l - 0.5) / (2 * spread)));
+      return 12 + u * 76; // percent of width
+    };
+
+    function renderPills(animate: boolean) {
+      field.innerHTML = '';
+      const batch = sugs.slice(page * BATCH, page * BATCH + BATCH);
+      q('[data-empty]').hidden = batch.length > 0;
+      (q('[data-pick]') as HTMLElement).hidden = !batch.length;
+      if (!batch.length) return;
+      spread = Math.max(0.03, ...batch.map((b) => Math.abs(b.lean - 0.5)));
+      const W = field.clientWidth || 340;
+      // Five rows, 44 px apart; the best names sit in the middle row.
+      const rowOrder = [2, 1, 3, 0, 4];
+      const taken: { row: number; a: number; b: number }[] = [];
+      const pills = batch.map((b, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const centre = Math.abs(b.lean - 0.5) < 0.03;
+        btn.className = 'cg-pill' + (centre ? ' is-gold' : '') + (page * BATCH + i === sel ? ' is-on' : '') + (animate && !reduce ? ' is-in' : '');
+        btn.style.setProperty('--i', String(i));
+        btn.textContent = b.n.name;
+        btn.setAttribute('aria-pressed', String(page * BATCH + i === sel));
+        btn.setAttribute('aria-label', fill(s.pillLabel, { name: b.n.name, lean: leanText(b.lean) }));
+        btn.addEventListener('click', () => { sel = page * BATCH + i; buzz(6); renderPick(true); syncPills(); });
+        btn.style.visibility = 'hidden';
+        field.append(btn);
+        return btn;
+      });
+      batch.forEach((b, i) => {
+        const btn = pills[i];
+        const w = btn.offsetWidth + 6;
+        const want = (xOf(b.lean) / 100) * W;
+        let x = want, row = -1;
+        search: for (const shift of [0, 24, -24, 48, -48, 72, -72, 120, -120]) {
+          for (const r of rowOrder) {
+            const cx = Math.min(W - w / 2, Math.max(w / 2, want + shift));
+            const a = cx - w / 2, z = cx + w / 2;
+            if (!taken.some((t) => t.row === r && !(z <= t.a || a >= t.b))) { row = r; x = cx; taken.push({ row: r, a, b: z }); break search; }
+          }
+        }
+        if (row < 0) { btn.remove(); return; }
+        btn.style.left = `${(x / W) * 100}%`;
+        btn.style.top = `${22 + row * 44}px`;
+        btn.style.visibility = '';
+      });
+    }
+    const syncPills = () => field.querySelectorAll<HTMLButtonElement>('.cg-pill').forEach((p, i) => {
+      const on = page * BATCH + i === sel;
+      p.classList.toggle('is-on', on); p.setAttribute('aria-pressed', String(on));
+    });
+
+    function renderPick(animate: boolean) {
+      const b = sugs[sel];
+      if (!b) return;
+      const name = q('[data-pick-name]');
+      name.textContent = b.n.name;
+      name.style.setProperty('--len', String(Math.max(b.n.name.length, 5)));
+      (q('[data-pick-photo]') as HTMLImageElement).src = photoFor(b.n.name, b.n.g);
+      q('[data-pick-lean]').textContent = leanText(b.lean);
+      q('[data-why-a]').textContent = why(b.n, b.f1, t1);
+      q('[data-why-b]').textContent = why(b.n, b.f2, t2);
+      const a = q<HTMLAnchorElement>('[data-about]');
+      a.href = nameUrl(b.n.name, lang); a.textContent = fill(s.about, { name: b.n.name });
+      const card = q('.cg-pick-card');
+      if (animate && !reduce) { card.classList.remove('is-in'); void card.offsetWidth; card.classList.add('is-in'); }
+      q('[data-live]').textContent = `${b.n.name}. ${leanText(b.lean)}`;
+    }
+
+    function render(animate = true) {
+      compute();
+      page = 0; sel = 0;
+      renderPills(animate);
+      renderPick(animate);
+    }
+
+    function finish() {
+      t1 = tasteOf(lists[0]); t2 = tasteOf(lists[1]);
+      // Default filter from what you typed: all girls' names → girls, all boys' → boys.
+      const all = [...lists[0], ...lists[1]];
+      gender = all.every((n) => n.g === 'f') ? 'f' : all.every((n) => n.g === 'm') ? 'm' : 'any';
+      root.querySelectorAll<HTMLInputElement>('[data-g]').forEach((r) => { r.checked = r.value === gender; });
+      const shared = lists[0].filter((a) => lists[1].some((b) => b.key === a.key));
+      const both = q('[data-both]');
+      both.hidden = !shared.length;
+      if (shared.length) q('[data-both-text]').textContent = fill(s.both, { name: shared.map((x) => x.name).join(` ${s.and} `) });
+      tiles.innerHTML = '';
+      root.classList.add('has-result');
+      show('result');
+      render(true);
+      buzz(16);
+      track('tool_completed', { tool: TOOL, lang, n_names_1: lists[0].length, n_names_2: lists[1].length, n_shared: shared.length, n_suggestions: sugs.length, gender });
+    }
+
+    root.querySelectorAll<HTMLInputElement>('[data-g]').forEach((r) => r.addEventListener('change', () => {
+      if (!r.checked) return;
+      gender = r.value as G | 'any'; buzz(6);
+      track('tool_step', { tool: TOOL, lang, step: 'gender', gender });
+      render(true);
+    }));
+    q('[data-more]').addEventListener('click', () => {
+      if (!sugs.length) return;
+      page = (page + 1) % Math.max(1, Math.ceil(sugs.length / BATCH));
+      sel = page * BATCH;
+      track('tool_step', { tool: TOOL, lang, step: 'more', page });
+      renderPills(true); renderPick(true);
+    });
+    q('[data-again]').addEventListener('click', () => {
+      lists[0] = []; lists[1] = []; partner = 0; root.dataset.partner = '0';
+      root.classList.remove('has-result');
+      q('[data-who]').textContent = s.p1; q('[data-hint]').textContent = s.hint1;
+      msg.textContent = '';
+      renderAdd(); show('add'); input.focus();
+    });
+    let rt = 0;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => { if (root.classList.contains('has-result')) { renderPills(false); } }, 150); });
+
+    renderAdd();
+  }
+
+  document.querySelectorAll<HTMLElement>('.couplg').forEach(init);
+</script>
+
+<style is:global>
+  /* Global on purpose: tiles and pills are created by the script, so Astro's
+     scoped attributes would miss them. Every selector is prefixed .couplg.
+     One easing curve: cubic-bezier(0.22, 1, 0.36, 1). */
+  .couplg {
+    --cg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --cg-sand: #E6D3BA;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(20px, 5vw, 32px);
+    margin: 28px 0 40px;
+    box-shadow: 0 1px 2px rgba(42, 38, 34, 0.05), 0 8px 24px rgba(42, 38, 34, 0.06);
+  }
+  .couplg .cg-defs { position: absolute; }
+  .couplg .cg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .couplg :focus-visible { outline: 2px solid var(--terra-deep); outline-offset: 2px; }
+  .couplg .cg-title { font-family: var(--serif); font-size: clamp(24px, 4vw, 28px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.15; margin: 0 0 8px; }
+  .couplg .cg-title:focus { outline: none; }
+  .couplg .cg-hint { color: var(--ink-2); margin: 0 0 16px !important; font-size: 15px !important; line-height: 1.6; }
+
+  /* ---------- add ---------- */
+  .couplg .cg-who-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .couplg .cg-who { font: 500 14px var(--sans); color: var(--ink-2); }
+  .couplg .cg-mark-l { fill: var(--terra); transition: fill 0.3s var(--cg-ease); }
+  .couplg .cg-mark-r { fill: var(--line); transition: fill 0.3s var(--cg-ease); }
+  .couplg[data-partner='1'] .cg-mark-l { fill: var(--line); }
+  .couplg[data-partner='1'] .cg-mark-r { fill: var(--cg-sand); stroke: var(--ink-3); stroke-width: 1; }
+  .couplg .cg-add { display: flex; gap: 8px; }
+  .couplg .cg-combo { position: relative; flex: 1; min-width: 0; }
+  .couplg .cg-input {
+    width: 100%; height: 48px; padding: 0 16px; font: 400 16px/1 var(--sans); color: var(--ink);
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; transition: border-color 0.15s var(--cg-ease);
+  }
+  .couplg .cg-input:focus { border-color: var(--ink-3); outline: none; }
+  .couplg .cg-input:focus-visible { outline: 2px solid var(--terra-deep); outline-offset: 1px; }
+  .couplg .cg-addbtn {
+    width: 48px; height: 48px; flex: none; display: grid; place-items: center; cursor: pointer;
+    background: var(--ink); color: var(--paper); border: 0; border-radius: 12px; transition: transform 0.12s var(--cg-ease);
+  }
+  .couplg .cg-addbtn:active { transform: scale(0.97); }
+  .couplg .cg-addbtn svg, .couplg .cg-x svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .couplg .cg-ta {
+    position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); list-style: none; margin: 0; padding: 4px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(42, 38, 34, 0.12);
+  }
+  .couplg .ta-opt { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 8px; cursor: pointer; margin: 0; }
+  .couplg .ta-opt[aria-selected='true'], .couplg .ta-opt:hover { background: var(--bg); }
+  .couplg .ta-name { font-family: var(--serif); font-size: 17px; }
+  .couplg .ta-meta { font-size: 12px; color: var(--ink-3); }
+  .couplg .cg-msg { min-height: 20px; margin: 8px 0 4px !important; font-size: 13px !important; line-height: 1.4; color: var(--terra-deep); }
+
+  .couplg .cg-tiles { list-style: none; padding: 0 !important; margin: 4px 0 0 !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .couplg .cg-tile {
+    position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) 32px; align-items: center; gap: 12px; margin: 0; padding: 4px; min-height: 56px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgba(42, 38, 34, 0.05);
+  }
+  .couplg .cg-tile.is-new { animation: cg-rise 0.32s var(--cg-ease) both; }
+  .couplg .cg-tile-ph { width: 36px !important; max-width: none; height: 48px !important; margin: 0 !important; object-fit: cover; border-radius: 8px; background: var(--bg-deep); }
+  .couplg .cg-tile-name { min-width: 0; font-family: var(--serif); font-size: 19px; line-height: 1.15; overflow-wrap: break-word; }
+  .couplg .cg-x { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border: 0; background: none; border-radius: 8px; color: var(--ink-3); cursor: pointer; transition: background-color 0.15s var(--cg-ease), color 0.15s var(--cg-ease); }
+  .couplg .cg-x:hover { color: var(--ink); background: var(--bg); }
+
+  .couplg .cg-taste { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .couplg .cg-taste-label { margin: 0 0 8px !important; font-size: 13px !important; color: var(--ink-3); }
+  .couplg .cg-taste-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 !important; min-height: 32px; }
+  .couplg .cg-taste-empty { font-size: 14px; color: var(--ink-3); line-height: 32px; }
+  .couplg .cg-trait { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: var(--bg); font-size: 14px; color: var(--ink); animation: cg-rise 0.3s var(--cg-ease) both; }
+  .couplg .cg-primary { margin-top: 24px; width: 100%; height: 52px; font-size: 15px; border-radius: 12px; transition: transform 0.12s var(--cg-ease), background-color 0.15s var(--cg-ease); }
+  .couplg .cg-primary:hover { transform: none; }
+  .couplg .cg-primary:active { transform: scale(0.98); }
+  .couplg .cg-primary:disabled { background: var(--bg-deep); color: var(--ink-3); cursor: default; transform: none; }
+
+  /* ---------- hand over ---------- */
+  .couplg .cg-hand { text-align: center; padding: 8px 0 4px; perspective: 900px; }
+  .couplg .cg-back {
+    position: relative; display: block; width: min(200px, 56%); aspect-ratio: 3 / 4; margin: 0 auto 24px; padding: 0; cursor: pointer;
+    border: 0; border-radius: 16px; background: none; transform-style: preserve-3d; transition: transform 0.42s var(--cg-ease); -webkit-tap-highlight-color: transparent;
+  }
+  .couplg .cg-back.is-flipped { transform: rotateY(180deg) scale(0.96); }
+  .couplg .cg-back-face {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 16px; background: var(--night); color: var(--paper); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    box-shadow: 0 20px 40px rgba(42, 38, 34, 0.24);
+  }
+  .couplg .cg-back-face::after { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(251, 247, 240, 0.1); border-radius: 8px; pointer-events: none; }
+  .couplg .cg-back-who { font-family: var(--serif); font-size: 20px; margin-top: 8px; }
+  .couplg .cg-back-meta { font: 400 12px/1.4 var(--mono); color: rgba(251, 247, 240, 0.6); }
+
+  /* ---------- result ---------- */
+  .couplg .cg-seg { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
+  .couplg .cg-seg-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--bg); border-radius: 12px; max-width: 360px; }
+  .couplg .cg-seg-opt { position: relative; }
+  .couplg .cg-seg-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .couplg .cg-seg-opt span { display: grid; place-items: center; height: 40px; border-radius: 8px; font-size: 14px; color: var(--ink-2); transition: background-color 0.2s var(--cg-ease), color 0.2s var(--cg-ease); }
+  .couplg .cg-seg-opt input:checked + span { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(42, 38, 34, 0.1); font-weight: 500; }
+  .couplg .cg-seg-opt input:focus-visible + span { outline: 2px solid var(--terra-deep); outline-offset: 1px; }
+  .couplg .cg-both { display: flex; align-items: center; gap: 8px; margin: 0 0 12px !important; font-size: 15px !important; color: var(--ink); }
+  .couplg .cg-both svg { flex: none; }
+
+  /* The field: two leaves, one per partner, the overlap turns gold. */
+  .couplg .cg-field { position: relative; width: 100%; height: 264px; margin: 0 0 24px; }
+  .couplg [hidden] { display: none !important; }
+  .couplg .cg-leaves { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .couplg .cg-big-l { fill: rgba(201, 120, 92, 0.16); }
+  .couplg .cg-big-r { fill: rgba(230, 211, 186, 0.55); }
+  .couplg .cg-big-o { fill: var(--gold); opacity: 0; }
+  .couplg.has-result .cg-big-o { opacity: 0.42; transition: opacity 0.5s var(--cg-ease) 0.2s; }
+  .couplg .cg-side { position: absolute; bottom: 0; font-size: 12px; color: var(--ink-3); }
+  .couplg .cg-side-a { left: 4px; }
+  .couplg .cg-side-b { right: 4px; }
+  .couplg .cg-pills { position: absolute; inset: 0 0 24px; }
+  .couplg .cg-pill {
+    position: absolute; transform: translate(-50%, -50%); height: 36px; padding: 0 12px; border-radius: 10px; cursor: pointer; white-space: nowrap;
+    background: var(--paper); border: 1px solid var(--line); color: var(--ink); font-family: var(--serif); font-size: 16px;
+    box-shadow: 0 1px 2px rgba(42, 38, 34, 0.08);
+    transition: background-color 0.15s var(--cg-ease), border-color 0.15s var(--cg-ease), color 0.15s var(--cg-ease), transform 0.12s var(--cg-ease);
+  }
+  .couplg .cg-pill:hover { border-color: var(--ink-3); }
+  .couplg .cg-pill:active { transform: translate(-50%, -50%) scale(0.97); }
+  .couplg .cg-pill.is-gold { border-color: var(--gold); }
+  .couplg .cg-pill.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .couplg .cg-pill.is-in { animation: cg-pill-in 0.4s var(--cg-ease) both; animation-delay: calc(min(var(--i), 6) * 50ms + 150ms); }
+
+  .couplg .cg-pick { margin: 0 0 24px; }
+  .couplg .cg-pick-card {
+    position: relative; aspect-ratio: 4 / 5; max-width: 400px; width: 100%; overflow: hidden; border-radius: 16px;
+    background: var(--ink); color: var(--paper); box-shadow: 0 20px 40px rgba(42, 38, 34, 0.18);
+  }
+  .couplg .cg-pick-card.is-in { animation: cg-rise 0.4s var(--cg-ease) both; }
+  .couplg .cg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .couplg .cg-photo:not([src]) { display: none; }
+  .couplg .cg-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(42, 38, 34, 0) 38%, rgba(42, 38, 34, 0.84) 100%); }
+  .couplg .cg-pick-copy { container-type: inline-size; position: absolute; left: 24px; right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .couplg .cg-pick-name { font-family: var(--serif); font-size: clamp(36px, calc(100cqw * 1.7 / var(--len, 8)), 72px); line-height: 1; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+  .couplg .cg-pick-lean { font-size: 14px; color: rgba(251, 247, 240, 0.88); }
+  .couplg .cg-why { margin: 16px 0 0; display: grid; gap: 8px; }
+  .couplg .cg-why div { display: grid; grid-template-columns: minmax(120px, 40%) 1fr; gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); }
+  .couplg .cg-why dt { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
+  .couplg .cg-why dd { margin: 0; font-size: 15px; color: var(--ink); }
+  .couplg .cg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+  .couplg .cg-dot-a { background: var(--terra); }
+  .couplg .cg-dot-b { background: var(--cg-sand); border: 1px solid var(--ink-3); }
+  .couplg .cg-about { display: inline-block; margin-top: 8px; font-size: 14px; }
+  .couplg .cg-empty { padding: 16px; border-radius: 12px; background: var(--bg); font-size: 15px !important; color: var(--ink-2); }
+  .couplg .cg-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .couplg .cg-actions .btn { height: 44px; }
+  .couplg .cg-cta { margin-top: 32px; padding: 24px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); }
+  .couplg .cg-cta h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.2; margin: 0 0 8px; }
+  .couplg .cg-cta p { font-size: 15px !important; color: var(--ink-2); margin: 0 0 20px !important; line-height: 1.6; }
+  .couplg .cg-cta-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .couplg .cg-cta-btns .btn { height: 48px; padding: 0 20px; font-size: 15px; }
+  .os-ios .couplg .store-android-btn, .os-android .couplg .store-ios-btn { display: none; }
+  .os-ios .couplg .store-ios-btn, .os-android .couplg .store-android-btn { flex: 1; }
+  .os-android .couplg .store-android-btn { background: var(--ink); color: var(--paper); border: 0; }
+
+  @keyframes cg-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes cg-pill-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .couplg .cg-tile.is-new, .couplg .cg-trait, .couplg .cg-pill.is-in, .couplg .cg-pick-card.is-in { animation: none; }
+    .couplg .cg-back, .couplg.has-result .cg-big-o { transition: none; }
+  }
+</style>

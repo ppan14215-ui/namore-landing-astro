@@ -1,0 +1,146 @@
+---
+/**
+ * /de/tools/geschwisternamen-finder: Welcher Name passt zu den Geschwistern?
+ * Gebaut 2026-12-13 (Cluster C sibling, docs/growth/KEYWORD_MAP.csv:
+ * "geschwisternamen die zusammenpassen", "welcher name passt zum
+ * geschwisterkind", "bruder für emma name"). Auf Deutsch geschrieben, nicht
+ * übersetzt. EN: /tools/sibling-name-finder.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SiblingFinder from '../../../components/SiblingFinder.astro';
+
+const B = 'https://www.namore.app';
+const canonical = `${B}/de/tools/geschwisternamen-finder`;
+const alternates = [
+  { hreflang: 'en', href: `${B}/tools/sibling-name-finder` },
+  { hreflang: 'de', href: canonical },
+  { hreflang: 'x-default', href: `${B}/tools/sibling-name-finder` },
+];
+
+const faqs = [
+  {
+    q: 'Welcher Name passt zum Geschwisterkind?',
+    a: 'Einer mit ähnlichem Stil und ähnlicher Herkunft, ungefähr so verbreitet wie die Namen, die ihr schon gewählt habt, aber mit anderem Anfangsbuchstaben und anderem Ende. So wirken die Namen wie eine Familie, ohne nach Partnerlook zu klingen. Der Finder wendet genau diese Regeln auf die Namen eurer Kinder an.',
+  },
+  {
+    q: 'Sollten Geschwister denselben Anfangsbuchstaben haben?',
+    a: 'Das ist Geschmackssache. Gleiche Initialen sorgen aber im Alltag für Verwechslungen: bei Post, Klassenlisten, beschrifteten Brotdosen und wenn ihr ein Kind aus dem Nebenzimmer ruft. Darum schlägt der Finder nur Namen mit anderem Anfangsbuchstaben vor.',
+  },
+  {
+    q: 'Dürfen sich Geschwisternamen reimen?',
+    a: 'Reimende Namen wie Max und Rex oder Lena und Nina klingen bei kleinen Kindern süß und wirken später oft wie ein Kostüm. Der Finder lässt Namen weg, die sich auf ein älteres Geschwister reimen oder gleich enden.',
+  },
+  {
+    q: 'Was, wenn der Name unseres Kindes selten ist oder fehlt?',
+    a: 'Ihr könnt ihn trotzdem eintragen. Dann prüft der Finder für diesen Namen Klang und Buchstaben und nimmt Stil und Herkunft von den Geschwistern, die er kennt. Kennt er keinen der Namen, schlägt er verbreitete Namen mit klarem Klang vor.',
+  },
+  {
+    q: 'Wird gespeichert, was wir eingeben?',
+    a: 'Die Namen bleiben in diesem Browser-Tab. Favoriten werden nur auf diesem Gerät gespeichert und nirgendwohin geschickt. Wir zählen nur, dass das Werkzeug benutzt wurde und wie viele Geschwister eingetragen waren.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${B}/de/` },
+        { '@type': 'ListItem', position: 2, name: 'Geschwisternamen finden', item: canonical },
+      ],
+    },
+    {
+      '@type': 'WebApplication',
+      name: 'Geschwisternamen finden',
+      url: canonical,
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Alle (Webbrowser)',
+      inLanguage: 'de-DE',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      description: 'Tragt die Namen eurer Kinder ein und seht Babynamen, die dazu passen: gleicher Stil oder gleiche Herkunft, ähnlich verbreitet, anderer Anfangsbuchstabe, kein Reim.',
+      publisher: { '@type': 'Organization', name: 'Namore', url: `${B}/` },
+    },
+    {
+      '@type': 'FAQPage',
+      inLanguage: 'de-DE',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang="de"
+  title="Geschwisternamen finden: Was passt zusammen? | Namore"
+  description="Tragt die Namen eurer Kinder ein und seht Babynamen, die dazu passen: gleicher Stil, anderer Anfangsbuchstabe, kein Reim. Kostenlos, ohne Anmeldung."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post" lang="de">
+    <header class="post-head">
+      <p class="post-kicker">Kostenloses Werkzeug · für Bruder oder Schwester</p>
+      <h1>Geschwisternamen finden: Was passt zu euren Kindern?</h1>
+      <p class="post-standfirst">
+        Ein guter Geschwistername hat den Stil der Namen, die ihr schon gewählt habt, ist ähnlich
+        verbreitet und klingt trotzdem eigenständig: anderer Anfangsbuchstabe, anderes Ende, kein
+        Reim. Tragt eure Kinder ein und seht, wie sich jeder Vorschlag neben sie stellt.
+      </p>
+    </header>
+
+    <SiblingFinder lang="de" />
+
+    <h2>Woran man passende Geschwisternamen erkennt</h2>
+    <p>
+      Geschwisternamen wirken wie eine Familie, wenn sie aus derselben Welt kommen. Das kann eine
+      gemeinsame Herkunft sein (zwei lateinische Namen, zwei nordische), ein gemeinsamer Klang
+      (beide klassisch, beide sanft, beide kurz) oder einfach eine ähnliche Verbreitung. Sonst
+      trägt ein Kind den Namen, den in der Kita drei andere haben, und das andere einen, den
+      niemand kennt.
+    </p>
+    <p>
+      Gleichzeitig soll jeder Name für sich stehen. Der Finder prüft jeden Vorschlag gegen jedes
+      ältere Geschwister und lässt weg:
+    </p>
+    <ul>
+      <li><strong>Denselben Anfangsbuchstaben</strong>, der bei Post, Listen und Namensschildern verwechselt wird.</li>
+      <li><strong>Reime und gleiche Endungen</strong>, wie Max und Rex oder Lena und Nina.</li>
+      <li><strong>Denselben Namen in anderer Schreibweise</strong>, wie Sophie und Sofia, oder seine Kurzform.</li>
+      <li><strong>Große Sprünge bei den Silben</strong>, damit kein sehr langer Name neben zwei ganz kurzen steht.</li>
+    </ul>
+    <p>
+      Zu jedem Vorschlag steht in einer Zeile, warum er passt, aus unserem Katalog mit über 18.500
+      Namen: die Herkunft, die er mit einem Geschwister teilt, oder der gemeinsame Stil. Über den
+      Link kommt ihr zu Bedeutung und Herkunft des Namens.
+    </p>
+
+    <h2>Laut ausprobieren</h2>
+    <p>
+      Bevor ihr euch entscheidet, ruft alle Namen hintereinander, so wie beim Abendessen: „Emma,
+      Paul, Ida, kommt ihr?“ Stolpert ihr über einen Namen, stolpert ihr jahrelang darüber. Wie der
+      Name mit eurem Nachnamen klingt, prüft ihr im <a href="/de/tools/vorname-nachname-check">Vorname-Nachname-Check</a>.
+    </p>
+    <p>
+      Ihr wisst noch nicht, welcher Stil euch überhaupt liegt? Der <a href="/de/tools/babynamen-stil-test">Babynamen-Stiltest</a>
+      hilft beim Benennen. Schon ein paar Favoriten zu zweit? <a href="/de/tools/babynamen-ranking">Ranked
+      eure Liste gemeinsam</a> oder lest, <a href="/de/blog/wie-finden-wir-den-richtigen-namen">wie
+      ihr den richtigen Namen findet</a>.
+    </p>
+
+    <h2>Häufige Fragen</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <nav class="post-foot" aria-label="Mehr von Namore">
+      <p><a href="/de/tools/namensgenerator-fuer-paare">Namensgenerator für Paare</a> · <a href="/de/tools/babynamen-ranking">Babynamen zu zweit ranken</a> · <a href="/de/blog/namensstile">Namensstile</a> · <a href="/de/blog/babynamen-einigen">Wenn ihr euch nicht einigen könnt</a> · <a href="/de/vornamen">Vornamen-Listen</a> · <a href="/tools/sibling-name-finder" lang="en">In English</a></p>
+    </nav>
+  </article>
+</BaseLayout>
