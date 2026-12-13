@@ -311,6 +311,7 @@ const clientStrings = { ...T, lang, leaves };
 <script>
   import { loadNames, photoFor, nameUrl, track as trackRaw, buzz, reduceMotion } from '@/lib/tool-client';
   import type { Catalog, LiteName, G } from '@/lib/tool-client';
+  import { isVariant } from '@/lib/name-match';
 
   type Str = Record<string, string> & { lang: 'en' | 'de'; leaves: string; exampleNames: string[] } & { exampleNames: string[] };
   const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
@@ -1057,13 +1058,15 @@ const clientStrings = { ...T, lang, leaves };
       const seen = new Set<string>();
       const rows = catalog.names
         .filter((n) => n.pop >= 6000 && want.includes(n.syl) && (!region || n.cc.includes(region)) && n.key !== surKey && !/[\s.\-]/.test(n.name))
-        .sort((a, b) => b.pop - a.pop);
+        .sort((a, b) => (b.fame + (region && b.rk[region] ? 300 : 0)) - (a.fame + (region && a.rk[region] ? 300 : 0)) || b.pop - a.pop);
       const out: LiteName[] = [];
       for (const n of rows) {
         if (seen.has(n.key)) continue;
         const a = analyse(n.name, sur);
         if (a.flags) continue;
         if (a.notes.some((x) => x.key === 'allit')) continue;
+        // One spelling per name (Sophia, not also Sofia and Sophie).
+        if (out.some((o) => isVariant(o.name, n.name))) continue;
         seen.add(n.key);
         out.push(catalog.byKey.get(n.key) || n);
         if (out.length >= 96) break;

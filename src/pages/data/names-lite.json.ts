@@ -9,6 +9,7 @@
  *   syl syllable_count (0 = unknown)
  *   pop country_count * 1000 + (1000 - popularity_rank) when ranked; bigger = more used
  *   cc  ISO country codes from country_flags, space separated ('' = none)
+ *   rk  national top-100 places from country_ranks, 'DE4 AT1' ('' = none)
  */
 import { getAllNames } from '@/lib/names';
 
@@ -35,6 +36,9 @@ export async function GET() {
     r.syllable_count ?? 0,
     (r.country_count ?? 0) * 1000 + (r.popularity_rank ? Math.max(0, 1000 - Math.min(r.popularity_rank, 1000)) : 0),
     flagToCodes(r.country_flags),
+    Object.entries(r.country_ranks ?? {})
+      .filter(([c, n]) => /^[A-Z]{2}$/.test(c) && Number(n) > 0)
+      .map(([c, n]) => c + Number(n)).join(' '),
   ]);
   return new Response(JSON.stringify({ v: 1, tags, origins, rows }), {
     headers: { 'content-type': 'application/json; charset=utf-8' },

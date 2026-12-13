@@ -65,8 +65,19 @@ export function originRoots(origin: string | null): string[] {
     .filter((t) => t && t !== 'uncertain' && t !== 'unknown'))];
 }
 
-/** 0 rare … 3 very widely used. Built from pop = country_count * 1000 + rank bonus. */
-export const popBand = (pop: number) => (pop >= 14000 ? 3 : pop >= 7000 ? 2 : pop >= 3000 ? 1 : 0);
+/**
+ * 0 rare … 3 very well known, from LiteName.fame (national top-100 places).
+ * Emma (top 10 in several countries) 3, Paul 2, Ida 1, Rosalyn 0.
+ */
+export const popBand = (n: { fame: number }) => (n.fame >= 600 ? 3 : n.fame >= 250 ? 2 : n.fame >= 60 ? 1 : 0);
+
+/** Countries whose top-100 lists count as "local" for each page language. */
+export const LOCAL_CC: Record<string, string[]> = { de: ['DE', 'AT', 'CH'], en: ['US', 'GB', 'IE', 'AU', 'CA'] };
+/** Small nudge for names ranked where the reader lives (0..0.08). */
+export const localBoost = (n: { rk: Record<string, number> }, lang: string) => {
+  const best = Math.min(101, ...(LOCAL_CC[lang] ?? []).map((c) => n.rk[c] ?? 101));
+  return best > 100 ? 0 : 0.04 + 0.04 * (1 - best / 100);
+};
 
 /** Prefix search for the type-ahead: most used first, one entry per name. */
 export function searchNames(cat: Catalog, q: string, limit = 5, g?: G | 'any'): LiteName[] {
@@ -78,7 +89,7 @@ export function searchNames(cat: Catalog, q: string, limit = 5, g?: G | 'any'): 
     if (g && g !== 'any' && n.g !== g && n.g !== 'u') continue;
     if (plain(n.name).startsWith(p) && !seen.has(n.key)) { out.push(n); seen.add(n.key); }
   }
-  return out.sort((a, b) => b.pop - a.pop || a.name.length - b.name.length).slice(0, limit);
+  return out.sort((a, b) => b.fame - a.fame || b.pop - a.pop || a.name.length - b.name.length).slice(0, limit);
 }
 
 export const lookup = (cat: Catalog, name: string): LiteName | undefined => cat.byKey.get(name.trim().toLocaleLowerCase());
@@ -94,7 +105,7 @@ export function tasteOf(names: LiteName[]): Taste {
     for (const t of new Set(n.tags)) tags.set(t, (tags.get(t) ?? 0) + 1);
     for (const r of originRoots(n.origin)) roots.set(r, (roots.get(r) ?? 0) + 1);
     if (n.syl) { syl += n.syl; sylN++; }
-    band += popBand(n.pop);
+    band += popBand(n);
     g[n.g]++;
   }
   const k = Math.max(names.length, 1);
@@ -112,7 +123,7 @@ export function fit(n: LiteName, t: Taste): { score: number; tags: string[]; roo
   let root: string | null = null, rootScore = 0;
   for (const r of originRoots(n.origin)) { const w = t.roots.get(r) ?? 0; if (w > rootScore) { rootScore = w; root = r; } }
   const sylScore = n.syl ? Math.max(0, 1 - Math.abs(n.syl - t.syl) / 2.5) : 0.5;
-  const popScore = Math.max(0, 1 - Math.abs(popBand(n.pop) - t.band) / 2.5);
+  const popScore = Math.max(0, 1 - Math.abs(popBand(n) - t.band) / 2.5);
   return { score: 0.42 * tagScore + 0.3 * Math.min(1, rootScore * 1.25) + 0.12 * sylScore + 0.16 * popScore, tags: shared, root };
 }
 
@@ -124,6 +135,8 @@ export function jitter(seed: number) {
 
 /** German labels for the style tags we know; unknown tags are skipped in German reasons. */
 export const TAG_DE: Record<string, string> = {
+  // live tag vocabulary (13 Dec 2026): 77 added
+  grounded: 'bodenständig', resonant: 'klangvoll', soulful: 'seelenvoll', powerful: 'kraftvoll', solid: 'solide', adventurous: 'abenteuerlich', rhythmic: 'rhythmisch', serene: 'gelassen', rooted: 'verwurzelt', energetic: 'energisch', deep: 'tiefgründig', fresh: 'frisch', vibrant: 'lebendig', passionate: 'leidenschaftlich', refined: 'fein', chic: 'schick', practical: 'praktisch', mythic: 'mythisch', tradition: 'traditionell', mystical: 'mystisch', musical: 'musikalisch', surname: 'Nachnamen-Stil', 'surname name': 'Nachnamen-Stil', 'surname-name': 'Nachnamen-Stil', 'surname-style': 'Nachnamen-Stil', distinctive: 'markant', nordic: 'nordisch', distinguished: 'vornehm', luminous: 'leuchtend', radiant: 'strahlend', minimalist: 'schlicht', minimal: 'schlicht', friendly: 'freundlich', cool: 'lässig', ancient: 'uralt', wholesome: 'herzlich', understated: 'zurückhaltend', dignified: 'würdevoll', 'nature-inspired': 'naturverbunden', spirited: 'temperamentvoll', rugged: 'robust', cheerful: 'fröhlich', invented: 'neu erfunden', breezy: 'luftig', confident: 'selbstbewusst', casual: 'locker', sunny: 'sonnig', retro: 'retro', delicate: 'zart', medieval: 'mittelalterlich', unisex: 'unisex', contemporary: 'zeitgemäß', feminine: 'feminin', heritage: 'traditionsreich', dreamy: 'verträumt', quiet: 'leise', natural: 'natürlich', nostalgic: 'nostalgisch', charming: 'charmant', springlike: 'frühlingshaft', devout: 'fromm', botanical: 'botanisch', graceful: 'anmutig', 'virtue name': 'Tugendname', 'word name': 'Wortname', classical: 'klassisch', historic: 'historisch', 'vintage-inspired': 'nostalgisch', 'free-spirited': 'freigeistig', lively: 'lebhaft', fierce: 'wild', wild: 'wild', uncommon: 'ungewöhnlich', mysterious: 'geheimnisvoll', ethereal: 'ätherisch', balanced: 'ausgewogen', fiery: 'feurig',
   classic: 'klassisch', modern: 'modern', vintage: 'nostalgisch', nature: 'naturverbunden', strong: 'stark', soft: 'sanft',
   elegant: 'elegant', playful: 'verspielt', international: 'international', rare: 'selten', biblical: 'biblisch',
   literary: 'literarisch', regal: 'königlich', short: 'kurz', melodic: 'melodisch', warm: 'warm', bright: 'hell',

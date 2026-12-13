@@ -181,6 +181,11 @@ const blogUrls = [];
 if (existsSync(join(DIST, 'de', 'vornamen', 'index.html')) || existsSync(join(DIST, 'de', 'vornamen.html'))) {
   blogUrls.push(`${SITE}/de/vornamen`);
 }
+// Tool hubs /tools + /de/tools (2026-12-13): they build to dist/tools.html,
+// next to the dist/tools/ folder, so the folder scan below misses them.
+for (const hub of ['tools', 'de/tools']) {
+  if (existsSync(join(DIST, ...hub.split('/')) + '.html') || existsSync(join(DIST, ...hub.split('/'), 'index.html'))) blogUrls.push(`${SITE}/${hub}`);
+}
 for (const dir of BLOG_DIRS) {
   if (!existsSync(dir)) continue;
   for (const entry of readdirSync(dir)) {

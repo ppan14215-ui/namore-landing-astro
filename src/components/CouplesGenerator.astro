@@ -276,7 +276,7 @@ const uid = `cg-${lang}`;
 <script>
   import { loadNames, photoFor, nameUrl, track, buzz, reduceMotion } from '@/lib/tool-client';
   import type { Catalog, G, LiteName } from '@/lib/tool-client';
-  import { isVariant, originRoots, fit, tasteOf, lookup, rootLabel, TAG_DE, popBand } from '@/lib/name-match';
+  import { isVariant, originRoots, fit, tasteOf, lookup, rootLabel, TAG_DE, popBand, localBoost } from '@/lib/name-match';
   import type { Taste } from '@/lib/name-match';
   import { attachTypeahead } from '@/lib/typeahead';
 
@@ -432,16 +432,17 @@ const uid = `cg-${lang}`;
     function compute() {
       if (!cat) { sugs = []; return; }
       const entered = [...lists[0], ...lists[1]];
-      const bands = entered.map((n) => popBand(n.pop));
+      const bands = entered.map((n) => popBand(n));
       const out: Sug[] = [];
       for (const n of cat.byKey.values()) {
         if (gender !== 'any' && n.g !== gender && n.g !== 'u') continue;
         if (/[\s.]/.test(n.name) || n.name.length < 2) continue;
         if (entered.some((e) => isVariant(n.name, e.name))) continue;
         const f1 = fit(n, t1), f2 = fit(n, t2);
-        let s1 = f1.score, s2 = f2.score;
+        const lb = localBoost(n, lang);
+        let s1 = f1.score + lb, s2 = f2.score + lb;
         // Not rarer than anything either of you picked by more than one band.
-        if (popBand(n.pop) < Math.min(...bands) - 1) { s1 -= 0.08; s2 -= 0.08; }
+        if (popBand(n) < Math.min(...bands) - 1) { s1 -= 0.08; s2 -= 0.08; }
         if (s1 <= 0 || s2 <= 0) continue;
         const h = (2 * s1 * s2) / (s1 + s2);
         out.push({ n, s1, s2, h, lean: s2 / (s1 + s2), f1, f2 });

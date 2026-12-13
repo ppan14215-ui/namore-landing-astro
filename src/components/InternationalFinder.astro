@@ -717,12 +717,12 @@ const uid = `if-${lang}`;
         if (prev) {
           prev.gs |= GBIT[n.g];
           prev.mask |= mask;
-          prev.pop = Math.max(prev.pop, n.pop);
+          prev.pop = Math.max(prev.pop, n.fame);
           if (!prev.syl) prev.syl = n.syl;
-        } else merged.set(n.key, { name: n.name, gs: GBIT[n.g], mask, t: 0, pop: n.pop, syl: n.syl, score: 0 });
+        } else merged.set(n.key, { name: n.name, gs: GBIT[n.g], mask, t: 0, pop: n.fame, syl: n.syl, score: 0 });
       }
       entries = [...merged.values()];
-      for (const e of entries) { e.t = bits(e.mask); e.score = e.t * 1000 + (e.pop % 1000); }
+      for (const e of entries) { e.t = bits(e.mask); e.score = Math.min(2999, e.pop) * 100 + e.t; } // fame (national top-100 places) first, spread breaks ties
       buildTokens(codes.map((c) => counts.get(c)!));
       chosen = (s.start || []).filter((c) => idx.has(c)).slice(0, MAX);
       render({ moved: true });
