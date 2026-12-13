@@ -1,0 +1,49 @@
+---
+/**
+ * /tools: hub for the free tools + guides (13 Dec 2026). Lists come from
+ * src/data/tools.ts.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolsHub from '../../components/ToolsHub.astro';
+import { TOOLS_EN as TOOLS } from '../../data/tools';
+
+const canonical = 'https://www.namore.app/tools';
+const alternates = [
+  { hreflang: 'en', href: 'https://www.namore.app/tools' },
+  { hreflang: 'de', href: 'https://www.namore.app/de/tools' },
+  { hreflang: 'x-default', href: 'https://www.namore.app/tools' },
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.namore.app/' },
+        { '@type': 'ListItem', position: 2, name: 'Free baby name tools', item: canonical },
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      name: 'Free baby name tools',
+      itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.label, url: 'https://www.namore.app' + t.href })),
+    },
+  ],
+};
+---
+<BaseLayout
+  title="Free Baby Name Tools for Couples | Namore"
+  description="Six free baby name tools: rank your shortlist together, find your style, check first and last name, sibling names, couples generator, international names."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post">
+    <header class="post-head">
+      <h1>Free baby name tools</h1>
+      <p class="post-standfirst">Each one answers a single question couples ask while choosing a name. They run in your browser, need no account, and nothing you type is stored.</p>
+    </header>
+    <ToolsHub lang="en" />
+    <p><a href="/de/tools">Auf Deutsch</a></p>
+  </article>
+</BaseLayout>

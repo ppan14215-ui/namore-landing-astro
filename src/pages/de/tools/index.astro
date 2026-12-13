@@ -1,0 +1,50 @@
+---
+/**
+ * /de/tools: hub for the free tools + guides (13 Dec 2026). Lists come from
+ * src/data/tools.ts.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ToolsHub from '../../../components/ToolsHub.astro';
+import { TOOLS_DE as TOOLS } from '../../../data/tools';
+
+const canonical = 'https://www.namore.app/de/tools';
+const alternates = [
+  { hreflang: 'en', href: 'https://www.namore.app/tools' },
+  { hreflang: 'de', href: 'https://www.namore.app/de/tools' },
+  { hreflang: 'x-default', href: 'https://www.namore.app/tools' },
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Start', item: 'https://www.namore.app/de/' },
+        { '@type': 'ListItem', position: 2, name: 'Kostenlose Babynamen-Werkzeuge', item: canonical },
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      name: 'Kostenlose Babynamen-Werkzeuge',
+      itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.label, url: 'https://www.namore.app' + t.href })),
+    },
+  ],
+};
+---
+<BaseLayout
+  title="Kostenlose Babynamen-Werkzeuge für Paare | Namore"
+  description="Sechs kostenlose Werkzeuge: Namensliste zu zweit ranken, Namensstil finden, Vor- und Nachname prüfen, Geschwisternamen, Generator für Paare, internationale Namen."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+  lang="de"
+>
+  <article class="post">
+    <header class="post-head">
+      <h1>Kostenlose Babynamen-Werkzeuge</h1>
+      <p class="post-standfirst">Jedes beantwortet eine Frage, die sich Paare bei der Namenssuche stellen. Alles läuft im Browser, ohne Konto, und nichts, was ihr eingebt, wird gespeichert.</p>
+    </header>
+    <ToolsHub lang="de" />
+    <p><a href="/tools">In English</a></p>
+  </article>
+</BaseLayout>

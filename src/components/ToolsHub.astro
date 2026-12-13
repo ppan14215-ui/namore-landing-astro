@@ -1,0 +1,97 @@
+---
+/**
+ * ToolsHub: /tools and /de/tools. Every free tool as a For You photo card
+ * (child-free "n" photos only, fixed per slot so the page is static), then
+ * the guides as quiet rows. Built 13 Dec 2026, unslop bar from v1.
+ */
+import photos from '../data/fyp-photos.json';
+import { TOOLS_EN, TOOLS_DE, GUIDES_EN, GUIDES_DE } from '../data/tools';
+
+export interface Props { lang: 'en' | 'de' }
+const { lang } = Astro.props;
+const tools = lang === 'de' ? TOOLS_DE : TOOLS_EN;
+const guides = lang === 'de' ? GUIDES_DE : GUIDES_EN;
+const pool = (photos as { base: string; images: { id: string; g: string }[] }).images.filter((p) => p.g === 'n');
+const photo = (i: number) => `${(photos as { base: string }).base}/${pool[(i * 7 + 3) % pool.length].id}`;
+const t = lang === 'de'
+  ? { tools: 'Werkzeuge', guides: 'Ratgeber', open: 'Öffnen' }
+  : { tools: 'Tools', guides: 'Guides', open: 'Open' };
+---
+<section class="hub" aria-label={t.tools} lang={lang}>
+  <ul class="hub-grid">
+    {tools.map((tool, i) => (
+      <li class={i === 0 ? 'hub-card hub-lead' : 'hub-card'}>
+        <a href={tool.href}>
+          <img src={photo(i)} alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+          <span class="hub-shade" aria-hidden="true"></span>
+          <span class="hub-text">
+            <span class="hub-name">{tool.label}</span>
+            <span class="hub-blurb">{tool.blurb}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h2 class="hub-head">{t.guides}</h2>
+  <ul class="hub-guides">
+    {guides.map((g) => (
+      <li>
+        <a href={g.href}>
+          <span class="hub-g-name">{g.label}</span>
+          <span class="hub-g-blurb">{g.blurb}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style is:global>
+  .hub { --hub-ease: cubic-bezier(0.22, 1, 0.36, 1); margin: 8px 0 40px; }
+  .hub ul { list-style: none; padding: 0; margin: 0; }
+  .hub li { margin: 0; padding: 0; }
+  .hub li::before { content: none; }
+  .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .post .hub-card a:not(.btn) {
+    position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden;
+    background: var(--night); color: var(--paper); text-decoration: none; border-bottom: 0;
+    box-shadow: 0 1px 2px rgba(42, 38, 34, .12), 0 10px 24px -14px rgba(42, 38, 34, .45);
+    transition: transform .35s var(--hub-ease), box-shadow .35s var(--hub-ease);
+  }
+  .hub-lead { grid-column: 1 / -1; }
+  /* odd card count: the last card spans the row instead of sitting alone */
+  .hub-card:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .post .hub-card:last-child:nth-child(even) a:not(.btn) { aspect-ratio: 16 / 9; }
+  .post .hub-lead a:not(.btn) { aspect-ratio: 16 / 10; }
+  .hub-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hub-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(20, 17, 14, .82) 0%, rgba(20, 17, 14, .35) 45%, rgba(20, 17, 14, 0) 70%); }
+  .hub-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px; display: grid; gap: 4px; }
+  .hub-name { font-family: var(--serif, Georgia, serif); font-size: 20px; line-height: 1.15; color: var(--paper); hyphens: auto; overflow-wrap: anywhere; }
+  @media (max-width: 400px) { .hub-card:not(.hub-lead) .hub-name { font-size: 18px; } }
+  .hub-lead .hub-name { font-size: 30px; }
+  .hub-blurb { font-size: 13px; line-height: 1.35; color: rgba(251, 247, 240, .82); }
+  .hub-lead .hub-blurb { font-size: 15px; max-width: 32ch; }
+  .post .hub-card a:not(.btn):hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(42, 38, 34, .12), 0 16px 32px -16px rgba(42, 38, 34, .5); }
+  .hub-card a:focus-visible, .hub-guides a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .post .hub-head { margin-top: 40px; }
+  .hub-guides { border-top: 1px solid var(--line); }
+  .post .hub-guides a:not(.btn) {
+    display: grid; gap: 2px; padding: 14px 0; min-height: 44px; border-bottom: 1px solid var(--line);
+    color: var(--ink); text-decoration: none; transition: padding-left .3s var(--hub-ease);
+  }
+  .post .hub-guides a:not(.btn):hover { padding-left: 6px; color: var(--ink); }
+  .hub-g-name { font-family: var(--serif); font-size: 19px; color: var(--ink); }
+  .hub-g-blurb { font-size: 14px; color: var(--ink-2); }
+  @media (min-width: 760px) {
+    .hub-grid { grid-template-columns: repeat(3, 1fr); }
+    .hub-card:last-child:nth-child(even) { grid-column: auto; }
+    .post .hub-card:last-child:nth-child(even) a:not(.btn) { aspect-ratio: 4 / 5; }
+    .hub-lead { grid-column: span 2; grid-row: span 2; }
+    .post .hub-lead a:not(.btn) { aspect-ratio: auto; height: 100%; min-height: 420px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hub-card a, .hub-guides a { transition: none; }
+    .hub-card a:hover { transform: none; }
+    .hub-guides a:hover { padding-left: 0; }
+  }
+</style>
