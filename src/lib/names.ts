@@ -122,6 +122,10 @@ const NAME_COLUMNS = [
   'syllable_count',
   'phonetic_key',
   'country_count',
+  // Free tools (2026-12-13): real popularity = national top-100 ranks.
+  // popularity_rank is empty for every row, so country_count alone made
+  // Rosalyn look as common as Emma. Small JSON, ~0.5MB per build.
+  'country_ranks',
 ].join(',');
 
 function shouldUseMock(): boolean {

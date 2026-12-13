@@ -233,7 +233,7 @@ const uid = `sf-${lang}`;
 <script>
   import { loadNames, photoFor, nameUrl, track, buzz, reduceMotion } from '@/lib/tool-client';
   import type { Catalog, G, LiteName } from '@/lib/tool-client';
-  import { isVariant, clashesEnding, sameInitial, originRoots, popBand, fit, tasteOf, jitter, lookup, rootLabel, TAG_DE, joinNames } from '@/lib/name-match';
+  import { isVariant, clashesEnding, sameInitial, originRoots, popBand, localBoost, fit, tasteOf, jitter, lookup, rootLabel, TAG_DE, joinNames } from '@/lib/name-match';
   import { attachTypeahead } from '@/lib/typeahead';
 
   type S = Record<string, string> & { lang: 'en' | 'de'; exampleNames: string[] };
@@ -309,7 +309,7 @@ const uid = `sf-${lang}`;
       if (!cat || !sibs.length) { sugs = []; return; }
       const known = sibs.map((n) => lookup(cat!, n)).filter((x): x is LiteName => !!x);
       const taste = tasteOf(known);
-      const bands = known.map((k) => popBand(k.pop));
+      const bands = known.map((k) => popBand(k));
       const sylList = known.map((k) => k.syl).filter(Boolean);
       const rnd = jitter(seed * 2654435761);
       const out: { n: LiteName; score: number }[] = [];
@@ -320,9 +320,9 @@ const uid = `sf-${lang}`;
         let score = known.length ? fit(n, taste).score : 0.3 + 0.1 * (2 - Math.abs((n.syl || 2) - 2));
         // Popularity close to the siblings'; never far off in either direction.
         if (bands.length) {
-          const d = Math.min(...bands.map((b) => Math.abs(b - popBand(n.pop))));
+          const d = Math.min(...bands.map((b) => Math.abs(b - popBand(n))));
           score -= d * 0.16;
-        } else score += popBand(n.pop) * 0.05;
+        } else score += popBand(n) * 0.05;
         // Syllables: a contrast is fine, a jump of three or more is not.
         if (sylList.length && n.syl) {
           const far = Math.min(...sylList.map((x) => Math.abs(x - n.syl)));
@@ -330,6 +330,7 @@ const uid = `sf-${lang}`;
           if (sylList.every((x) => x === n.syl) && sylList.length >= 2) score -= 0.03;
         }
         if (n.g === 'u' && gender !== 'any') score -= 0.04;
+        score += localBoost(n, lang);
         out.push({ n, score: score + rnd() * 0.05 });
       }
       out.sort((a, b) => b.score - a.score);

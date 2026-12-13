@@ -12,23 +12,34 @@
 import photos from '@/data/fyp-photos.json';
 
 export type G = 'f' | 'm' | 'u';
-export interface LiteName { name: string; g: G; origin: string | null; tags: string[]; syl: number; pop: number; cc: string[]; key: string }
+/**
+ * pop  = country_count * 1000 (how many countries the name appears in).
+ * rk   = national top-100 places, e.g. { DE: 4, AT: 1 }.
+ * fame = how well known the name really is: sum of (101 - place) over
+ *        every national top-100 it is in, plus a little for spread.
+ */
+export interface LiteName { name: string; g: G; origin: string | null; tags: string[]; syl: number; pop: number; cc: string[]; rk: Record<string, number>; fame: number; key: string }
 export interface Catalog { names: LiteName[]; byKey: Map<string, LiteName>; tags: string[]; origins: string[] }
 
 let catalog: Promise<Catalog> | null = null;
 export function loadNames(): Promise<Catalog> {
   catalog ??= fetch('/data/names-lite.json')
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-    .then((d: { tags: string[]; origins: string[]; rows: [string, G, number, number[], number, number, string][] }) => {
-      const names = d.rows.map(([name, g, o, t, syl, pop, cc]) => ({
+    .then((d: { tags: string[]; origins: string[]; rows: [string, G, number, number[], number, number, string, string?][] }) => {
+      const names = d.rows.map(([name, g, o, t, syl, pop, cc, rks]) => {
+        const rk: Record<string, number> = {};
+        for (const m of (rks ?? '').matchAll(/([A-Z]{2})(\d+)/g)) rk[m[1]] = +m[2];
+        const fame = Object.values(rk).reduce((a, r) => a + Math.max(0, 101 - r), 0) + Math.floor(pop / 1000);
+        return {
         name, g, origin: o >= 0 ? d.origins[o] : null, tags: t.map((i) => d.tags[i]), syl, pop,
-        cc: cc ? cc.split(' ') : [], key: name.trim().toLocaleLowerCase(),
-      }));
+        cc: cc ? cc.split(' ') : [], rk, fame, key: name.trim().toLocaleLowerCase(),
+        };
+      });
       const byKey = new Map<string, LiteName>();
       for (const n of names) {
         const prev = byKey.get(n.key);
         // A name listed under both genders counts as unisex for photos.
-        byKey.set(n.key, prev && prev.g !== n.g ? { ...prev, g: 'u' } : prev ?? n);
+        byKey.set(n.key, prev && prev.g !== n.g ? { ...prev, g: 'u', fame: Math.max(prev.fame, n.fame), rk: { ...n.rk, ...prev.rk } } : prev ?? n);
       }
       return { names, byKey, tags: d.tags, origins: d.origins };
     })

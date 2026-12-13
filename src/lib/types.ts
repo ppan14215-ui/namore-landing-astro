@@ -62,6 +62,8 @@ export interface NameRow {
   pronunciation_text: string | null;
   source_status: SourceStatus | null;
   country_count: number | null;
+  /** National top-100 places, e.g. {"DE":4,"AT":1}. */
+  country_ranks?: Record<string, number> | null;
   syllable_count: number | null;
   name_length: NameLength | null;
   phonetic_key: string | null;

@@ -162,6 +162,8 @@ const T = {
 // German words for style tags we know. Unknown tags still count for scoring
 // but are only shown on the German page when there is a German word.
 const DE_TAGS: Record<string, string> = {
+  // live tag vocabulary (13 Dec 2026): 38 added
+  resonant: 'klangvoll', soulful: 'seelenvoll', rhythmic: 'rhythmisch', rooted: 'verwurzelt', deep: 'tiefgründig', passionate: 'leidenschaftlich', practical: 'praktisch', tradition: 'traditionell', musical: 'musikalisch', surname: 'Nachnamen-Stil', 'surname name': 'Nachnamen-Stil', 'surname-name': 'Nachnamen-Stil', 'surname-style': 'Nachnamen-Stil', distinguished: 'vornehm', luminous: 'leuchtend', minimal: 'schlicht', wholesome: 'herzlich', dignified: 'würdevoll', 'nature-inspired': 'naturverbunden', spirited: 'temperamentvoll', invented: 'neu erfunden', breezy: 'luftig', confident: 'selbstbewusst', casual: 'locker', medieval: 'mittelalterlich', contemporary: 'zeitgemäß', heritage: 'traditionsreich', natural: 'natürlich', nostalgic: 'nostalgisch', springlike: 'frühlingshaft', devout: 'fromm', 'virtue name': 'Tugendname', 'word name': 'Wortname', classical: 'klassisch', 'vintage-inspired': 'nostalgisch', ethereal: 'ätherisch', balanced: 'ausgewogen', fiery: 'feurig',
   classic: 'klassisch', modern: 'modern', vintage: 'nostalgisch', nature: 'naturverbunden', strong: 'stark', soft: 'sanft',
   elegant: 'elegant', playful: 'verspielt', international: 'international', rare: 'selten', biblical: 'biblisch',
   literary: 'literarisch', regal: 'königlich', royal: 'königlich', short: 'kurz', melodic: 'melodisch', warm: 'warm',
@@ -401,7 +403,7 @@ const leaves = (size: number) => `<svg viewBox="0 0 64 64" width="${size}" heigh
       const uniq = [...cat.byKey.values()].filter((n) => n.tags.length > 0 && n.name.length > 1);
       // Familiarity: how widely a name is used, plus a nudge for names used
       // where the reader lives, so German readers see names they know.
-      const scored = uniq.map((n) => ({ ...n, fam: family(n.origin), fame: n.pop + (n.cc.some((c) => local.includes(c)) ? 6000 : 0), rare: 0 }));
+      const scored = uniq.map((n) => ({ ...n, fam: family(n.origin), fame: n.fame + (local.some((c) => n.rk[c]) ? 400 : n.cc.some((c) => local.includes(c)) ? 40 : 0), rare: 0 }));
       scored.sort((x, y) => y.fame - x.fame || x.name.localeCompare(y.name));
       recPool = scored.slice(0, 6000);
       recPool.forEach((n, i) => { n.rare = recPool.length > 1 ? i / (recPool.length - 1) : 0.5; });
