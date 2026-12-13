@@ -136,12 +136,17 @@ const utm = 'utm_source=tool&utm_medium=organic&utm_campaign=shortlist_ranker&ut
 const appStoreUrl = `https://apps.apple.com/${cc}app/id6766572995?${utm}`;
 const playUrl = `https://play.google.com/store/apps/details?id=com.julian.namore${lang === 'de' ? '&hl=de&gl=DE' : ''}&${utm}`;
 
-// Same For You photo pool as the name-page deck; only pictures without a
-// visible child (g = n), because we don't know the gender of a typed name.
+// Same For You photo pool as the name-page deck. Girls' names get girl or
+// child-free photos, boys' names boy or child-free photos; names we can't
+// look up get child-free photos only (Julian 13 Dec, same rule as the app).
 const photoBase = (photos as { base: string }).base;
-const photoIds = (photos as { images: { id: string; g: string; f: string }[] }).images
-  .filter((p) => p.g === 'n' && (p.f === 'emotional' || p.f === 'parents'))
-  .map((p) => p.id);
+const pool = (photos as { images: { id: string; g: string; f: string }[] }).images
+  .filter((p) => p.f === 'emotional' || p.f === 'parents' || p.f === 'maternity');
+const photoIds = {
+  n: pool.filter((p) => p.g === 'n').map((p) => p.id),
+  f: pool.filter((p) => p.g === 'f').map((p) => p.id),
+  m: pool.filter((p) => p.g === 'm').map((p) => p.id),
+};
 
 // Strings the client script needs. Functions are rebuilt client-side from templates.
 const clientStrings = {
@@ -303,7 +308,7 @@ const uid = `rk-${lang}`;
   type S = {
     lang: string; needMore: string; needMorePlural: string; tooMany: string; dup: string; remove: string;
     progress: string; agree: string; gap: string; noGap: string; rowLabel: string; live: string; handDone: string;
-    start: string; p1: string; p2: string; example: string[]; photoBase: string; photos: string[];
+    start: string; p1: string; p2: string; example: string[]; photoBase: string; photos: { n: string[]; f: string[]; m: string[] };
   };
 
   const MIN = 3, MAX = 12;
@@ -333,16 +338,27 @@ const uid = `rk-${lang}`;
       if (window.scrollY > top) window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
     };
 
+    // Gender per name from the catalogue, loaded once, lazily.
+    let genders: Promise<{ f: Set<string>; m: Set<string> }> | null = null;
+    const loadGenders = () => (genders ??= fetch('/data/name-genders.json')
+      .then((r) => (r.ok ? r.json() : { f: '', m: '' }))
+      .then((d: { f: string; m: string }) => ({ f: new Set(d.f.split('|')), m: new Set(d.m.split('|')) }))
+      .catch(() => ({ f: new Set<string>(), m: new Set<string>() })));
+
     // One photo per name, stable, never the same photo twice in one list.
+    // Girls' names: girl or child-free photos; boys' names: boy or child-free;
+    // unknown or unisex: child-free only, so a photo never shows the wrong gender.
     const photoMap = new Map<string, string>();
-    const assignPhotos = (list: string[]) => {
+    const assignPhotos = (list: string[], g: { f: Set<string>; m: Set<string> }) => {
       photoMap.clear();
-      const used = new Set<number>();
+      const used = new Set<string>();
       for (const nm of list) {
-        let i = fnv(nm) % s.photos.length;
-        for (let t = 0; t < s.photos.length && used.has(i); t++) i = (i + 1) % s.photos.length;
-        used.add(i);
-        photoMap.set(nm, `${s.photoBase}/${s.photos[i]}`);
+        const k = nm.trim().toLocaleLowerCase();
+        const ids = g.f.has(k) ? [...s.photos.f, ...s.photos.n] : g.m.has(k) ? [...s.photos.m, ...s.photos.n] : s.photos.n;
+        let i = fnv(nm) % ids.length;
+        for (let t = 0; t < ids.length && used.has(ids[i]); t++) i = (i + 1) % ids.length;
+        used.add(ids[i]);
+        photoMap.set(nm, `${s.photoBase}/${ids[i]}`);
       }
     };
 
@@ -397,7 +413,7 @@ const uid = `rk-${lang}`;
       const sur = tidy(surnameEl.value || '');
       root.querySelectorAll<HTMLElement>('.rk-tile-sur').forEach((el) => { el.textContent = sur; });
     });
-    q('[data-example]').addEventListener('click', () => { names = s.example.slice(); msg.textContent = ''; renderChips(); track('tool_example_used', { lang: s.lang }); });
+    q('[data-example]').addEventListener('click', () => { loadGenders(); names = s.example.slice(); msg.textContent = ''; renderChips(); track('tool_example_used', { lang: s.lang }); });
     renderChips();
 
     // ---------- duel engine (binary insertion, as a generator) ----------
@@ -546,10 +562,15 @@ const uid = `rk-${lang}`;
       } else renderResult();
     };
 
-    q('[data-start]').addEventListener('click', () => {
-      if (names.length < MIN) return;
+    input.addEventListener('focus', () => { loadGenders(); }, { once: true });
+    q('[data-start]').addEventListener('click', async () => {
+      if (names.length < MIN || startBtn.dataset.busy) return;
+      startBtn.dataset.busy = '1';
       surname = tidy(surnameEl.value || '');
-      assignPhotos(names);
+      // Wait for the gender list at most ~1.2 s; without it, child-free photos only.
+      const g = await Promise.race([loadGenders(), new Promise<{ f: Set<string>; m: Set<string> }>((r) => setTimeout(() => r({ f: new Set(), m: new Set() }), 1200))]);
+      delete startBtn.dataset.busy;
+      assignPhotos(names, g);
       // Warm the photos so the first duel doesn't flash empty cards.
       names.forEach((n) => { const im = new Image(); im.src = photoMap.get(n)!; });
       track('tool_started', { lang: s.lang, n_names: names.length, surname_given: !!surname });
