@@ -115,6 +115,13 @@ const NAME_COLUMNS = [
   'meaning_short_de',
   'origin_de',
   'name_length',
+  // Similar names on /names/* (2026-12-13): "Sounds like" needs syllables,
+  // "Other spellings" needs the phonetic key, and country_count ranks the
+  // candidates by how widely they are used (otherwise ties sort A-Z, which
+  // put rare names like Ajdin first). Three short columns, well under 1MB.
+  'syllable_count',
+  'phonetic_key',
+  'country_count',
 ].join(',');
 
 function shouldUseMock(): boolean {
@@ -392,11 +399,18 @@ interface SimilarIndex {
 
 let similarIndex: SimilarIndex | null = null;
 
+// Fallback when syllable_count is empty: count vowel groups, ignoring a
+// silent final "e" (Grace, Rose). Good enough to bucket names by length.
+function estimateSyllables(lower: string): number | null {
+  const groups = lower.replace(/[^a-z]/g, '').replace(/([^aeiouy])e$/, '$1').match(/[aeiouy]+/g);
+  return groups ? groups.length : null;
+}
+
 function featOf(r: NameRow): Feat {
   const lower = r.name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const tags = new Set([...splitTags(r.style_tags), ...splitTags(r.vibe_tags)]);
   const pop = (r.country_count ?? 0) * 1000 + (r.popularity_rank ? Math.max(0, 1000 - Math.min(r.popularity_rank, 1000)) : 0);
-  return { row: r, lower, end2: lower.slice(-2), first: lower[0] ?? '', syl: r.syllable_count ?? null, tags, pop };
+  return { row: r, lower, end2: lower.slice(-2), first: lower[0] ?? '', syl: r.syllable_count ?? estimateSyllables(lower), tags, pop };
 }
 
 const push = <K, V>(m: Map<K, V[]>, k: K, v: V) => {
