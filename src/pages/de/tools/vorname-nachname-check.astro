@@ -1,0 +1,146 @@
+---
+/**
+ * /de/tools/vorname-nachname-check: passt der Vorname zum Nachnamen? (DE)
+ * Gleiches Werkzeug wie /tools/first-and-last-name-checker, auf Deutsch
+ * geschrieben. Zielt auf "passt der Vorname zum Nachnamen", "Vorname passend
+ * zum Nachnamen", "Vorname Nachname Kombination Test" (KEYWORD_MAP.csv).
+ * Ratgeber dazu: /de/blog/babyname-passend-zum-nachnamen.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SurnameFit from '../../../components/SurnameFit.astro';
+
+const B = 'https://www.namore.app';
+const canonical = `${B}/de/tools/vorname-nachname-check`;
+const alternates = [
+  { hreflang: 'en', href: `${B}/tools/first-and-last-name-checker` },
+  { hreflang: 'de', href: canonical },
+  { hreflang: 'x-default', href: `${B}/tools/first-and-last-name-checker` },
+];
+
+const faqs = [
+  {
+    q: 'Woran merke ich, ob ein Vorname zum Nachnamen passt?',
+    a: 'Sprecht den ganzen Namen ein paar Mal laut und achtet auf fünf Dinge: unterschiedliche Silbenzahl, ein sauberer Übergang zwischen den Namen, Endungen, die sich nicht reimen, eine Länge, die sich gut sagen lässt, und Initialen, die kein Wort ergeben. Dieses Werkzeug prüft alle fünf, während ihr tippt.',
+  },
+  {
+    q: 'Braucht ein kurzer Nachname einen langen Vornamen?',
+    a: 'Meist klingt ein Kontrast runder: Zu einem einsilbigen Nachnamen wie Schmidt oder Klein passt ein zwei- oder dreisilbiger Vorname, zu einem langen Nachnamen ein kurzer. Gleich lange Namen gehen auch, wenn die Betonung verschieden liegt.',
+  },
+  {
+    q: 'Was heißt es, wenn Namen ineinander verschwimmen?',
+    a: 'Der Vorname endet auf dem Laut, mit dem der Nachname beginnt, oder zwei Vokale treffen aufeinander. Bei Max Schmidt stoßen zwei Zischlaute zusammen, bei Ben Neumann verschluckt man ein n. Falsch ist das nicht, aber der Name wird öfter falsch verstanden.',
+  },
+  {
+    q: 'Zählt der Zweitname mit?',
+    a: 'Ja. Schreibt ihn nach einem Leerzeichen dazu. Er verändert den Rhythmus und die Initialen, und ein längerer Zweitname kann zwei kurze Namen wie Tom Klein abfedern.',
+  },
+  {
+    q: 'Wird unser Nachname gespeichert?',
+    a: 'Nein. Alles wird in eurem Browser berechnet und ist weg, sobald ihr die Seite schließt. Wir zählen nur, dass das Werkzeug benutzt wurde und wie viele Namen ihr verglichen habt, nie die Namen selbst.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${B}/de/` },
+        { '@type': 'ListItem', position: 2, name: 'Vorname und Nachname prüfen', item: canonical },
+      ],
+    },
+    {
+      '@type': 'WebApplication',
+      name: 'Vorname und Nachname prüfen',
+      url: canonical,
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Alle (Webbrowser)',
+      inLanguage: 'de-DE',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      description: 'Nachnamen und Wunsch-Vornamen eingeben: Das Werkzeug zeigt Rhythmus, Übergang, Reim, Länge und Initialen jedes ganzen Namens und schlägt Vornamen vor, die gut passen.',
+      publisher: { '@type': 'Organization', name: 'Namore', url: `${B}/` },
+    },
+    {
+      '@type': 'FAQPage',
+      inLanguage: 'de-DE',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang="de"
+  title="Vorname und Nachname: passt das zusammen? | Namore"
+  description="Passt der Vorname zu eurem Nachnamen? Rhythmus, Übergang, Reim, Länge und Initialen live prüfen, passende Vornamen finden. Kostenlos, nichts gespeichert."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post" lang="de">
+    <header class="post-head">
+      <p class="post-kicker">Kostenloses Werkzeug · nichts wird gespeichert</p>
+      <h1>Vorname und Nachname: passt das zusammen?</h1>
+      <p class="post-standfirst">
+        Ein Vorname passt meist gut zum Nachnamen, wenn beide eine andere Silbenzahl haben, der
+        Vorname nicht auf dem Laut endet, mit dem der Nachname beginnt, sich die Endungen nicht
+        reimen und die Initialen kein Wort ergeben. Tragt euren Nachnamen und eure Favoriten ein und
+        seht alles auf einen Blick.
+      </p>
+    </header>
+
+    <SurnameFit lang="de" />
+
+    <h2>Nach diesen Regeln wird geprüft</h2>
+    <p>
+      Das ist keine Wissenschaft, und kein Werkzeug hört, wie eure Familie den Namen ausspricht. Es
+      sind die üblichen Regeln, auf die man beim lauten Sprechen achtet. Wir haben sie
+      aufgeschrieben, damit ihr seht, warum eine Karte sagt, was sie sagt.
+    </p>
+    <ul>
+      <li><strong>Rhythmus.</strong> Jede Silbe ist ein Schlag im Streifen. Unterschiedliche Längen wie 3 + 1 bei Emilia Schmidt klingen meist rund. Zwei einzelne Silben wie bei Tom Klein wirken schnell abgehackt, ein längerer Zweitname hilft.</li>
+      <li><strong>Übergang.</strong> Endet der Vorname auf dem Laut, mit dem der Nachname beginnt (Ben Neumann), oder trifft Vokal auf Vokal (Anna Abel), verschwimmen die Namen. Zwei Zischlaute wie bei Max Schmidt brauchen einen Moment. Im Streifen seht ihr das als Bogen.</li>
+      <li><strong>Gleicher Anfangslaut.</strong> Eine Alliteration wie Mila Müller ist neutral. Manche lieben den Klang, anderen ist es zu viel, deshalb zählt sie nie gegen einen Namen.</li>
+      <li><strong>Endungen.</strong> Namen mit gleicher Endung wie Peter Becker hallen nach.</li>
+      <li><strong>Länge.</strong> Ab sieben Silben oder mehr als 23 Buchstaben wird es lang, beim Rufen und auf jedem Formular.</li>
+      <li><strong>Initialen.</strong> Die Anfangsbuchstaben von Vor-, Zweit- und Nachname werden mit einer kurzen Liste von Wörtern verglichen, die ihr nicht auf dem Schulranzen haben wollt.</li>
+      <li><strong>Verbreitung.</strong> Ist der Vorname in vielen Ländern verbreitet, auch bei euch, steht das auf der Karte. Bekannt heißt leicht zu schreiben, aber vielleicht nicht der einzige in der Klasse.</li>
+    </ul>
+    <p>
+      Die Silbenzahl kommt für die über 18.500 Namen in unserem Katalog aus den gespeicherten Daten.
+      Euren Nachnamen und unbekannte Namen schätzen wir aus der Schreibweise. Klingt es anders, passt
+      es mit Plus und Minus an. Die Betonung steht nicht in den Daten, deshalb sind alle Silben
+      gleich groß.
+    </p>
+
+    <h2>So entstehen die Vorschläge</h2>
+    <p>
+      Unter den Karten seht ihr Namen aus dem Katalog, die mit eurem Nachnamen jede Prüfung
+      bestehen: andere Silbenzahl, saubere Trennung, kein Reim, kein gleicher Anfangslaut, keine
+      heiklen Initialen, in Deutschland und mindestens sechs Ländern verbreitet. Jeder Vorschlag
+      führt zur Namensseite mit Bedeutung und Herkunft.
+    </p>
+    <p>
+      Mehr Beispiele und Hintergründe gibt es im Ratgeber
+      <a href="/de/blog/babyname-passend-zum-nachnamen">Babyname passend zum Nachnamen</a>. Habt ihr
+      schon eine Liste, könnt ihr sie <a href="/de/tools/babynamen-ranking">zu zweit ranken</a>. Und
+      wenn ihr euren Stil noch sucht, hilft der <a href="/de/tools/babynamen-stil-test">Babynamen-Stiltest</a>.
+    </p>
+
+    <h2>Häufige Fragen</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <nav class="post-foot" aria-label="Mehr von Namore">
+      <p><a href="/de/blog/babyname-passend-zum-nachnamen">Babyname passend zum Nachnamen</a> · <a href="/de/tools/babynamen-ranking">Namensliste zu zweit ranken</a> · <a href="/de/tools/babynamen-stil-test">Babynamen-Stiltest</a> · <a href="/de/vornamen">Vornamen-Listen</a> · <a href="/tools/first-and-last-name-checker" lang="en">In English</a></p>
+    </nav>
+  </article>
+</BaseLayout>

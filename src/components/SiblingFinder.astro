@@ -1,0 +1,752 @@
+---
+/**
+ * SiblingFinder: "which name goes with our older children?" (EN + DE).
+ *
+ * Built 2026-12-13 (SEO/GEO mandate, cluster C sibling in
+ * docs/growth/KEYWORD_MAP.csv). SERPs for "sibling names that go together" /
+ * "Geschwisternamen die zusammenpassen" are static lists; this answers with
+ * the family's actual names.
+ *
+ * How it works (all in the browser, nothing leaves the device):
+ *   1. Type the older siblings (1 to 4). Each one appears at once as a card in
+ *      the family row; catalogue names get a gender-matched For You photo.
+ *   2. Pick girl, boy or either. Suggestions start right away and update with
+ *      every change.
+ *   3. Browse: the suggested name slots into the family row beside the
+ *      siblings (the moment), with one line on why it fits, built from real
+ *      catalogue data (shared origin root, shared style tag, syllables).
+ *   Rules: different first letter from every sibling, no rhyme or same
+ *   ending, never the same name or a spelling variant, similar popularity
+ *   band, sensible syllable contrast (src/lib/name-match.ts).
+ *   Favourites live in localStorage on this device only.
+ *
+ * Analytics: tool_started / tool_step / tool_completed with counts only
+ * (tool: sibling_finder). NEVER names, picks or favourites.
+ */
+export interface Props {
+  lang: 'en' | 'de';
+}
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    title: 'Older siblings',
+    hint: 'Add the names of the children you already have, up to four. Press Enter after each.',
+    inputLabel: 'Add a sibling',
+    placeholder: 'e.g. Emma',
+    add: 'Add',
+    genderLabel: 'The new baby is',
+    girl: 'A girl',
+    boy: 'A boy',
+    either: 'Either',
+    example: 'Try with Emma and Paul',
+    exampleNames: ['Emma', 'Paul'],
+    rowLabel: 'Your family row',
+    emptySib: 'Older sibling',
+    newBaby: 'New baby',
+    waiting: 'Add a sibling to see names that fit',
+    prev: 'Previous name',
+    next: 'Next name',
+    keep: 'Keep',
+    kept: 'Kept',
+    keepLabel: 'Keep {name} as a favourite',
+    count: '{i} of {n}',
+    keys: 'Swipe the new card or use ← and →',
+    more: 'More names',
+    shuffle: 'Shuffle',
+    listLabel: 'More names that fit',
+    favs: 'Your favourites',
+    favsNote: 'Saved on this device only',
+    clearFavs: 'Clear',
+    about: 'Meaning and origin of {name}',
+    remove: 'Remove {name}',
+    max: 'Four siblings is the maximum here',
+    dup: 'Already in the row',
+    unknown: '{name} is not in our list yet, so only sound and letters are checked',
+    none: 'No names pass all the rules for this combination. Try Either',
+    and: 'and',
+    loadError: 'The name list did not load. Check your connection, then add a name again',
+    // reasons
+    rBoth: 'Also {root}, same {tag} feel as {sibs}',
+    rSplit: 'Also {root} like {rs}, {tag} like {ts}',
+    rRoot: 'Also {root}, like {sibs}',
+    rTag: 'Same {tag} feel as {sibs}',
+    rSyl1: 'One syllable, a crisp contrast to {sibs}',
+    rSyl: '{n} syllables, different start and ending from {sibs}',
+    ctaTitle: 'Found one you both like?',
+    ctaText: 'In Namore you each swipe on your own phone through 18,500+ names. Your likes stay hidden and only names you both picked become matches, then a final round ranks them. Free to start, no account, no ads.',
+    ios: 'Get it for iPhone',
+    android: 'Get it for Android',
+    live: 'Suggested: {name}. {reason}',
+  },
+  de: {
+    title: 'Ältere Geschwister',
+    hint: 'Tragt die Namen eurer Kinder ein, bis zu vier. Nach jedem Namen Enter.',
+    inputLabel: 'Geschwisterkind hinzufügen',
+    placeholder: 'z. B. Emma',
+    add: 'Hinzufügen',
+    genderLabel: 'Das neue Baby wird',
+    girl: 'Ein Mädchen',
+    boy: 'Ein Junge',
+    either: 'Offen',
+    example: 'Mit Emma und Paul ausprobieren',
+    exampleNames: ['Emma', 'Paul'],
+    rowLabel: 'Eure Geschwisterreihe',
+    emptySib: 'Geschwisterkind',
+    newBaby: 'Neues Baby',
+    waiting: 'Tragt ein Geschwisterkind ein, dann seht ihr passende Namen',
+    prev: 'Vorheriger Name',
+    next: 'Nächster Name',
+    keep: 'Merken',
+    kept: 'Gemerkt',
+    keepLabel: '{name} als Favorit merken',
+    count: '{i} von {n}',
+    keys: 'Neue Karte wischen, oder ← und →',
+    more: 'Mehr Namen',
+    shuffle: 'Mischen',
+    listLabel: 'Weitere passende Namen',
+    favs: 'Eure Favoriten',
+    favsNote: 'Nur auf diesem Gerät gespeichert',
+    clearFavs: 'Leeren',
+    about: 'Bedeutung und Herkunft von {name}',
+    remove: '{name} entfernen',
+    max: 'Mehr als vier Geschwister gehen hier nicht',
+    dup: 'Steht schon in der Reihe',
+    unknown: '{name} kennen wir noch nicht, darum prüfen wir nur Klang und Buchstaben',
+    none: 'Kein Name erfüllt hier alle Regeln. Probiert es mit Offen',
+    and: 'und',
+    loadError: 'Die Namensliste hat nicht geladen. Prüft die Verbindung und tragt dann noch einmal einen Namen ein',
+    rBoth: 'Auch {root}, so {tag} wie {sibs}',
+    rSplit: 'Auch {root} wie {rs}, so {tag} wie {ts}',
+    rRoot: 'Auch {root}, wie {sibs}',
+    rTag: 'So {tag} wie {sibs}',
+    rSyl1: 'Eine Silbe, ein klarer Kontrast zu {sibs}',
+    rSyl: '{n} Silben, anderer Anfang und anderes Ende als {sibs}',
+    ctaTitle: 'Einen Namen gefunden, der euch beiden gefällt?',
+    ctaText: 'In Namore wischt jeder auf dem eigenen Handy durch über 18.500 Namen. Eure Likes bleiben verdeckt, nur Namen, die ihr beide gewählt habt, werden zum Treffer, und eine Endrunde bringt sie in eine Reihenfolge. Kostenlos starten, ohne Konto, ohne Werbung.',
+    ios: 'Für iPhone laden',
+    android: 'Für Android laden',
+    live: 'Vorschlag: {name}. {reason}',
+  },
+}[lang];
+
+const cc = lang === 'de' ? 'de/' : '';
+const utm = 'utm_source=tool&utm_medium=organic&utm_campaign=sibling_finder&utm_content=' + lang;
+const appStoreUrl = `https://apps.apple.com/${cc}app/id6766572995?${utm}`;
+const playUrl = `https://play.google.com/store/apps/details?id=com.julian.namore${lang === 'de' ? '&hl=de&gl=DE' : ''}&${utm}`;
+
+const LEAF_L = 'M32 58C15 53 8 37 12 16C25 21 34 30 37 43C38 50 35 55 32 58Z';
+const LEAF_R = 'M32 58C49 53 56 37 52 16C39 21 30 30 27 43C26 50 29 55 32 58Z';
+const uid = `sf-${lang}`;
+---
+
+<section class="sibf" data-strings={JSON.stringify({ ...T, lang })} aria-label={T.rowLabel}>
+  <svg width="0" height="0" class="sf-defs" aria-hidden="true" focusable="false">
+    <defs><clipPath id={`${uid}-clip`}><path d={LEAF_L} /></clipPath></defs>
+  </svg>
+
+  <div class="sf-setup">
+    <h2 class="sf-title">{T.title}</h2>
+    <p class="sf-hint">{T.hint}</p>
+    <form class="sf-add" data-add>
+      <div class="sf-combo">
+        <label class="sf-sr" for={`sf-input-${lang}`}>{T.inputLabel}</label>
+        <input id={`sf-input-${lang}`} class="sf-input" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder={T.placeholder} data-input />
+        <ul class="sf-ta" id={`sf-ta-${lang}`} data-ta hidden></ul>
+      </div>
+      <button class="sf-addbtn" type="submit" aria-label={T.add}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      </button>
+    </form>
+    <p class="sf-msg" data-msg role="status" aria-live="polite"></p>
+
+    <fieldset class="sf-seg">
+      <legend>{T.genderLabel}</legend>
+      <div class="sf-seg-opts">
+        {(['f', 'm', 'any'] as const).map((g) => (
+          <label class="sf-seg-opt">
+            <input type="radio" name={`sf-g-${lang}`} value={g} checked={g === 'any'} data-g />
+            <span>{g === 'f' ? T.girl : g === 'm' ? T.boy : T.either}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <button class="sf-quiet" type="button" data-example>{T.example}</button>
+  </div>
+
+  <!-- The moment: the family row, with the new name slotted in beside the siblings -->
+  <div class="sf-stage" data-stage>
+    <ol class="sf-row" data-row aria-label={T.rowLabel}></ol>
+    <p class="sf-reason" data-reason>{T.waiting}</p>
+    <div class="sf-controls" data-controls hidden>
+      <button class="sf-round" type="button" data-prev aria-label={T.prev}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+      </button>
+      <button class="sf-keep" type="button" data-keep aria-pressed="false">
+        <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true">
+          <path class="sf-keep-l" d={LEAF_L} />
+          <path class="sf-keep-r" d={LEAF_R} />
+          <path class="sf-keep-o" d={LEAF_R} clip-path={`url(#${uid}-clip)`} />
+        </svg>
+        <span data-keep-label>{T.keep}</span>
+      </button>
+      <button class="sf-round" type="button" data-next aria-label={T.next}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+      </button>
+    </div>
+    <p class="sf-meta" data-keys hidden><span class="sf-count" data-count></span><span class="sf-keys"> · {T.keys}</span></p>
+    <a class="sf-about" data-about hidden></a>
+    <p class="sf-sr" aria-live="polite" data-live></p>
+  </div>
+
+  <div class="sf-more" data-more hidden>
+    <p class="sf-label">{T.listLabel}</p>
+    <ul class="sf-chips" data-list></ul>
+    <div class="sf-more-btns">
+      <button class="btn btn-ghost" type="button" data-more-btn>{T.more}</button>
+      <button class="btn btn-ghost" type="button" data-shuffle>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M16 3h5v5" /><path d="M4 20 21 3" /><path d="M21 16v5h-5" /><path d="M15 15l6 6" /><path d="M4 4l5 5" /></svg>
+        {T.shuffle}
+      </button>
+    </div>
+  </div>
+
+  <div class="sf-favs" data-favs hidden>
+    <div class="sf-favs-head">
+      <p class="sf-label">{T.favs}</p>
+      <button class="sf-quiet" type="button" data-clear>{T.clearFavs}</button>
+    </div>
+    <ul class="sf-chips" data-fav-list></ul>
+    <p class="sf-note">{T.favsNote}</p>
+  </div>
+
+  <aside class="sf-cta" data-cta hidden>
+    <h3>{T.ctaTitle}</h3>
+    <p>{T.ctaText}</p>
+    <div class="sf-cta-btns">
+      <a class="btn btn-ink store-ios-btn" href={appStoreUrl} data-cta-location="tool_sibling_finder" data-cta-message="private_overlap">{T.ios}</a>
+      <a class="btn btn-ghost store-android-btn" href={playUrl} data-cta-location="tool_sibling_finder" data-cta-message="private_overlap">{T.android}</a>
+    </div>
+  </aside>
+</section>
+
+<script>
+  import { loadNames, photoFor, nameUrl, track, buzz, reduceMotion } from '@/lib/tool-client';
+  import type { Catalog, G, LiteName } from '@/lib/tool-client';
+  import { isVariant, clashesEnding, sameInitial, originRoots, popBand, fit, tasteOf, jitter, lookup, rootLabel, TAG_DE, joinNames } from '@/lib/name-match';
+  import { attachTypeahead } from '@/lib/typeahead';
+
+  type S = Record<string, string> & { lang: 'en' | 'de'; exampleNames: string[] };
+  const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+  const MAX = 4, PAGE = 8, POOL = 64;
+  const FAV_KEY = 'namore.siblingFinder.favs';
+  const TOOL = 'sibling_finder';
+
+  interface Sug { n: LiteName; reason: string; score: number }
+
+  function init(root: HTMLElement) {
+    const s: S = JSON.parse(root.dataset.strings || '{}');
+    const lang = s.lang;
+    const q = <E extends Element = HTMLElement>(sel: string) => root.querySelector(sel) as unknown as E;
+    const reduce = reduceMotion();
+
+    let cat: Catalog | null = null;
+    let ready = loadNames().then((c) => { cat = c; return c; }).catch(() => null);
+    // Without the catalogue nothing can be suggested: say so and retry on the next name.
+    const ensure = () => {
+      if (cat) return;
+      ready = loadNames().then((c) => { cat = c; return c; }).catch(() => null);
+      ready.then((c) => { if (c) update(); else msg.textContent = s.loadError; });
+    };
+
+    let sibs: string[] = [];
+    let gender: G | 'any' = 'any';
+    let sugs: Sug[] = [];
+    let idx = 0;
+    let page = 0;
+    let seed = 1;
+    let started = false, completed = false;
+    let favs: string[] = [];
+    try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || '[]').filter((x: unknown) => typeof x === 'string').slice(0, 24); } catch { favs = []; }
+
+    const input = q<HTMLInputElement>('[data-input]');
+    const msg = q('[data-msg]');
+    const row = q('[data-row]');
+    const reasonEl = q('[data-reason]');
+    const live = q('[data-live]');
+    const tidy = (v: string) => v.replace(/\s+/g, ' ').trim().replace(/^./, (c) => c.toLocaleUpperCase(lang));
+    const gOf = (name: string): G => (cat ? lookup(cat, name)?.g ?? 'u' : 'u');
+
+    // ---------- reasons from real data ----------
+    const tagLabel = (t: string) => (lang === 'de' ? TAG_DE[t] ?? null : t);
+    const rootText = (r: string) => {
+      const l = rootLabel(r, lang);
+      if (!l) return null;
+      return lang === 'de' && /isch$/.test(l) ? l.toLocaleLowerCase('de') : l;
+    };
+    function reasonFor(c: LiteName, known: LiteName[]): string {
+      const f = fit(c, tasteOf(known));
+      const cRoots = originRoots(c.origin);
+      const root = f.root && cRoots.includes(f.root) ? f.root : null;
+      const rootSibs = root ? known.filter((k) => originRoots(k.origin).includes(root)).map((k) => k.name) : [];
+      const tag = f.tags.find((t) => tagLabel(t));
+      const tagSibs = tag ? known.filter((k) => k.tags.includes(tag)).map((k) => k.name) : [];
+      const rt = root ? rootText(root) : null;
+      const tl = tag ? tagLabel(tag) : null;
+      const j = (l: string[]) => joinNames(l, s.and);
+      if (rt && tl && rootSibs.length && tagSibs.length) {
+        return rootSibs.join() === tagSibs.join()
+          ? fill(s.rBoth, { root: rt, tag: tl, sibs: j(tagSibs) })
+          : fill(s.rSplit, { root: rt, tag: tl, rs: j(rootSibs), ts: j(tagSibs) });
+      }
+      if (rt && rootSibs.length) return fill(s.rRoot, { root: rt, sibs: j(rootSibs) });
+      if (tl && tagSibs.length) return fill(s.rTag, { tag: tl, sibs: j(tagSibs) });
+      return c.syl === 1 ? fill(s.rSyl1, { sibs: j(sibs) }) : fill(s.rSyl, { n: c.syl || 2, sibs: j(sibs) });
+    }
+
+    // ---------- scoring ----------
+    function compute() {
+      if (!cat || !sibs.length) { sugs = []; return; }
+      const known = sibs.map((n) => lookup(cat!, n)).filter((x): x is LiteName => !!x);
+      const taste = tasteOf(known);
+      const bands = known.map((k) => popBand(k.pop));
+      const sylList = known.map((k) => k.syl).filter(Boolean);
+      const rnd = jitter(seed * 2654435761);
+      const out: { n: LiteName; score: number }[] = [];
+      for (const n of cat.byKey.values()) {
+        if (gender !== 'any' && n.g !== gender && n.g !== 'u') continue;
+        if (/[\s.]/.test(n.name) || n.name.length < 2) continue;
+        if (sibs.some((b) => isVariant(n.name, b) || sameInitial(n.name, b) || clashesEnding(n.name, b))) continue;
+        let score = known.length ? fit(n, taste).score : 0.3 + 0.1 * (2 - Math.abs((n.syl || 2) - 2));
+        // Popularity close to the siblings'; never far off in either direction.
+        if (bands.length) {
+          const d = Math.min(...bands.map((b) => Math.abs(b - popBand(n.pop))));
+          score -= d * 0.16;
+        } else score += popBand(n.pop) * 0.05;
+        // Syllables: a contrast is fine, a jump of three or more is not.
+        if (sylList.length && n.syl) {
+          const far = Math.min(...sylList.map((x) => Math.abs(x - n.syl)));
+          if (far >= 2) score -= 0.12;
+          if (sylList.every((x) => x === n.syl) && sylList.length >= 2) score -= 0.03;
+        }
+        if (n.g === 'u' && gender !== 'any') score -= 0.04;
+        out.push({ n, score: score + rnd() * 0.05 });
+      }
+      out.sort((a, b) => b.score - a.score);
+      // One spelling per name: Ally and Alli, Mily and Mylah are one suggestion.
+      const picked: { n: LiteName; score: number }[] = [];
+      for (const o of out) {
+        if (picked.length >= POOL) break;
+        if (!picked.some((p) => isVariant(p.n.name, o.n.name) || clashesEnding(p.n.name, o.n.name) && sameInitial(p.n.name, o.n.name))) picked.push(o);
+      }
+      sugs = picked.map((o) => ({ n: o.n, score: o.score, reason: reasonFor(o.n, known) }));
+    }
+
+    // ---------- rendering ----------
+    const card = (name: string, g: G, kind: 'sib' | 'new', used: Set<string>, i: number) => {
+      const li = document.createElement('li');
+      li.className = `sf-card sf-card-${kind}`;
+      li.style.setProperty('--i', String(i));
+      const ph = document.createElement('span'); ph.className = 'sf-ph';
+      const img = document.createElement('img');
+      img.alt = ''; img.decoding = 'async'; img.width = 720; img.height = 1280; img.src = photoFor(name, g, used); img.draggable = false;
+      const shade = document.createElement('span'); shade.className = 'sf-shade';
+      ph.append(img, shade);
+      const nm = document.createElement('span'); nm.className = 'sf-card-name'; nm.textContent = name;
+      nm.style.setProperty('--len', String(Math.max(name.length, 4)));
+      if (kind === 'new') { ph.append(nm); li.append(ph); }
+      else {
+        const x = document.createElement('button');
+        x.type = 'button'; x.className = 'sf-x'; x.setAttribute('aria-label', fill(s.remove, { name }));
+        x.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+        x.addEventListener('click', () => removeSib(name));
+        ph.append(x); li.append(ph, nm);
+      }
+      return li;
+    };
+    const placeholder = (kind: 'sib' | 'new') => {
+      const li = document.createElement('li');
+      li.className = `sf-card sf-card-${kind} is-empty`;
+      const ph = document.createElement('span'); ph.className = 'sf-ph';
+      if (kind === 'new') {
+        ph.innerHTML = `<svg class="sf-mark" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><path d="M32 58C15 53 8 37 12 16C25 21 34 30 37 43C38 50 35 55 32 58Z" fill="var(--terra)"/><path d="M32 58C49 53 56 37 52 16C39 21 30 30 27 43C26 50 29 55 32 58Z" fill="#E6D3BA"/></svg>`;
+        const lbl = document.createElement('span'); lbl.className = 'sf-card-name'; lbl.textContent = s.newBaby; ph.append(lbl);
+        li.append(ph);
+      } else {
+        const nm = document.createElement('span'); nm.className = 'sf-card-name'; nm.textContent = s.emptySib;
+        li.append(ph, nm);
+      }
+      return li;
+    };
+
+    let lastDir = 0;
+    let freshSib = '';
+    function renderRow() {
+      row.innerHTML = '';
+      row.style.setProperty('--n', String(Math.max(sibs.length, 1)));
+      const used = new Set<string>();
+      if (!sibs.length) row.append(placeholder('sib'));
+      sibs.forEach((n, i) => {
+        const el = card(n, gOf(n), 'sib', used, i);
+        if (n === freshSib && !reduce) el.classList.add('is-fresh');
+        row.append(el);
+      });
+      freshSib = '';
+      const cur = sugs[idx];
+      if (cur) {
+        const el = card(cur.n.name, cur.n.g, 'new', used, sibs.length);
+        if (!reduce) el.classList.add(lastDir < 0 ? 'in-left' : 'in-right');
+        el.setAttribute('aria-label', `${s.newBaby}: ${cur.n.name}`);
+        row.append(el);
+        attachSwipe(el);
+      } else row.append(placeholder('new'));
+      lastDir = 0;
+
+      const controls = q('[data-controls]');
+      const about = q<HTMLAnchorElement>('[data-about]');
+      controls.hidden = !cur; q('[data-keys]').hidden = !cur; about.hidden = !cur;
+      (q('[data-more]') as HTMLElement).hidden = !cur;
+      (q('[data-cta]') as HTMLElement).hidden = !cur;
+      if (cur) {
+        reasonEl.textContent = cur.reason;
+        reasonEl.classList.add('has-reason');
+        q('[data-count]').textContent = fill(s.count, { i: idx + 1, n: sugs.length });
+        about.href = nameUrl(cur.n.name, lang);
+        about.textContent = fill(s.about, { name: cur.n.name });
+        const kept = favs.includes(cur.n.name);
+        const keep = q('[data-keep]');
+        keep.setAttribute('aria-pressed', String(kept));
+        keep.setAttribute('aria-label', fill(s.keepLabel, { name: cur.n.name }));
+        q('[data-keep-label]').textContent = kept ? s.kept : s.keep;
+        live.textContent = fill(s.live, { name: cur.n.name, reason: cur.reason });
+      } else {
+        reasonEl.classList.remove('has-reason');
+        reasonEl.textContent = sibs.length && cat ? s.none : s.waiting;
+      }
+      renderList();
+    }
+
+    function renderList() {
+      const list = q('[data-list]');
+      list.innerHTML = '';
+      const start = page * PAGE;
+      sugs.slice(start, start + PAGE).forEach((sg, k) => {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'sf-chip' + (start + k === idx ? ' is-on' : '');
+        b.textContent = sg.n.name;
+        b.setAttribute('aria-pressed', String(start + k === idx));
+        b.addEventListener('click', () => { lastDir = start + k < idx ? -1 : 1; idx = start + k; buzz(6); renderRow(); });
+        li.append(b); list.append(li);
+      });
+    }
+
+    function renderFavs() {
+      const wrap = q('[data-favs]');
+      const list = q('[data-fav-list]');
+      list.innerHTML = '';
+      wrap.hidden = !favs.length;
+      favs.forEach((n) => {
+        const li = document.createElement('li');
+        const b = document.createElement('a');
+        b.className = 'sf-chip sf-fav'; b.textContent = n; b.href = nameUrl(n, lang);
+        li.append(b); list.append(li);
+      });
+    }
+
+    const step = (d: number) => {
+      if (!sugs.length) return;
+      lastDir = d;
+      idx = (idx + d + sugs.length) % sugs.length;
+      page = Math.floor(idx / PAGE);
+      buzz(6);
+      renderRow();
+    };
+
+    function attachSwipe(el: HTMLElement) {
+      const ph = el.querySelector('.sf-ph') as HTMLElement;
+      let x0 = 0, dx = 0, down = false;
+      ph.addEventListener('pointerdown', (e) => { down = true; x0 = e.clientX; dx = 0; try { ph.setPointerCapture(e.pointerId); } catch { /* ignore */ } });
+      ph.addEventListener('pointermove', (e) => {
+        if (!down) return;
+        dx = e.clientX - x0;
+        if (!reduce) ph.style.transform = `translateX(${dx * 0.5}px) rotate(${dx * 0.03}deg)`;
+      });
+      const end = () => {
+        if (!down) return;
+        down = false; ph.style.transform = '';
+        if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
+      };
+      ph.addEventListener('pointerup', end);
+      ph.addEventListener('pointercancel', () => { down = false; ph.style.transform = ''; });
+    }
+
+    // ---------- updates ----------
+    const update = (reset = true) => {
+      compute();
+      if (reset) { idx = 0; page = 0; }
+      renderRow();
+      if (sugs.length && !completed) {
+        completed = true;
+        const known = cat ? sibs.filter((n) => lookup(cat!, n)).length : 0;
+        track('tool_completed', { tool: TOOL, lang, n_siblings: sibs.length, n_known: known, gender, n_suggestions: sugs.length });
+      }
+    };
+
+    const addSib = (raw: string) => {
+      const v = tidy(raw);
+      if (!v) return;
+      if (sibs.length >= MAX) { msg.textContent = s.max; return; }
+      if (sibs.some((n) => n.toLocaleLowerCase() === v.toLocaleLowerCase())) { msg.textContent = s.dup; return; }
+      sibs.push(v); freshSib = v; buzz(8);
+      msg.textContent = cat && !lookup(cat, v) ? fill(s.unknown, { name: v }) : '';
+      if (!started) { started = true; track('tool_started', { tool: TOOL, lang }); }
+      else track('tool_step', { tool: TOOL, lang, step: 'sibling_added', n_siblings: sibs.length });
+      update();
+      ensure();
+    };
+    const removeSib = (name: string) => {
+      sibs = sibs.filter((n) => n !== name);
+      msg.textContent = '';
+      update();
+      input.focus();
+    };
+
+    const ta = attachTypeahead({
+      input, list: q('[data-ta]'), catalog: () => cat,
+      meta: (n) => (n.origin ? rootLabel(originRoots(n.origin)[0] ?? '', lang) ?? '' : ''),
+      exclude: (n) => sibs.some((b) => b.toLocaleLowerCase() === n.key),
+      onPick: (n) => { addSib(n.name); input.value = ''; input.focus(); },
+    });
+    q('[data-add]').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = input.value;
+      input.value = ''; ta.close();
+      if (!v.trim()) return;
+      v.split(/[,;\n]+/).forEach((p) => addSib(p));
+      input.focus();
+    });
+    root.querySelectorAll<HTMLInputElement>('[data-g]').forEach((r) => r.addEventListener('change', () => {
+      if (!r.checked) return;
+      gender = r.value as G | 'any';
+      buzz(6);
+      if (sibs.length) { track('tool_step', { tool: TOOL, lang, step: 'gender', gender }); update(); }
+    }));
+    q('[data-example]').addEventListener('click', async () => {
+      await ready;
+      sibs = []; msg.textContent = '';
+      s.exampleNames.forEach((n) => sibs.push(n));
+      if (!started) { started = true; track('tool_started', { tool: TOOL, lang, example: true }); }
+      update();
+    });
+    q('[data-prev]').addEventListener('click', () => step(-1));
+    q('[data-next]').addEventListener('click', () => step(1));
+    q('[data-stage]').addEventListener('keydown', (e) => {
+      if ((e.target as HTMLElement).tagName === 'INPUT') return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    });
+    q('[data-more-btn]').addEventListener('click', () => {
+      if (!sugs.length) return;
+      page = (page + 1) % Math.ceil(sugs.length / PAGE);
+      idx = page * PAGE; lastDir = 1;
+      track('tool_step', { tool: TOOL, lang, step: 'more', page });
+      renderRow();
+    });
+    q('[data-shuffle]').addEventListener('click', () => {
+      seed++; lastDir = 1;
+      track('tool_step', { tool: TOOL, lang, step: 'shuffle' });
+      update();
+    });
+    q('[data-keep]').addEventListener('click', () => {
+      const cur = sugs[idx];
+      if (!cur) return;
+      const n = cur.n.name;
+      favs = favs.includes(n) ? favs.filter((x) => x !== n) : [n, ...favs].slice(0, 24);
+      try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch { /* private mode */ }
+      buzz(favs.includes(n) ? 14 : 6);
+      const keep = q('[data-keep]');
+      keep.classList.remove('is-pop'); void keep.offsetWidth; if (favs.includes(n) && !reduce) keep.classList.add('is-pop');
+      if (favs.includes(n)) track('tool_step', { tool: TOOL, lang, step: 'favourite', n_favourites: favs.length });
+      renderRow(); renderFavs();
+    });
+    q('[data-clear]').addEventListener('click', () => {
+      favs = [];
+      try { localStorage.removeItem(FAV_KEY); } catch { /* ignore */ }
+      renderFavs(); renderRow();
+    });
+
+    ready.then(() => { if (sibs.length) update(); });
+    renderRow();
+    renderFavs();
+  }
+
+  document.querySelectorAll<HTMLElement>('.sibf').forEach(init);
+</script>
+
+<style is:global>
+  /* Global on purpose: cards and chips are created by the script, so Astro's
+     scoped attributes would miss them. Every selector is prefixed .sibf.
+     One easing curve: cubic-bezier(0.22, 1, 0.36, 1). */
+  .sibf {
+    --sf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --sf-sand: #E6D3BA;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(20px, 5vw, 32px);
+    margin: 28px 0 40px;
+    box-shadow: 0 1px 2px rgba(42, 38, 34, 0.05), 0 8px 24px rgba(42, 38, 34, 0.06);
+  }
+  .sibf .sf-defs { position: absolute; }
+  .sibf [hidden] { display: none !important; }
+  .sibf .sf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sibf :focus-visible { outline: 2px solid var(--terra-deep); outline-offset: 2px; }
+  .sibf .sf-title { font-family: var(--serif); font-size: clamp(24px, 4vw, 28px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.15; margin: 0 0 8px; }
+  .sibf .sf-hint { color: var(--ink-2); margin: 0 0 16px !important; font-size: 15px !important; line-height: 1.6; }
+
+  /* ---------- setup ---------- */
+  .sibf .sf-add { display: flex; gap: 8px; }
+  .sibf .sf-combo { position: relative; flex: 1; min-width: 0; }
+  .sibf .sf-input {
+    width: 100%; height: 48px; padding: 0 16px; font: 400 16px/1 var(--sans); color: var(--ink);
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; transition: border-color 0.15s var(--sf-ease);
+  }
+  .sibf .sf-input:focus { border-color: var(--ink-3); outline: none; }
+  .sibf .sf-input:focus-visible { outline: 2px solid var(--terra-deep); outline-offset: 1px; }
+  .sibf .sf-addbtn {
+    width: 48px; height: 48px; flex: none; display: grid; place-items: center; cursor: pointer;
+    background: var(--ink); color: var(--paper); border: 0; border-radius: 12px; transition: transform 0.12s var(--sf-ease);
+  }
+  .sibf .sf-addbtn:active { transform: scale(0.97); }
+  .sibf svg path { vector-effect: non-scaling-stroke; }
+  .sibf .sf-addbtn svg, .sibf .sf-x svg, .sibf .sf-round svg, .sibf .sf-more-btns svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .sibf .sf-ta {
+    position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); list-style: none; margin: 0; padding: 4px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(42, 38, 34, 0.12);
+  }
+  .sibf .ta-opt { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 8px; cursor: pointer; margin: 0; }
+  .sibf .ta-opt[aria-selected='true'], .sibf .ta-opt:hover { background: var(--bg); }
+  .sibf .ta-name { font-family: var(--serif); font-size: 17px; }
+  .sibf .ta-meta { font-size: 12px; color: var(--ink-3); }
+  .sibf .sf-msg { min-height: 20px; margin: 8px 0 4px !important; font-size: 13px !important; line-height: 1.4; color: var(--terra-deep); }
+
+  .sibf .sf-seg { border: 0; padding: 0; margin: 8px 0 0; min-width: 0; }
+  .sibf .sf-seg legend { padding: 0; margin: 0 0 8px; font-size: 14px; font-weight: 500; color: var(--ink); }
+  .sibf .sf-seg-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--bg); border-radius: 12px; }
+  .sibf .sf-seg-opt { position: relative; }
+  .sibf .sf-seg-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .sibf .sf-seg-opt span {
+    display: grid; place-items: center; height: 40px; border-radius: 8px; font-size: 14px; color: var(--ink-2); text-align: center; padding: 0 4px;
+    transition: background-color 0.2s var(--sf-ease), color 0.2s var(--sf-ease), box-shadow 0.2s var(--sf-ease);
+  }
+  .sibf .sf-seg-opt input:checked + span { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(42, 38, 34, 0.1); font-weight: 500; }
+  .sibf .sf-seg-opt input:focus-visible + span { outline: 2px solid var(--terra-deep); outline-offset: 1px; }
+  .sibf .sf-quiet { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 8px 0; font: 500 14px var(--sans); color: var(--ink-2); cursor: pointer; transition: color 0.15s var(--sf-ease); }
+  .sibf .sf-quiet:hover { color: var(--ink); }
+
+  /* ---------- the family row ---------- */
+  .sibf .sf-stage { margin-top: 20px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .sibf .sf-row {
+    list-style: none; padding: 0; margin: 0 auto; max-width: 560px;
+    display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)) minmax(0, 1.55fr); gap: 8px; align-items: end;
+  }
+  .sibf .sf-card { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .sibf .sf-ph {
+    position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 12px; background: var(--bg-deep);
+    box-shadow: 0 4px 12px rgba(42, 38, 34, 0.1); container-type: inline-size;
+  }
+  .sibf .sf-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
+  .sibf .sf-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(42, 38, 34, 0) 40%, rgba(42, 38, 34, 0.8) 100%); }
+  .sibf .sf-card-sib .sf-shade { background: linear-gradient(180deg, rgba(42, 38, 34, 0) 60%, rgba(42, 38, 34, 0.25) 100%); }
+  .sibf .sf-card-sib .sf-card-name {
+    font-family: var(--serif); font-size: clamp(13px, 3.6vw, 18px); line-height: 1.15; text-align: center; color: var(--ink);
+    overflow-wrap: anywhere; hyphens: auto;
+  }
+  .sibf .sf-card-sib.is-fresh { animation: sf-rise 0.36s var(--sf-ease) both; }
+  .sibf .sf-x {
+    position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 8px;
+    background: rgba(251, 247, 240, 0.88); color: var(--ink); cursor: pointer; transition: background-color 0.15s var(--sf-ease);
+  }
+  .sibf .sf-x:hover { background: var(--paper); }
+  .sibf .sf-card.is-empty .sf-ph { background: transparent; border: 1px dashed var(--ink-3); box-shadow: none; opacity: 0.6; }
+  .sibf .sf-card.is-empty .sf-card-name { color: var(--ink-3); font-family: var(--sans); font-size: 12px; }
+
+  /* The new baby: bigger, gold ring, name over the photo. */
+  .sibf .sf-card-new .sf-ph { border-radius: 16px; box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--gold), 0 16px 32px rgba(42, 38, 34, 0.18); cursor: grab; touch-action: pan-y; transition: transform 0.28s var(--sf-ease); }
+  .sibf .sf-card-new .sf-card-name {
+    position: absolute; left: 10%; right: 8%; bottom: 8%; color: var(--paper); font-family: var(--serif); line-height: 1; letter-spacing: -0.02em;
+    font-size: clamp(16px, calc(100cqw * 1.6 / var(--len, 6)), 44px); overflow-wrap: anywhere;
+  }
+  .sibf .sf-card-new.is-empty .sf-ph { background: var(--night); border: 0; opacity: 1; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--line); cursor: default; }
+  .sibf .sf-card-new.is-empty .sf-card-name { position: absolute; left: 0; right: 0; bottom: 10%; text-align: center; color: rgba(251, 247, 240, 0.7); font-size: 12px; font-family: var(--sans); letter-spacing: 0; }
+  .sibf .sf-card-new.in-right .sf-ph { animation: sf-in-r 0.34s var(--sf-ease) both; }
+  .sibf .sf-card-new.in-left .sf-ph { animation: sf-in-l 0.34s var(--sf-ease) both; }
+
+  .sibf .sf-reason {
+    margin: 20px auto 0 !important; max-width: 560px; min-height: 52px; text-align: center; font-family: var(--serif); font-size: 19px !important;
+    line-height: 1.35 !important; color: var(--ink-3) !important; text-wrap: balance;
+  }
+  .sibf .sf-reason.has-reason { color: var(--ink) !important; }
+  .sibf .sf-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
+  .sibf .sf-round {
+    width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+    background: #fff; border: 1px solid var(--line); color: var(--ink); transition: transform 0.12s var(--sf-ease), border-color 0.15s var(--sf-ease);
+  }
+  .sibf .sf-round:hover { border-color: var(--ink-3); }
+  .sibf .sf-round:active { transform: scale(0.95); }
+  .sibf .sf-count { font: 400 12px/1 var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .sibf .sf-keep {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; min-width: 112px; padding: 0 16px 0 12px; border-radius: 12px; cursor: pointer;
+    background: var(--ink); color: var(--paper); border: 0; font: 500 14px var(--sans); transition: transform 0.12s var(--sf-ease), background-color 0.2s var(--sf-ease);
+  }
+  .sibf .sf-keep:active { transform: scale(0.97); }
+  .sibf .sf-keep-l { fill: var(--paper); opacity: 0.5; transition: fill 0.3s var(--sf-ease), opacity 0.3s var(--sf-ease); }
+  .sibf .sf-keep-r { fill: var(--paper); opacity: 0.3; transition: fill 0.3s var(--sf-ease), opacity 0.3s var(--sf-ease); }
+  .sibf .sf-keep-o { fill: var(--gold); opacity: 0; transition: opacity 0.3s var(--sf-ease); }
+  .sibf .sf-keep[aria-pressed='true'] { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--gold); }
+  .sibf .sf-keep[aria-pressed='true'] .sf-keep-l { fill: var(--terra); opacity: 1; }
+  .sibf .sf-keep[aria-pressed='true'] .sf-keep-r { fill: var(--sf-sand); opacity: 1; }
+  .sibf .sf-keep[aria-pressed='true'] .sf-keep-o { opacity: 1; }
+  .sibf .sf-keep.is-pop svg { animation: sf-pop 0.42s var(--sf-ease); }
+  .sibf .sf-meta { text-align: center; font-size: 12px !important; line-height: 16px !important; color: var(--ink-3); margin: 12px 0 0 !important; }
+  @media (hover: none) { .sibf .sf-keys { display: none; } }
+  .sibf .sf-about { display: block; width: fit-content; margin: 8px auto 0; font-size: 14px; }
+
+  /* ---------- more + favourites ---------- */
+  .sibf .sf-more, .sibf .sf-favs { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .sibf .sf-label { margin: 0 0 12px !important; font-size: 14px !important; color: var(--ink-2); font-weight: 500; }
+  .sibf .sf-note { margin: 8px 0 0 !important; font-size: 12px !important; color: var(--ink-3); }
+  .sibf .sf-chips { list-style: none; padding: 0 !important; margin: 0 !important; display: flex; flex-wrap: wrap; gap: 8px; }
+  .sibf .sf-chips li { margin: 0; }
+  .sibf .sf-chip {
+    display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 10px; cursor: pointer;
+    background: #fff; border: 1px solid var(--line); color: var(--ink) !important; font-family: var(--serif); font-size: 17px;
+    transition: background-color 0.15s var(--sf-ease), border-color 0.15s var(--sf-ease), color 0.15s var(--sf-ease);
+  }
+  .sibf .sf-chip:hover { border-color: var(--ink-3); }
+  .sibf .sf-chip.is-on { background: var(--ink); border-color: var(--ink); color: var(--paper) !important; }
+  .sibf a.sf-fav { border-bottom: 1px solid var(--gold) !important; text-decoration: none; }
+  .sibf .sf-more-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .sibf .sf-more-btns .btn { height: 44px; }
+  .sibf .sf-favs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .sibf .sf-favs-head .sf-quiet { padding: 0; min-height: 24px; font-size: 13px; }
+
+  .sibf .sf-cta { margin-top: 32px; padding: 24px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); }
+  .sibf .sf-cta h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.2; margin: 0 0 8px; }
+  .sibf .sf-cta p { font-size: 15px !important; color: var(--ink-2); margin: 0 0 20px !important; line-height: 1.6; }
+  .sibf .sf-cta-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sibf .sf-cta-btns .btn { height: 48px; padding: 0 20px; font-size: 15px; }
+  .os-ios .sibf .store-android-btn, .os-android .sibf .store-ios-btn { display: none; }
+  .os-ios .sibf .store-ios-btn, .os-android .sibf .store-android-btn { flex: 1; }
+  .os-android .sibf .store-android-btn { background: var(--ink); color: var(--paper); border: 0; }
+
+  @keyframes sf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes sf-in-r { from { opacity: 0; transform: translateX(16px) scale(0.97); } to { opacity: 1; transform: none; } }
+  @keyframes sf-in-l { from { opacity: 0; transform: translateX(-16px) scale(0.97); } to { opacity: 1; transform: none; } }
+  @keyframes sf-pop { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .sibf .sf-card-sib.is-fresh, .sibf .sf-card-new .sf-ph, .sibf .sf-keep.is-pop svg { animation: none !important; }
+    .sibf .sf-card-new .sf-ph, .sibf .sf-keep, .sibf .sf-seg-opt span { transition: none; }
+  }
+</style>

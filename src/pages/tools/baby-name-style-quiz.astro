@@ -1,0 +1,133 @@
+---
+/**
+ * /tools/baby-name-style-quiz: find your baby name style (tool_id style_quiz).
+ *
+ * Built 2026-12-13 (SEO/GEO mandate, backlog B3). Targets the general
+ * discovery cluster ("how to choose a baby name", "baby name ideas", "what
+ * should we name our baby"; docs/growth/KEYWORD_MAP.csv: guide + style quiz).
+ * Partner guide: /blog/baby-name-styles. hreflang pair inline (DE: /de/tools/babynamen-stil-test).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StyleQuiz from '../../components/StyleQuiz.astro';
+
+const B = 'https://www.namore.app';
+const canonical = `${B}/tools/baby-name-style-quiz`;
+const alternates = [
+  { hreflang: 'en', href: canonical },
+  { hreflang: 'de', href: `${B}/de/tools/babynamen-stil-test` },
+  { hreflang: 'x-default', href: canonical },
+];
+
+const faqs = [
+  {
+    q: 'How do I find my baby name style?',
+    a: 'Notice which names you keep coming back to and what they have in common: how they sound, how long they are, where they come from and how often you hear them. This quiz does that for you: you pick between two real names twelve times, and it names the style words your picks share.',
+  },
+  {
+    q: 'What are the main baby name styles?',
+    a: 'Common ways to describe names are classic, vintage, modern, nature-inspired, soft, strong, literary and international. Most names fit more than one, and most parents like a mix. That is why the quiz shows your top words with a weight instead of one fixed label.',
+  },
+  {
+    q: 'Can we take the quiz as a couple?',
+    a: 'Yes. After your result, hand the phone to your partner. They get fresh pairs and do not see your picks. Then you see the style words you share and names that fit both of you.',
+  },
+  {
+    q: 'Is anything I pick saved or sent?',
+    a: 'No. Your picks and your result stay in this browser tab and are gone when you close it. We only count that the quiz was used and how many rounds it had.',
+  },
+  {
+    q: 'Where do the suggested names come from?',
+    a: 'From the same catalogue of 18,500+ names that powers the Namore app. Each suggestion links to its own page with meaning, origin and pronunciation.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${B}/` },
+        { '@type': 'ListItem', position: 2, name: 'Baby name style quiz', item: canonical },
+      ],
+    },
+    {
+      '@type': 'WebApplication',
+      name: 'Baby name style quiz',
+      url: canonical,
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Any (web browser)',
+      inLanguage: 'en',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: 'Pick between two real baby names twelve times. The quiz learns your naming style from your picks, names it in plain words and suggests names that fit. Works for couples too.',
+      publisher: { '@type': 'Organization', name: 'Namore', url: `${B}/` },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Baby Name Style Quiz: Find Names That Fit | Namore"
+  description="Pick between two real names 12 times and see your baby name style in plain words, plus names that fit it. Works for couples. Free, no sign-up."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-kicker">Free tool · about two minutes</p>
+      <h1>Baby name style quiz: which names fit you?</h1>
+      <p class="post-standfirst">
+        You don't need to know your style to find it. Pick between two real names, twelve times,
+        and the quiz shows which style words your picks share, then suggests names that fit.
+      </p>
+    </header>
+
+    <StyleQuiz lang="en" />
+
+    <h2>What a baby name style is</h2>
+    <p>
+      A style is what the names you like have in common. Some parents are drawn to classic names
+      that have been around for centuries, others to soft names with open vowels, to short and
+      strong names, to names from nature or from books. Length matters too, and so does how often
+      you hear a name around you.
+    </p>
+    <p>
+      Most people can't name their style up front, but they recognise it instantly when they see
+      two names side by side. That is why the quiz asks you to choose rather than describe. Each
+      pair is picked to test what is still unclear, so twelve choices are enough to see a pattern.
+    </p>
+
+    <h2>How to use your result</h2>
+    <ul>
+      <li><strong>Search with your words:</strong> use your top two style words as a filter when you browse long lists.</li>
+      <li><strong>Check the shape:</strong> length and familiarity are easy to forget. If your picks were mostly short and familiar, a long rare name will feel off even if it is pretty.</li>
+      <li><strong>Compare as a couple:</strong> let your partner take the quiz on the same phone. Shared words are your common ground; names that fit both of you are a good shortlist to start from.</li>
+    </ul>
+    <p>
+      Got a shortlist already? <a href="/tools/baby-name-ranker">Rank it together</a> to see which
+      name sits highest for both of you. Naming a second child? The <a href="/tools/sibling-name-finder">sibling name finder</a>
+      looks for names that match a big brother or sister. For a deeper look at each style, read our
+      guide to <a href="/blog/baby-name-styles">baby name styles</a>.
+    </p>
+
+    <h2>Common questions</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <nav class="post-foot" aria-label="More from Namore">
+      <p><a href="/blog/baby-name-styles">Baby name styles explained</a> · <a href="/tools/baby-name-generator-for-couples">Baby name generator for couples</a> · <a href="/tools/baby-name-ranker">Baby name ranker for two</a> · <a href="/tools/sibling-name-finder">Sibling name finder</a> · <a href="/blog/how-to-choose-a-baby-name">How to choose a baby name</a> · <a href="/names">Browse 18,500+ baby names</a> · <a href="/de/tools/babynamen-stil-test" lang="de">Auf Deutsch</a></p>
+    </nav>
+  </article>
+</BaseLayout>

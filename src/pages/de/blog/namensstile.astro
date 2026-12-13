@@ -1,0 +1,242 @@
+---
+/**
+ * /de/blog/namensstile
+ *
+ * Neu 2026-12-13 (SEO/GEO-Auftrag). Die wichtigsten Namensstile mit echten
+ * Beispielnamen aus unserem Katalog (am 13 Dez gegen den Export geprüft,
+ * jeder verlinkt auf /names/<slug>), plus Link zum Stil-Test. Die Stil-Namen
+ * sind redaktionell: Sie beschreiben, wie ein Name wirkt, kein Datenfeld.
+ * Eigene deutsche Auswahl (Omas und Opas Namen, Nordisch), keine Übersetzung.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ClusterFoot from '../../../components/ClusterFoot.astro';
+import GuideTry from '../../../components/GuideTry.astro';
+import NameChips from '../../../components/NameChips.astro';
+import { APP_STORE, PLAY } from '../../../data/apps-de';
+
+const B = 'https://www.namore.app';
+const path = '/de/blog/namensstile';
+const enPath = '/blog/baby-name-styles';
+const canonical = B + path;
+const alternates = [
+  { hreflang: 'en', href: B + enPath },
+  { hreflang: 'de', href: B + path },
+  { hreflang: 'x-default', href: B + enPath },
+];
+const campaign = 'namensstile_ratgeber';
+const QUIZ = '/de/tools/babynamen-stil-test';
+
+const n = (list: string) => list.split(' ').map((name) => ({ name }));
+const S = {
+  klassisch: n('Anna Katharina Johanna Jakob Paul Konrad'),
+  oma: n('Frieda Mathilda Ida Karl Emil Anton'),
+  modern: n('Mio Lio Juna Mila Nova Ilvy'),
+  natur: n('Flora Iris Linnea Rosa Jasper Linden'),
+  nordisch: n('Smilla Ronja Svea Nils Ole Torben'),
+  intl: n('Elena Clara Emma Luca Leo Noah'),
+  kurz: n('Ben Max Finn Liv Lou Mats'),
+  weich: n('Aurora Celeste Valentina Liliana Raphael Elio'),
+};
+
+const faqs = [
+  {
+    q: 'Welche Namensstile gibt es?',
+    a: 'Die meisten Namen passen in einen oder zwei dieser Stile: klassisch, Omas und Opas Namen, modern, Natur, nordisch, international, kurz und kräftig sowie weich und romantisch. Viele Namen liegen dazwischen, und das ist in Ordnung. Die Stile sind Wörter für einen Geschmack, keine Schubladen.',
+  },
+  {
+    q: 'Wie finde ich heraus, welcher Namensstil zu uns passt?',
+    a: 'Schreibt schnell zehn Namen auf, die euch gefallen, und schaut, was sie gemeinsam haben: Länge, Klang, Zeit, Herkunft. Oder macht einen kurzen Stil-Test, der nach dem Gefühl fragt, das der Name haben soll, und passende Namen zeigt.',
+  },
+  {
+    q: 'Was, wenn mein Partner einen anderen Stil mag?',
+    a: 'Sucht zuerst die Schnittmenge: Ein Omaname kann kurz und kräftig sein, ein Naturname international. Gibt es keine, kann ein Stil in den Erst- und der andere in den Zweitnamen.',
+  },
+  {
+    q: 'Müssen Geschwisternamen denselben Stil haben?',
+    a: 'Nein, aber Namen aus sehr verschiedenen Stilen klingen nebeneinander manchmal seltsam. Ein ähnliches Gefühl, etwa ähnliche Länge oder Zeit, passt meist besser als ein strenges Thema.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Namensstile: klassisch, modern, nordisch, Natur und mehr',
+      description: 'Die wichtigsten Namensstile mit echten Beispielnamen, und wie Paare über den Stil zu Namen kommen, die beiden gefallen.',
+      inLanguage: 'de-DE',
+      datePublished: '2026-12-13',
+      dateModified: '2026-12-13',
+      author: { '@type': 'Person', name: 'Julian Ziegler' },
+      publisher: { '@type': 'Organization', name: 'Namore', logo: { '@type': 'ImageObject', url: 'https://www.namore.app/logo@2x.png' } },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    },
+    {
+      '@type': 'FAQPage',
+      inLanguage: 'de-DE',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang="de"
+  title="Namensstile: klassisch, modern, nordisch & mehr | Namore"
+  description="Klassisch, Omas und Opas Namen, modern, Natur, nordisch, international, kurz oder weich: die Namensstile mit echten Beispielen, und wie ihr euren findet."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post" lang="de">
+    <header class="post-head">
+      <p class="post-kicker">Ratgeber · aktualisiert am 13. Dezember 2026</p>
+      <h1>Namensstile: Welcher passt zu euch?</h1>
+    </header>
+
+    <div class="post-answer">
+      <p>
+        <strong>Kurz gesagt:</strong> Die meisten Vornamen gehören zu einem oder zwei von acht
+        Stilen: klassisch, Omas und Opas Namen, modern, Natur, nordisch, international, kurz und
+        kräftig sowie weich und romantisch. Wer weiß, welche Stile beide mögen, hat aus
+        Tausenden Namen schon eine gemeinsame Richtung gemacht, bevor ein einziger Name
+        feststeht. Unten jeder Stil mit echten Beispielen. Tippt auf einen Namen, um Bedeutung und
+        Herkunft zu sehen.
+      </p>
+      <p class="post-disclosure">
+        Geschrieben von Namore. Wir machen eine Babynamen-App für Paare. Die Stil-Namen sind
+        unsere eigene Einteilung; jeder Beispielname stammt aus unserem Katalog.
+      </p>
+    </div>
+
+    <h2>Warum der Stil bei der Namenssuche hilft</h2>
+    <p>
+      Zwei Menschen lieben selten sofort dieselben Namen. Beim Gefühl sind sie sich viel öfter
+      einig: „altmodisch, aber nicht verstaubt“, „kurz, nichts Verschnörkeltes“, „ein Name, der
+      auch in Italien funktioniert“. Ein Stil gibt diesem Gefühl ein Wort. Aus „Den mag ich
+      nicht“ wird „Ich mag Namen, die eher so klingen“, und darauf lässt sich aufbauen.
+    </p>
+
+    <h2>Klassische Namen</h2>
+    <p>
+      Namen, die seit Generationen vergeben werden und nie altbacken wirken. Jeder kann sie
+      schreiben, jeder kennt sie, und sie passen zum Baby wie zur Großmutter. Der Haken: Euer
+      Kind teilt den Namen vielleicht mit anderen in der Klasse.
+    </p>
+    <NameChips label="Klassische Namen" names={S.klassisch} />
+
+    <h2>Omas und Opas Namen</h2>
+    <p>
+      Namen, die vor hundert Jahren üblich waren, dann leise wurden und jetzt zurückkommen. Sie
+      klingen warm und ein bisschen nostalgisch. Prüft, ob der Name für euch frisch klingt und
+      nicht nur für eure Großeltern.
+    </p>
+    <NameChips label="Omas und Opas Namen" names={S.oma} />
+
+    <h2>Moderne Namen</h2>
+    <p>
+      Kurz, offene Vokale, oft mit a oder o am Ende. Manche sind neu, manche alte Wörter oder
+      Mythen, die zu Namen wurden. Sie klingen leicht und frisch. Die Frage dazu: Passt der Name
+      auch noch zu einem Erwachsenen?
+    </p>
+    <NameChips label="Moderne Namen" names={S.modern} />
+
+    <h2>Naturnamen</h2>
+    <p>
+      Blumen, Bäume, Steine. Naturnamen sind sanft und bildhaft, und viele erklären sich ohne
+      Wörterbuch. Einige passen zu jedem Geschlecht. Sprecht sie mit deutschem Klang aus, bevor
+      ihr euch festlegt: Nicht jeder englische Naturname funktioniert hier.
+    </p>
+    <NameChips label="Naturnamen" names={S.natur} />
+
+    <h2>Nordische Namen</h2>
+    <p>
+      Aus Schweden, Norwegen und Dänemark, oft kurz, hell und klar. Viele werden hier so
+      geschrieben, wie man sie spricht, was sie im Alltag angenehm macht. Vorsicht nur bei
+      Sonderzeichen wie å oder ø: Formulare und Tastaturen verschlucken sie gern.
+    </p>
+    <NameChips label="Nordische Namen" names={S.nordisch} />
+
+    <h2>Internationale Namen</h2>
+    <p>
+      Namen, die in vielen Sprachen fast gleich geschrieben und gesprochen werden. Gut für
+      Familien mit Wurzeln in zwei Ländern oder mit Umzugsplänen. Wie ihr einen Namen in beiden
+      Sprachen prüft, steht im Ratgeber
+      <a href="/de/blog/internationale-namen-finden">Internationale Namen finden</a>.
+    </p>
+    <NameChips label="Internationale Namen" names={S.intl} />
+
+    <h2>Kurz und kräftig</h2>
+    <p>
+      Eine Silbe, klare Konsonanten, kein Schnickschnack. Schwer falsch zu schreiben, klingen
+      selbstbewusst und tragen lange Nachnamen und Doppelnamen gut. Neben einem sehr kurzen
+      Nachnamen können sie abgehackt klingen, also laut probieren.
+    </p>
+    <NameChips label="Kurze, kräftige Namen" names={S.kurz} />
+
+    <h2>Weich und romantisch</h2>
+    <p>
+      Fließende Namen mit vielen Vokalen und weichen Konsonanten, oft mit lateinischen,
+      französischen oder italienischen Wurzeln. Sie klingen elegant und bieten meist mehrere
+      Kosenamen. Am schönsten neben einem Nachnamen mit etwas Kante.
+    </p>
+    <NameChips label="Weiche, romantische Namen" names={S.weich} />
+
+    <GuideTry
+      lang="de"
+      feature
+      href={QUIZ}
+      title="Babynamen-Stil-Test"
+      text="Findet heraus, zu welchem Namensstil ihr neigt, mit echten Namen zum Weitersuchen. Macht ihn beide und vergleicht."
+      cta="Zum Stil-Test"
+    />
+
+    <h2>Wie finden wir als Paar unseren gemeinsamen Stil?</h2>
+    <ol>
+      <li>Jeder schreibt schnell und für sich zehn Namen auf, die gefallen.</li>
+      <li>Neben jeden Namen kommt der Stil, zu dem er am besten passt.</li>
+      <li>Vergleicht, welche Stile bei jedem am häufigsten vorkommen. Das ist eure Richtung.</li>
+      <li>Gibt es eine Schnittmenge, sammelt eine Weile nur dort. Gibt es keine, sucht Namen zwischen euren beiden Stilen.</li>
+    </ol>
+    <p>
+      Zwei Stile können sich die Arbeit auch teilen: ein moderner Erstname mit einem klassischen
+      Zweitnamen, oder umgekehrt. Habt ihr schon Kinder, hilft der
+      <a href="/de/tools/geschwisternamen-finder">Geschwisternamen-Finder</a>, ein gemeinsames
+      Gefühl zu halten, ohne dass die Namen zu ähnlich werden.
+    </p>
+
+    <h2>Ist ein Stil besser als ein anderer?</h2>
+    <p>
+      Nein. Stil ist Geschmack, und Geschmack ändert sich. Wichtiger ist, dass der Name zu eurem
+      Nachnamen passt, sich bei euch leicht schreiben und sagen lässt und dass ihr ihn beide
+      mögt. Diese Prüfungen stehen im Ratgeber
+      <a href="/de/blog/wie-finden-wir-den-richtigen-namen">Wie finden wir den richtigen Namen?</a>
+    </p>
+
+    <h2>Gemeinsam in eurem Stil sammeln</h2>
+    <p>
+      Steht die Richtung, wird das Sammeln leichter. In Namore wischt jeder auf dem eigenen Handy
+      durch über 18.500 Namen, eure Likes bleiben verdeckt, und nur Namen, die ihr beide mögt,
+      werden zum Treffer. In einer Endrunde bringt ihr die Treffer in eine Reihenfolge. Kostenlos
+      starten, ohne Konto, ohne Werbung, für iPhone und Android.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-ink" href={APP_STORE(campaign)} data-cta-location="namensstile_ratgeber" data-cta-message="private_overlap">Namore für iPhone laden</a>
+      <a class="btn btn-ghost" href={PLAY(campaign)} data-cta-location="namensstile_ratgeber" data-cta-message="private_overlap">Bei Google Play laden</a>
+    </p>
+
+    <h2>Häufige Fragen</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="more-to-read"><a href={enPath} lang="en">Read this guide in English</a></p>
+
+    <ClusterFoot current="namensstile" />
+  </article>
+</BaseLayout>

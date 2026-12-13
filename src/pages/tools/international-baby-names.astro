@@ -1,0 +1,140 @@
+---
+/**
+ * /tools/international-baby-names: names used in all of 2 to 4 countries.
+ *
+ * Built 2026-12-13 (SEO/GEO mandate, tool_id `international_finder`). Targets
+ * "names that work in english and spanish/italian", "bilingual baby names",
+ * "multicultural baby names" (docs/growth/KEYWORD_MAP.csv rows 155-159).
+ * SERPs there are static lists; this answers with the catalogue's own country
+ * data and says plainly what that data does and does not mean.
+ * Partner guide: /blog/international-baby-names-guide.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InternationalFinder from '../../components/InternationalFinder.astro';
+
+const B = 'https://www.namore.app';
+const canonical = `${B}/tools/international-baby-names`;
+const alternates = [
+  { hreflang: 'en', href: canonical },
+  { hreflang: 'de', href: `${B}/de/tools/internationale-vornamen` },
+  { hreflang: 'x-default', href: canonical },
+];
+
+const faqs = [
+  {
+    q: 'How do we find a baby name that works in two languages?',
+    a: 'Start with names that are already given in both countries, then say each one out loud in both languages. Pick the two countries in this tool and it lists the names that appear in the name data of both, most used first. From there, check spelling and sound with family on each side.',
+  },
+  {
+    q: 'What does “used in a country” mean here?',
+    a: 'It means the name appears in that country’s name data in the Namore catalogue. It does not mean the name is equally common there, or that it is spelled and pronounced the same way. Treat the list as a starting point, not a guarantee.',
+  },
+  {
+    q: 'Why does the list shrink so much with a third or fourth country?',
+    a: 'Every country you add is one more condition a name has to meet. Names with roots shared across many languages, like many biblical and classical names, survive longest. The “almost” group shows names that miss only one of your countries.',
+  },
+  {
+    q: 'Can I see only short names or only girls’ or boys’ names?',
+    a: 'Yes. Choose girl, boy or both, and short (1 or 2 syllables) or long (3 or more). Short names usually travel better between languages because there is less to pronounce differently.',
+  },
+  {
+    q: 'Is anything I choose saved or sent?',
+    a: 'No. Your countries and filters stay in this browser tab. We only count that the tool was used and how many countries and results it showed, never which countries or names.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${B}/` },
+        { '@type': 'ListItem', position: 2, name: 'International baby name finder', item: canonical },
+      ],
+    },
+    {
+      '@type': 'WebApplication',
+      name: 'International baby name finder',
+      url: canonical,
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Any (web browser)',
+      inLanguage: 'en',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: 'Pick 2 to 4 countries and see the baby names that appear in the name data of all of them, ranked by how widely they are used, with names that miss only one country.',
+      publisher: { '@type': 'Organization', name: 'Namore', url: `${B}/` },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="International Baby Names for Two Countries | Namore"
+  description="Pick 2 to 4 countries and see baby names used in all of them, most used first. For bilingual families and couples moving abroad. Free, no sign-up."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-kicker">Free tool · for bilingual families</p>
+      <h1>International baby names that work in two countries</h1>
+      <p class="post-standfirst">
+        Choose the countries your family lives between. The circles show how many names appear in
+        the name data of every one of them, and the cards below list those names, most widely used
+        first.
+      </p>
+    </header>
+
+    <InternationalFinder lang="en" />
+
+    <h2>How the finder decides what “works” in two countries</h2>
+    <p>
+      Every name in the Namore catalogue carries the countries whose name data it appears in. The
+      finder keeps only names that appear in all the countries you picked, then sorts them by how
+      many countries use them overall and how popular they are. A name like Anna or David, given
+      from Lisbon to Stockholm, rises to the top; a name known in only one of your countries drops
+      out.
+    </p>
+    <p>
+      Being used in a country is a good first filter, but it is not the whole answer. The same
+      letters can sound quite different: a J, an H or a soft G changes from language to language.
+      Shortlist a few names here, then say each one in both languages, with your last name, and
+      ask a grandparent on each side how they would write it down.
+    </p>
+
+    <h2>Tips for a name that travels</h2>
+    <ul>
+      <li><strong>Prefer shared roots.</strong> Biblical, Latin and Greek names often exist in many languages with only small spelling changes.</li>
+      <li><strong>Check the sounds.</strong> Avoid letters one language does not have, or that change meaning there.</li>
+      <li><strong>Mind the spelling.</strong> Decide which version goes on the birth certificate, and whether relatives abroad will spell it the same way.</li>
+      <li><strong>Use the middle name.</strong> If you cannot find one name for both sides, one first name and one middle name can carry each language.</li>
+    </ul>
+    <p>
+      Our <a href="/blog/international-baby-names-guide">guide to international baby names</a> goes
+      deeper into sounds, spelling and family expectations. Once you have a shortlist, the
+      <a href="/tools/baby-name-ranker">baby name ranker for two</a> helps you put it in order
+      together, and the <a href="/tools/baby-name-style-quiz">baby name style quiz</a> shows which
+      style you both lean towards.
+    </p>
+
+    <h2>Common questions</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <nav class="post-foot" aria-label="More from Namore">
+      <p><a href="/blog/international-baby-names-guide">International baby names guide</a> · <a href="/tools/baby-name-ranker">Baby name ranker for two</a> · <a href="/tools/baby-name-style-quiz">Baby name style quiz</a> · <a href="/names">Browse 18,500+ baby names</a> · <a href="/de/tools/internationale-vornamen" lang="de">Auf Deutsch</a></p>
+    </nav>
+  </article>
+</BaseLayout>

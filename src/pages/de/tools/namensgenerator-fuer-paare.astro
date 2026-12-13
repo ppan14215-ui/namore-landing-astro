@@ -1,0 +1,136 @@
+---
+/**
+ * /de/tools/namensgenerator-fuer-paare: Namen, die zu euch beiden passen.
+ * Gebaut 2026-12-13 (Backlog B11). Jeder trägt 2 bis 5 Lieblingsnamen ein,
+ * verdeckt vor dem anderen; das Werkzeug schlägt Namen vor, die zu beiden
+ * passen. Auf Deutsch geschrieben, nicht übersetzt.
+ * EN: /tools/baby-name-generator-for-couples.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CouplesGenerator from '../../../components/CouplesGenerator.astro';
+
+const B = 'https://www.namore.app';
+const canonical = `${B}/de/tools/namensgenerator-fuer-paare`;
+const alternates = [
+  { hreflang: 'en', href: `${B}/tools/baby-name-generator-for-couples` },
+  { hreflang: 'de', href: canonical },
+  { hreflang: 'x-default', href: `${B}/tools/baby-name-generator-for-couples` },
+];
+
+const faqs = [
+  {
+    q: 'Wie funktioniert ein Namensgenerator für Paare?',
+    a: 'Jeder trägt ein paar Namen ein, die er liebt, ohne die Liste des anderen zu sehen. Der Generator liest heraus, was eure Namen gemeinsam haben: Stil, Herkunft, Länge und Verbreitung. Dann schlägt er Namen vor, die zu beiden passen, und sortiert so, dass ein Name, den nur einer mag, nicht nach oben kommt.',
+  },
+  {
+    q: 'Warum getrennt eintragen?',
+    a: 'Sobald du die Favoriten deines Partners siehst, rückt deine eigene Liste darauf zu oder davon weg. Getrennt eintragen hält beide Geschmäcker ehrlich, und die Schnittmenge, die ihr seht, ist echt.',
+  },
+  {
+    q: 'Sieht mein Partner meine Namen?',
+    a: 'Nein. Deine Namen werden verdeckt, bevor das Handy weitergeht, und das Ergebnis zeigt nur die Merkmale, die einen Vorschlag mit jedem von euch verbinden, nie die Namen des anderen. Habt ihr beide denselben Namen eingetragen, sagt euch das Werkzeug Bescheid.',
+  },
+  {
+    q: 'Wie viele Namen sollte jeder eintragen?',
+    a: 'Zwischen 2 und 5. Zwei Namen geben eine grobe Richtung, fünf ein klareres Bild. Nehmt Namen, die ihr wirklich liebt, nicht die, von denen ihr glaubt, dass der andere sie akzeptiert.',
+  },
+  {
+    q: 'Wird etwas gespeichert oder verschickt?',
+    a: 'Nein. Beide Listen bleiben in diesem Browser-Tab und sind weg, sobald ihr ihn schließt. Wir zählen nur, dass das Werkzeug benutzt wurde und wie viele Namen jeder eingetragen hat.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${B}/de/` },
+        { '@type': 'ListItem', position: 2, name: 'Namensgenerator für Paare', item: canonical },
+      ],
+    },
+    {
+      '@type': 'WebApplication',
+      name: 'Namensgenerator für Paare',
+      url: canonical,
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Alle (Webbrowser)',
+      inLanguage: 'de-DE',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      description: 'Jeder trägt ein paar Lieblingsnamen ein, verdeckt vor dem anderen. Der Generator schlägt Babynamen vor, die zu beiden passen, und zeigt, zu wem jeder Name eher tendiert.',
+      publisher: { '@type': 'Organization', name: 'Namore', url: `${B}/` },
+    },
+    {
+      '@type': 'FAQPage',
+      inLanguage: 'de-DE',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang="de"
+  title="Namensgenerator für Paare: Namen für euch beide | Namore"
+  description="Jeder trägt Lieblingsnamen ein, verdeckt vor dem anderen. Ihr seht Babynamen, die zu euch beiden passen, und zu wem sie tendieren. Kostenlos."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post" lang="de">
+    <header class="post-head">
+      <p class="post-kicker">Kostenloses Werkzeug · zu zweit auf einem Handy</p>
+      <h1>Namensgenerator für Paare</h1>
+      <p class="post-standfirst">
+        Jeder trägt zwei bis fünf Namen ein, die er liebt, ohne die des anderen zu sehen. Der
+        Generator liest aus unserem Katalog euren Geschmack heraus und schlägt Namen aus der
+        Schnittmenge vor, also Namen, die euch wahrscheinlich beiden gefallen.
+      </p>
+    </header>
+
+    <CouplesGenerator lang="de" />
+
+    <h2>So entstehen die Vorschläge</h2>
+    <p>
+      Jeder Name, den ihr eintragt, verrät etwas: seinen Stil (klassisch, sanft, kurz,
+      naturverbunden und so weiter), seine Herkunft, seine Silben und wie verbreitet er ist.
+      Zusammen beschreiben eure wenigen Namen einen Geschmack. Der Generator bildet für jeden von
+      euch einen und misst jeden Namen aus unserem Katalog mit über 18.500 Namen an beiden.
+    </p>
+    <p>
+      Bei der Reihenfolge zählt die schwächere Passung mehr als die stärkere. Ein Name, den einer
+      liebt und der andere nicht, kann also nicht gewinnen. Namen in der goldenen Mitte passen zu
+      euch beiden etwa gleich gut, Namen näher an einem Blatt eher zum Geschmack dieser Person.
+      Eure eigenen Namen kommen nicht als Vorschlag zurück, auch nicht in anderer Schreibweise.
+    </p>
+
+    <h2>Was ihr mit dem Ergebnis macht</h2>
+    <ul>
+      <li><strong>Sagt die ersten Namen laut</strong>, mit eurem Nachnamen. Dabei hilft der <a href="/de/tools/vorname-nachname-check">Vorname-Nachname-Check</a>.</li>
+      <li><strong>Macht eine kurze Liste</strong> mit den Namen, bei denen ihr beide gelächelt habt, und <a href="/de/tools/babynamen-ranking">rankt sie gemeinsam</a>.</li>
+      <li><strong>Findet Worte für euren Stil</strong> mit dem <a href="/de/tools/babynamen-stil-test">Babynamen-Stiltest</a> oder lest über <a href="/de/blog/namensstile">Namensstile</a>.</li>
+    </ul>
+    <p>
+      Liegt ihr weit auseinander? Unser Ratgeber <a href="/de/blog/babynamen-einigen">Babynamen:
+      Wenn ihr euch nicht einigen könnt</a> zeigt getrennte Listen, Veto und Zweitnamen. Habt ihr
+      schon Kinder, sucht der <a href="/de/tools/geschwisternamen-finder">Geschwisternamen-Finder</a>
+      Namen, die zu ihren passen.
+    </p>
+
+    <h2>Häufige Fragen</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <nav class="post-foot" aria-label="Mehr von Namore">
+      <p><a href="/de/tools/babynamen-ranking">Babynamen zu zweit ranken</a> · <a href="/de/tools/geschwisternamen-finder">Geschwisternamen finden</a> · <a href="/de/blog/wie-finden-wir-den-richtigen-namen">Wie finden wir den richtigen Namen?</a> · <a href="/de/blog/babynamen-app-fuer-paare">Babynamen-App für Paare</a> · <a href="/de/vornamen">Vornamen-Listen</a> · <a href="/tools/baby-name-generator-for-couples" lang="en">In English</a></p>
+    </nav>
+  </article>
+</BaseLayout>

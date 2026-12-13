@@ -1,0 +1,233 @@
+---
+/**
+ * /de/blog/namensliste-eingrenzen
+ *
+ * Neu 2026-12-13 (SEO/GEO-Auftrag). „namensliste eingrenzen“, „zwischen zwei
+ * namen entscheiden baby“ lagen bisher beim Einigen-Ratgeber; diese Seite
+ * beantwortet sie direkt: lange Liste -> kurze Liste -> zwei -> ein Name, mit
+ * dem Ranking-Werkzeug für die Ranking-Runde. Keine Statistiken.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ClusterFoot from '../../../components/ClusterFoot.astro';
+import GuideTry from '../../../components/GuideTry.astro';
+import { APP_STORE, PLAY } from '../../../data/apps-de';
+
+const B = 'https://www.namore.app';
+const path = '/de/blog/namensliste-eingrenzen';
+const enPath = '/blog/how-to-narrow-down-baby-names';
+const canonical = B + path;
+const alternates = [
+  { hreflang: 'en', href: B + enPath },
+  { hreflang: 'de', href: B + path },
+  { hreflang: 'x-default', href: B + enPath },
+];
+const campaign = 'eingrenzen_ratgeber';
+const RANKER = '/de/tools/babynamen-ranking';
+
+const faqs = [
+  {
+    q: 'Wie grenzt man eine lange Namensliste ein?',
+    a: 'In Runden. Erst fliegt alles raus, was gegen eine gemeinsame Regel verstößt, dann bleibt nur, womit ihr beide leben könnt, dann testet ihr den Rest mit dem Nachnamen. Was übrig ist, rankt jeder getrennt. Die ersten zwei kommen in eine Probewoche.',
+  },
+  {
+    q: 'Wie viele Namen sollten auf der engeren Auswahl stehen?',
+    a: 'So wenige, dass ihr sie beide aus dem Kopf aufzählen könnt. Für die meisten Paare sind das etwa fünf bis acht. Mehr macht das Ranking mühsam, weniger heißt oft, dass ihr zu früh gestrichen habt.',
+  },
+  {
+    q: 'Wie entscheidet man sich zwischen zwei Namen?',
+    a: 'Benutzt beide eine Woche lang im Alltag, nacheinander: mit Nachnamen, laut gerufen, aufgeschrieben. Dann bringt jeder die zwei noch einmal getrennt in eine Reihenfolge. Gewinnt zweimal derselbe Name, habt ihr eure Antwort.',
+  },
+  {
+    q: 'Sollen Familie und Freunde mit abstimmen?',
+    a: 'Bei der engeren Auswahl hilft das selten. Jede Stimme ist eine Meinung mehr, und Abstimmungen gewinnt meist das Vertraute. Fragt lieber nach Praktischem, etwa wie jemand den Namen schreiben oder aussprechen würde.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Namensliste eingrenzen: von vielen Namen zu einem',
+      description: 'Eine Methode in Runden für Paare: von der langen Namensliste über die engere Auswahl und die letzten zwei zu einem Namen.',
+      inLanguage: 'de-DE',
+      datePublished: '2026-12-13',
+      dateModified: '2026-12-13',
+      author: { '@type': 'Person', name: 'Julian Ziegler' },
+      publisher: { '@type': 'Organization', name: 'Namore', logo: { '@type': 'ImageObject', url: 'https://www.namore.app/logo@2x.png' } },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    },
+    {
+      '@type': 'FAQPage',
+      inLanguage: 'de-DE',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang="de"
+  title="Namensliste eingrenzen: von vielen Namen zu einem | Namore"
+  description="Zu viele Lieblingsnamen? So grenzt ihr die Liste in Runden ein: Regeln, zweimal Ja, Nachnamen-Test, getrennt ranken, Probewoche mit den letzten zwei."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post" lang="de">
+    <header class="post-head">
+      <p class="post-kicker">Ratgeber · aktualisiert am 13. Dezember 2026</p>
+      <h1>Namensliste eingrenzen: von vielen Namen zu einem</h1>
+    </header>
+
+    <div class="post-answer">
+      <p>
+        <strong>Kurz gesagt:</strong> Grenzt in Runden ein, nicht in einer großen Diskussion.
+        Streicht alles, was gegen eine gemeinsame Regel verstößt, behaltet nur Namen, mit denen
+        ihr beide leben könnt, und testet den Rest mit eurem Nachnamen. Dann rankt jeder die
+        engere Auswahl für sich, ihr addiert die Plätze und lebt eine Woche mit den ersten zwei.
+        Jede Runde hat eine einfache Frage, und niemand muss für einen Namen kämpfen.
+      </p>
+      <p class="post-disclosure">
+        Geschrieben von Namore. Wir machen eine Babynamen-App für Paare und haben hier also ein
+        Interesse. Die Runden klappen auf Papier; die Ranking-Runde erledigt das kostenlose
+        <a href={RANKER}>Ranking zu zweit</a> auf einem Handy.
+      </p>
+    </div>
+
+    <h2>Warum eine lange Liste so schwer zu kürzen ist</h2>
+    <p>
+      Eine lange Liste fühlt sich nach Fortschritt an. Dreißig Namen auf einmal anzuschauen ist
+      aber anstrengend, und wer müde ist, greift zum Vertrauten. Am Ende redet man über die
+      ganze Liste und verteidigt vor allem die eigenen Favoriten.
+    </p>
+    <p>
+      Besser: Teilt die Arbeit in Runden und stellt in jeder nur eine Frage. Ein Name kommt
+      weiter oder nicht. Warum man einen Namen liebt, muss erst ganz am Ende jemand erklären.
+    </p>
+
+    <h2>Runde 1: Nach euren Regeln streichen</h2>
+    <p>
+      Geht die Liste gemeinsam mit den Regeln durch, die ihr vor dem Sammeln festgelegt habt.
+      Habt ihr keine, nehmt euch jetzt zehn Minuten: Muss der Name in zwei Sprachen
+      funktionieren? Darf er in den Top 10 sein? Gibt es Namen, die aus persönlichen Gründen
+      nicht gehen? Dann streicht ihr alles, was gegen eine Regel verstößt, ohne Diskussion.
+    </p>
+    <p>
+      Diese Runde geht schnell und bleibt erstaunlich ruhig, weil die Regel streicht und nicht
+      ihr. Typische Regeln stehen im Ratgeber
+      <a href="/de/blog/wie-finden-wir-den-richtigen-namen">Wie finden wir den richtigen Namen?</a>
+    </p>
+
+    <h2>Runde 2: Zweimal Ja oder raus</h2>
+    <p>
+      Jeder markiert jeden übrigen Namen mit Ja oder Nein, getrennt. Nicht „lieben“ oder „mögen“,
+      nur: Könnte ich mit diesem Namen für unser Kind leben? Es bleibt, was zwei Ja hat.
+    </p>
+    <p>
+      Bleibt kaum etwas übrig, darf jeder einen Namen ohne Begründung zurückholen. Bleibt zu
+      viel, bekommt jeder drei Vetos. Ein Veto braucht keine Begründung und gilt. Weil Vetos knapp
+      sind, verschwendet sie niemand an Namen, die er nur so lala findet.
+    </p>
+
+    <h2>Runde 3: Der Nachnamen-Test</h2>
+    <p>
+      Sagt jeden übrigen Namen dreimal mit eurem Nachnamen, in normalem Tempo. Schreibt die
+      Initialen auf. Probiert die Kurzform, die alle benutzen werden. Was holpert, fliegt hier
+      raus, auch wenn ihr den Namen allein schön fandet.
+    </p>
+    <p>
+      Alle Prüfungen stehen im Ratgeber
+      <a href="/de/blog/babyname-passend-zum-nachnamen">Babyname passend zum Nachnamen</a>, und
+      der <a href="/de/tools/vorname-nachname-check">Vorname-Nachname-Check</a> hilft bei dieser
+      Runde.
+    </p>
+
+    <h2>Wie lang sollte die engere Auswahl sein?</h2>
+    <p>
+      So kurz, dass ihr beide die Namen aus dem Kopf aufzählen könnt. Für die meisten Paare
+      sind das etwa fünf bis acht. Habt ihr mehr, macht Runde 2 ein paar Tage später noch einmal.
+      Ihr seht die Liste dann anders, und manches Ja ist verblasst.
+    </p>
+
+    <h2>Runde 4: Getrennt ranken</h2>
+    <p>
+      Jeder bringt die engere Auswahl in eine Reihenfolge, ohne die des anderen zu sehen. Dann
+      addiert ihr pro Name beide Plätze. Die kleinste Summe ist euer stärkster gemeinsamer Name.
+      Bei Gleichstand gewinnt der Name, den keiner von euch weit unten hatte.
+    </p>
+    <p>
+      Acht Namen auf einmal zu sortieren ist schwer. Immer nur zwei zu vergleichen ist leicht:
+      „der oder der?“ Aus vielen kleinen Entscheidungen ergibt sich die Reihenfolge. Genau das
+      macht das Ranking-Werkzeug.
+    </p>
+    <GuideTry
+      lang="de"
+      feature
+      href={RANKER}
+      title="Babynamen-Ranking zu zweit"
+      text="Tragt eure engere Auswahl ein. Dann wählt jeder auf einem Handy immer zwischen zwei Namen, die Reihenfolge des anderen bleibt verdeckt. Am Ende seht ihr euren stärksten gemeinsamen Namen, wie einig ihr seid und wo der größte Unterschied liegt."
+      cta="Eure Liste ranken"
+    />
+    <p>
+      Schaut euch den Namen mit dem größten Unterschied an, bevor ihr auf den Sieger schaut.
+      Fragt, was er dem bedeutet, der ihn weit oben hatte. Oft steckt eine Person oder eine
+      Erinnerung dahinter, und die kann als Zweitname weiterleben.
+    </p>
+
+    <h2>Wie entscheidet man sich zwischen den letzten zwei?</h2>
+    <p>
+      Noch gar nicht. Lebt eine Woche mit beiden: den einen Namen in der ersten Wochenhälfte,
+      den anderen in der zweiten. Sagt sie mit Nachnamen, ruft sie durch die Wohnung, klebt sie
+      auf einen Zettel an den Kühlschrank, baut sie in Sätze ein wie „Hat jemand … gesehen?“
+    </p>
+    <p>
+      Achtet darauf, was ihr fühlt, nicht was ihr denkt. Ein kleiner Trick: Werft eine Münze und
+      spürt nach, ob ihr erleichtert oder enttäuscht seid. Am Ende der Woche rankt ihr die zwei
+      noch einmal getrennt. Gewinnt zweimal derselbe Name, seid ihr fertig.
+    </p>
+
+    <h2>Was euch aufhält</h2>
+    <p>
+      Am meisten: über die ganze Liste auf einmal zu reden. Bleibt bei einer Frage pro Runde.
+      Neue Ideen, die beim Streichen auftauchen, kommen auf eine eigene Liste. Die holt ihr nur
+      dazu, wenn die engere Auswahl leer läuft.
+    </p>
+    <p>
+      Freunde abstimmen lassen bringt Meinungen, keine Klarheit. Und auf völlige Sicherheit zu
+      warten kann lange dauern. Meistens wählt man am Ende zwischen zwei guten Namen, und beide
+      wären richtig gewesen.
+    </p>
+    <p>
+      Hängt ihr an einem einzigen Namen fest, über den ihr euch nicht einig werdet? Dafür gibt es
+      den Ratgeber <a href="/de/blog/babynamen-einigen">Wenn ihr euch nicht einigen könnt</a>.
+    </p>
+
+    <h2>Mit einer Liste starten, die nur gemeinsame Namen enthält</h2>
+    <p>
+      Am leichtesten wird das Streichen, wenn auf der langen Liste nur Namen stehen, die ihr beide
+      mögt. In Namore wischt jeder auf dem eigenen Handy durch über 18.500 Namen, eure Likes
+      bleiben verdeckt, und nur Namen, die ihr beide mögt, werden zum Treffer. In einer Endrunde
+      bringt ihr die Treffer in eine Reihenfolge. Kostenlos starten, ohne Konto, ohne Werbung,
+      für iPhone und Android.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-ink" href={APP_STORE(campaign)} data-cta-location="eingrenzen_ratgeber" data-cta-message="private_overlap">Namore für iPhone laden</a>
+      <a class="btn btn-ghost" href={PLAY(campaign)} data-cta-location="eingrenzen_ratgeber" data-cta-message="private_overlap">Bei Google Play laden</a>
+    </p>
+
+    <h2>Häufige Fragen</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="more-to-read"><a href={enPath} lang="en">Read this guide in English</a></p>
+
+    <ClusterFoot current="namensliste-eingrenzen" />
+  </article>
+</BaseLayout>

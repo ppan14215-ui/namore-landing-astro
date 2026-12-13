@@ -1,0 +1,144 @@
+---
+/**
+ * /tools/sibling-name-finder: names that go with the older siblings.
+ * Built 2026-12-13 (cluster C sibling, docs/growth/KEYWORD_MAP.csv: "sibling
+ * names that go together", "brother name for", "sister name for"). SERPs are
+ * static lists; this works from the family's own names. DE twin:
+ * /de/tools/geschwisternamen-finder.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiblingFinder from '../../components/SiblingFinder.astro';
+
+const B = 'https://www.namore.app';
+const canonical = `${B}/tools/sibling-name-finder`;
+const alternates = [
+  { hreflang: 'en', href: canonical },
+  { hreflang: 'de', href: `${B}/de/tools/geschwisternamen-finder` },
+  { hreflang: 'x-default', href: canonical },
+];
+
+const faqs = [
+  {
+    q: 'How do I find a name that goes with my other children’s names?',
+    a: 'Look for a name with the same style and a similar origin, about as common as the names you already chose, but with a different first letter and a different ending. That keeps the names a set without making them sound like a matching pair. The finder applies exactly these rules to your children’s names.',
+  },
+  {
+    q: 'Should siblings have names with the same first letter?',
+    a: 'It is a matter of taste, but same initials cause everyday mix-ups: post, school lists, labelled lunch boxes and calling the right child from the next room. That is why the finder only suggests names that start with a different letter.',
+  },
+  {
+    q: 'Can sibling names rhyme?',
+    a: 'Rhyming names like Max and Rex or Lena and Nina sound cute when the children are small and often feel like a costume later. The finder leaves out names that rhyme with or end like an older sibling’s name.',
+  },
+  {
+    q: 'What if my older child’s name is rare or not in your list?',
+    a: 'You can still add it. Then the finder checks sound and letters for that name and takes style and origin from the siblings it does know. With only unknown names it suggests well-used names with a clear sound.',
+  },
+  {
+    q: 'Is anything I type saved?',
+    a: 'The names stay in this browser tab. Favourites are saved on this device only and never sent anywhere. We only count that the tool was used and how many siblings it had.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${B}/` },
+        { '@type': 'ListItem', position: 2, name: 'Sibling name finder', item: canonical },
+      ],
+    },
+    {
+      '@type': 'WebApplication',
+      name: 'Sibling name finder',
+      url: canonical,
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Any (web browser)',
+      inLanguage: 'en',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: 'Enter your older children’s names and see baby names that go with them: same style or origin, similar popularity, different first letter, no rhymes.',
+      publisher: { '@type': 'Organization', name: 'Namore', url: `${B}/` },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Sibling Name Finder: Names That Go Together | Namore"
+  description="Enter your older children's names and see baby names that fit beside them: same style or origin, different first letter, no rhymes. Free, no sign-up."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-kicker">Free tool · for brothers and sisters</p>
+      <h1>Sibling name finder</h1>
+      <p class="post-standfirst">
+        A good sibling name shares the style of the names you already chose, is about as common,
+        and still sounds like its own person: a different first letter, a different ending, no
+        rhyme. Add your children and watch each suggestion take its place beside them.
+      </p>
+    </header>
+
+    <SiblingFinder lang="en" />
+
+    <h2>What makes sibling names go together</h2>
+    <p>
+      Sibling names work as a set when they come from the same world. That can be a shared origin
+      (two Latin names, two Irish names), a shared feel (both classic, both soft, both short), or
+      simply a similar level of popularity, so one child doesn't carry the name everybody has and
+      the other a name nobody has heard of.
+    </p>
+    <p>
+      At the same time each name should stand on its own. The finder checks every suggestion
+      against each older sibling and leaves out:
+    </p>
+    <ul>
+      <li><strong>The same first letter</strong>, which causes mix-ups on post, lists and labels.</li>
+      <li><strong>Rhymes and the same ending</strong>, like Max and Rex or Lena and Nina.</li>
+      <li><strong>The same name in another spelling</strong>, like Sophie and Sofia, or a short form of it.</li>
+      <li><strong>A big jump in syllables</strong>, so one long name doesn't sit next to two very short ones.</li>
+    </ul>
+    <p>
+      Every suggestion comes with one line on why it fits, taken from our catalogue of 18,500+
+      names: the origin it shares with a sibling, or the style it has in common. Tap through to any
+      name for its meaning and origin.
+    </p>
+
+    <h2>Say them out loud</h2>
+    <p>
+      Before you decide, call all the names in a row, the way you will at dinner time: "Emma, Paul,
+      Ida, come here". If one name trips you up, it will trip you up for years. If you also want to
+      hear the name with your last name, try the <a href="/tools/first-and-last-name-checker">first
+      and last name checker</a>.
+    </p>
+    <p>
+      Not sure which style you are drawn to in the first place? The <a href="/tools/baby-name-style-quiz">baby
+      name style quiz</a> helps you name it. Down to a few favourites as a couple? <a href="/tools/baby-name-ranker">Rank
+      your shortlist together</a>, or read <a href="/blog/how-to-choose-a-baby-name">how to choose
+      a baby name</a>.
+    </p>
+
+    <h2>Common questions</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <nav class="post-foot" aria-label="More from Namore">
+      <p><a href="/tools/baby-name-generator-for-couples">Baby name generator for couples</a> · <a href="/tools/baby-name-ranker">Baby name ranker for two</a> · <a href="/blog/baby-name-styles">Baby name styles</a> · <a href="/blog/how-to-agree-on-a-baby-name">How to agree on a baby name</a> · <a href="/names">Browse 18,500+ baby names</a> · <a href="/de/tools/geschwisternamen-finder" lang="de">Auf Deutsch</a></p>
+    </nav>
+  </article>
+</BaseLayout>

@@ -1,0 +1,240 @@
+---
+/**
+ * /de/blog/internationale-namen-finden
+ *
+ * Neu 2026-12-13 (SEO/GEO-Auftrag). Für zweisprachige Familien: Aussprache,
+ * Schreibweise und Spitznamen in beiden Sprachen prüfen. Beispielnamen aus
+ * unserem Katalog, die der Export vom 13 Dez für viele Länder führt
+ * (Spalte `countries`), verlinkt auf /names/<slug>. Ausspracheangaben sind
+ * Allgemeinwissen; keine Statistiken. Aus deutscher Sicht geschrieben (Umlaute,
+ * w, z, ch), keine Übersetzung der englischen Seite.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ClusterFoot from '../../../components/ClusterFoot.astro';
+import GuideTry from '../../../components/GuideTry.astro';
+import NameChips from '../../../components/NameChips.astro';
+import { APP_STORE, PLAY } from '../../../data/apps-de';
+
+const B = 'https://www.namore.app';
+const path = '/de/blog/internationale-namen-finden';
+const enPath = '/blog/international-baby-names-guide';
+const canonical = B + path;
+const alternates = [
+  { hreflang: 'en', href: B + enPath },
+  { hreflang: 'de', href: B + path },
+  { hreflang: 'x-default', href: B + enPath },
+];
+const campaign = 'international_ratgeber';
+const INTL = '/de/tools/internationale-vornamen';
+
+const n = (list: string) => list.split(' ').map((name) => ({ name }));
+const MAEDCHEN = n('Anna Clara Elena Nina Lara Maya Hana');
+const JUNGEN = n('Leo Noah Adam Emil Felix Amir');
+
+const faqs = [
+  {
+    q: 'Wie finden wir einen Namen, der in zwei Sprachen funktioniert?',
+    a: 'Sucht Namen, die in beiden Sprachen so geschrieben werden, wie man sie spricht, ihre Betonung behalten und nur Laute haben, die beide Sprachen kennen. Dann testet: Lasst jemanden aus jeder Familie den Namen ohne Vorwarnung vorlesen.',
+  },
+  {
+    q: 'Welche Vornamen funktionieren international?',
+    a: 'Kurze Namen mit offenen Vokalen und gängigen Konsonanten: Anna, Clara, Elena, Nina, Lara, Maya, Leo, Noah, Adam und Emil zum Beispiel. Am häufigsten ändern sich j, w, z, ch, th und die Umlaute.',
+  },
+  {
+    q: 'Welche Schreibweise sollen wir nehmen?',
+    a: 'Meist die, die das Land richtig liest, in dem ihr lebt. Dort wird der Name am häufigsten aufgeschrieben: in der Kita, beim Kinderarzt, in der Schule. Leben die Familien in verschiedenen Ländern, ist die einfachste Schreibweise, die beide lesen können, oft die sicherste.',
+  },
+  {
+    q: 'Was ist mit Spitznamen in einer zweisprachigen Familie?',
+    a: 'Schreibt die Kurzformen auf, die jede Sprache von selbst bildet, und sagt sie laut. Ein Spitzname kann in der einen Sprache harmlos und in der anderen ein Wort sein, also fragt auf beiden Seiten nach.',
+  },
+  {
+    q: 'Können wir einen Namen aus jeder Kultur geben?',
+    a: 'Ja. Viele Familien nehmen einen Rufnamen, der in beiden Sprachen funktioniert, und einen Zweitnamen aus einer Kultur. So bleibt der Alltagsname einfach, und der Familienname hat trotzdem seinen Platz.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Internationale Namen finden: ein Vorname für zwei Sprachen',
+      description: 'Für zweisprachige Familien: wie ihr Aussprache, Schreibweise und Spitznamen eines Vornamens in beiden Sprachen prüft, mit Namen, die gut reisen.',
+      inLanguage: 'de-DE',
+      datePublished: '2026-12-13',
+      dateModified: '2026-12-13',
+      author: { '@type': 'Person', name: 'Julian Ziegler' },
+      publisher: { '@type': 'Organization', name: 'Namore', logo: { '@type': 'ImageObject', url: 'https://www.namore.app/logo@2x.png' } },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    },
+    {
+      '@type': 'FAQPage',
+      inLanguage: 'de-DE',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang="de"
+  title="Internationale Vornamen: ein Name, zwei Sprachen | Namore"
+  description="Für zweisprachige Familien: So prüft ihr Aussprache, Schreibweise und Spitznamen eines Vornamens in beiden Sprachen. Mit Namen, die gut reisen."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post" lang="de">
+    <header class="post-head">
+      <p class="post-kicker">Ratgeber · aktualisiert am 13. Dezember 2026</p>
+      <h1>Internationale Namen finden: ein Vorname für zwei Sprachen</h1>
+    </header>
+
+    <div class="post-answer">
+      <p>
+        <strong>Kurz gesagt:</strong> Ein Name funktioniert in zwei Sprachen, wenn er in beiden
+        so geschrieben wird, wie man ihn spricht, seine Betonung behält und nur Laute hat, die
+        beide Sprachen kennen. Kurze Namen mit offenen Vokalen wie Anna, Elena, Leo oder Noah
+        schaffen das meistens. Sicher seid ihr, wenn jemand aus jeder Familie den Namen ohne
+        Vorwarnung vorliest und ihr auch die Spitznamen in beiden Sprachen geprüft habt.
+      </p>
+      <p class="post-disclosure">
+        Geschrieben von Namore. Wir machen eine Babynamen-App für Paare. Die Beispielnamen
+        stammen aus unserem Katalog und sind dort für viele Länder verzeichnet.
+      </p>
+    </div>
+
+    <h2>Was macht einen Namen zweisprachig?</h2>
+    <p>Vier Dinge, ungefähr in der Reihenfolge, in der sie Ärger machen:</p>
+    <ul>
+      <li>Die Buchstaben werden gleich gelesen. Verdächtig sind vor allem j, w, z, ch, th und die Umlaute.</li>
+      <li>Die Betonung bleibt, wo sie ist. Manche Namen wandern von einer Sprache zur anderen auf eine andere Silbe.</li>
+      <li>Beide Sprachen haben die Laute. Fehlt einer, wird er durch einen ähnlichen ersetzt.</li>
+      <li>Weder der Name noch sein Spitzname ist in der anderen Sprache ein seltsames Wort.</li>
+    </ul>
+    <p>
+      Ein Name kann an einem Punkt hängen und trotzdem gut sein. Ihr wollt es nur vor der
+      Geburtsanzeige wissen, nicht danach.
+    </p>
+
+    <h2>Namen, die gut reisen</h2>
+    <p>
+      Diese Namen klingen in vielen Sprachen fast gleich, und unser Katalog führt jeden von ihnen
+      für eine lange Reihe von Ländern. Tippt auf einen Namen für Bedeutung und Herkunft.
+    </p>
+    <NameChips label="Mädchennamen, die gut reisen" names={MAEDCHEN} />
+    <NameChips label="Jungennamen, die gut reisen" names={JUNGEN} />
+    <p>
+      Was sie gemeinsam haben: zwei oder drei Silben, klare Vokale, Konsonanten, die jede
+      europäische Sprache kennt, und keine stummen Buchstaben.
+    </p>
+
+    <GuideTry
+      lang="de"
+      feature
+      href={INTL}
+      title="Internationale Vornamen"
+      text="Findet Namen, die in den Ländern und Sprachen funktionieren, die eurer Familie wichtig sind. Kostenlos, im Browser."
+      cta="Internationale Namen finden"
+    />
+
+    <h2>Welche Buchstaben ändern sich zwischen Sprachen?</h2>
+    <p>Die meisten Überraschungen machen eine Handvoll Buchstaben. Ein paar Beispiele:</p>
+    <ul>
+      <li>
+        J: <a href="/names/jakob">Jakob</a> und <a href="/names/jonas">Jonas</a> beginnen bei
+        uns mit einem weichen j, auf Englisch mit „Dsch“.
+      </li>
+      <li>
+        W: <a href="/names/wilma">Wilma</a> sprechen wir mit w wie in Wasser, englisch klingt
+        das w eher wie ein kurzes u.
+      </li>
+      <li>
+        Z: <a href="/names/zoe">Zoe</a> beginnt im Deutschen meist mit „Ts“, im Englischen und
+        Französischen mit einem weichen s.
+      </li>
+      <li>
+        Th: <a href="/names/theo">Theo</a> ist bei uns „Teo“, im Englischen beginnt er mit dem
+        gelispelten th.
+      </li>
+      <li>
+        Umlaute: ä, ö und ü gibt es in vielen Sprachen nicht. Ein Name mit Umlaut wird dort
+        anders geschrieben und anders gesprochen.
+      </li>
+    </ul>
+
+    <h2>Wie testen wir einen Namen in beiden Sprachen?</h2>
+    <p>Drei kurze Tests fangen das meiste ab:</p>
+    <ol>
+      <li>
+        Vorlesen. Schreibt den Namen auf und zeigt ihn je einer Person aus beiden Familien, ohne
+        ihn vorher zu sagen. Sprechen beide ihn so, wie ihr ihn meint, passt die Schreibweise.
+      </li>
+      <li>
+        Diktat. Sagt den Namen und lasst ihn aufschreiben. Schreiben ihn beide Seiten so wie ihr,
+        muss euer Kind ihn später nicht dauernd buchstabieren.
+      </li>
+      <li>
+        Spitznamen. Fragt beide Seiten, wie sie ein Kind mit diesem Namen kurz rufen würden. Sagt
+        diese Kurzformen dann in beiden Sprachen.
+      </li>
+    </ol>
+    <p>
+      Macht alle drei auch mit eurem Nachnamen. Ein Vorname kann gut reisen und neben einem
+      Nachnamen aus der anderen Sprache trotzdem holpern. Die Prüfungen dafür stehen in
+      <a href="/de/blog/babyname-passend-zum-nachnamen">Babyname passend zum Nachnamen</a>.
+    </p>
+
+    <h2>Welche Schreibweise nehmen wir?</h2>
+    <p>
+      Viele Namen gibt es in mehreren Schreibweisen: <a href="/names/sofia">Sofia</a> und
+      <a href="/names/sophia">Sophia</a>, <a href="/names/lukas">Lukas</a> und
+      <a href="/names/lucas">Lucas</a>. Eine einfache Regel: Nehmt die Schreibweise, die das
+      Land richtig liest, in dem ihr lebt. Dort wird der Name am häufigsten aufgeschrieben.
+    </p>
+    <p>
+      Akzente wie in Amélie oder das ë in Zoë sehen schön aus, aber Tastaturen, Formulare und
+      Systeme in anderen Ländern lassen sie oft weg. Stört euch das, nehmt die Schreibweise ohne.
+    </p>
+
+    <h2>Ein Name aus jeder Kultur?</h2>
+    <p>
+      Deckt kein einzelner Name beide Seiten ab, teilt die Aufgabe. Ein Rufname, der in beiden
+      Sprachen funktioniert, für den Alltag, und ein Zweitname, der zu einer Familie gehört: der
+      Name einer Großmutter, ein Name aus der Heimatstadt. So bleibt der Alltag einfach, und die
+      Familie hat trotzdem ihren Platz.
+    </p>
+
+    <h2>Gemeinsam suchen, aus zwei Sprachen</h2>
+    <p>
+      In Namore wischt jeder auf dem eigenen Handy durch über 18.500 Namen, eure Likes bleiben
+      verdeckt, und nur Namen, die ihr beide mögt, werden zum Treffer. Kommt ihr aus zwei
+      Sprachen, sind die Treffer oft genau die Namen, die schon für beide funktionieren. In einer
+      Endrunde bringt ihr sie in eine Reihenfolge. Kostenlos starten, ohne Konto, ohne Werbung,
+      für iPhone und Android.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-ink" href={APP_STORE(campaign)} data-cta-location="international_ratgeber" data-cta-message="private_overlap">Namore für iPhone laden</a>
+      <a class="btn btn-ghost" href={PLAY(campaign)} data-cta-location="international_ratgeber" data-cta-message="private_overlap">Bei Google Play laden</a>
+    </p>
+    <p>
+      Weitere Richtungen zum Suchen zeigt unser Überblick
+      <a href="/de/blog/namensstile">Namensstile</a>.
+    </p>
+
+    <h2>Häufige Fragen</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="more-to-read"><a href={enPath} lang="en">Read this guide in English</a></p>
+
+    <ClusterFoot current="internationale-namen-finden" />
+  </article>
+</BaseLayout>

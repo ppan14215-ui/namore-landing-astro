@@ -1,0 +1,243 @@
+---
+/**
+ * /blog/international-baby-names-guide
+ *
+ * Added 2026-12-13 (SEO/GEO mandate). For bilingual and international
+ * families: how to check a name's sound, spelling and nicknames in two
+ * languages. Example names are from our catalogue, chosen because the export
+ * of 13 Dec 2026 lists them for many countries (`countries` column); each
+ * links to its /names/<slug> page. Pronunciation notes are general
+ * knowledge, no statistics.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClusterFootEn from '../../components/ClusterFootEn.astro';
+import GuideTry from '../../components/GuideTry.astro';
+import NameChips from '../../components/NameChips.astro';
+
+const B = 'https://www.namore.app';
+const path = '/blog/international-baby-names-guide';
+const dePath = '/de/blog/internationale-namen-finden';
+const canonical = B + path;
+const alternates = [
+  { hreflang: 'en', href: B + path },
+  { hreflang: 'de', href: B + dePath },
+  { hreflang: 'x-default', href: B + path },
+];
+const campaign = 'international_guide';
+const appStore = `https://apps.apple.com/app/id6766572995?utm_source=blog&utm_medium=organic&utm_campaign=${campaign}`;
+const play = `https://play.google.com/store/apps/details?id=com.julian.namore&utm_source=blog&utm_medium=organic&utm_campaign=${campaign}`;
+const INTL = '/tools/international-baby-names';
+
+const n = (list: string) => list.split(' ').map((name) => ({ name }));
+const GIRLS = n('Anna Clara Elena Nina Lara Maya Hana');
+const BOYS = n('Leo Noah Adam Emil Felix Amir');
+
+const faqs = [
+  {
+    q: 'How do we find a baby name that works in two languages?',
+    a: 'Look for names that are spelled the way they are said in both languages, keep their stress in both, and use only sounds both languages have. Then test them: ask someone from each side of the family to read the name cold and say it back.',
+  },
+  {
+    q: 'Which baby names work in many languages?',
+    a: 'Short names with open vowels and common consonants travel best: Anna, Clara, Elena, Nina, Lara, Maya, Leo, Noah, Adam and Emil are examples. Letters like j, w, th and ch are the ones that change most between languages.',
+  },
+  {
+    q: 'Should we pick the spelling of one language?',
+    a: 'Usually pick the spelling that the country you live in will read correctly, since that is where the name is written most. If the families are in different countries, the simplest spelling that both can read is often the safest.',
+  },
+  {
+    q: 'What about nicknames in a bilingual family?',
+    a: 'List the short forms each language will naturally make and say them out loud. A nickname can be harmless in one language and a word in the other, so check with a native speaker on each side.',
+  },
+  {
+    q: 'Can we give one name from each culture?',
+    a: 'Yes. Many families use a first name that works in both languages and a middle name from one culture, so the everyday name is easy and the family name still has a place.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'International baby names: how to find a name that works in two languages',
+      description: 'For bilingual families: how to check a baby name’s pronunciation, spelling and nicknames in both languages, with names that travel well.',
+      inLanguage: 'en',
+      datePublished: '2026-12-13',
+      dateModified: '2026-12-13',
+      author: { '@type': 'Person', name: 'Julian Ziegler' },
+      publisher: { '@type': 'Organization', name: 'Namore', logo: { '@type': 'ImageObject', url: 'https://www.namore.app/logo@2x.png' } },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="International Baby Names for Two Languages | Namore"
+  description="For bilingual families: how to check a baby name's pronunciation, spelling and nicknames in both languages, with names that travel well."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-kicker">Guide · updated 13 December 2026</p>
+      <h1>International baby names: finding one that works in two languages</h1>
+    </header>
+
+    <div class="post-answer">
+      <p>
+        <strong>The short answer:</strong> a name works in two languages when it is spelled the
+        way it sounds in both, keeps its stress in both and uses only sounds both languages have.
+        Short names with open vowels, like Anna, Elena, Leo or Noah, usually pass. To be sure,
+        ask someone from each side of the family to read the name cold and say it back, and
+        check the nicknames each language will make.
+      </p>
+      <p class="post-disclosure">
+        Written by Namore. We make a baby name app for couples. Example names come from our
+        catalogue and are listed there for many countries.
+      </p>
+    </div>
+
+    <h2>What makes a name work in two languages?</h2>
+    <p>Four things, roughly in order of how often they cause trouble:</p>
+    <ul>
+      <li>The letters are read the same way. J, w, v, th, ch and r are the usual suspects.</li>
+      <li>The stress stays put. Some names shift stress from one language to the next.</li>
+      <li>Both languages have the sounds. A sound one language lacks gets replaced by a near one.</li>
+      <li>The name, or its nickname, is not an odd word in the other language.</li>
+    </ul>
+    <p>
+      A name can fail one of these and still be a good choice. You just want to know before the
+      birth announcement, not after.
+    </p>
+
+    <h2>Names that travel well</h2>
+    <p>
+      These names sound much the same across many languages, and our catalogue lists each of
+      them for a long row of countries. Tap one to see its meaning and origin.
+    </p>
+    <NameChips label="Girls’ names that travel well" names={GIRLS} />
+    <NameChips label="Boys’ names that travel well" names={BOYS} />
+    <p>
+      What they share: two syllables or three, clear vowels, consonants every European
+      language has, and spellings with no silent letters.
+    </p>
+
+    <GuideTry
+      href={INTL}
+      feature
+      title="International baby names"
+      text="Find names that work across the countries and languages that matter to your family. Free, in your browser."
+      cta="Find international names"
+    />
+
+    <h2>Which letters change between languages?</h2>
+    <p>
+      Most surprises come from a handful of letters. A few examples from names that are in use
+      in many countries:
+    </p>
+    <ul>
+      <li>
+        J: <a href="/names/jakob">Jakob</a> and <a href="/names/jonas">Jonas</a> start with a y
+        sound in German and the Nordic languages, and with a j sound in English.
+      </li>
+      <li>
+        Th: <a href="/names/theo">Theo</a> is THEE-oh in English, but TAY-oh in German, French
+        or Spanish, which have no th sound.
+      </li>
+      <li>
+        Ch: <a href="/names/charlotte">Charlotte</a> keeps its sh sound in English, French and
+        German, but the ending changes: two syllables in English and French, often three in
+        German.
+      </li>
+      <li>
+        Silent letters: <a href="/names/sean">Sean</a> and
+        <a href="/names/siobhan">Siobhan</a> are lovely Irish names, but someone reading them
+        for the first time in another language will usually get them wrong.
+      </li>
+    </ul>
+
+    <h2>How do we test a name in both languages?</h2>
+    <p>Three quick tests catch most problems:</p>
+    <ol>
+      <li>
+        Cold read. Write the name down and show it to a native speaker from each side, without
+        saying it first. Ask them to read it out loud. If both say what you meant, the spelling
+        works.
+      </li>
+      <li>
+        Dictation. Say the name to someone from each side and ask them to write it. If they spell
+        it the way you would, nobody will spend their life spelling it out.
+      </li>
+      <li>
+        Nicknames. Ask each side what they would call a child with this name for short. Then say
+        those nicknames in both languages, too.
+      </li>
+    </ol>
+    <p>
+      Do all three with your last name as well. A first name can travel well and still sound odd
+      next to a surname from the other language. Our guide to
+      <a href="/blog/first-and-last-name-combinations">first and last name combinations</a> has
+      the checks for that.
+    </p>
+
+    <h2>Which spelling should we choose?</h2>
+    <p>
+      Many names come in several spellings: <a href="/names/sofia">Sofia</a> and
+      <a href="/names/sophia">Sophia</a>, <a href="/names/lucas">Lucas</a> and
+      <a href="/names/lukas">Lukas</a>, <a href="/names/zoe">Zoe</a> and Zoë. A simple rule: pick the spelling the country you live in
+      reads correctly, since that is where the name gets written down most, at nursery, at the
+      doctor, at school.
+    </p>
+    <p>
+      Accents like the é in Amélie or the ë in Zoë look beautiful, but keyboards, forms and
+      systems in other countries often drop them. If that would bother you, choose the spelling
+      without.
+    </p>
+
+    <h2>One name from each culture?</h2>
+    <p>
+      If no single name covers both sides, split the job. Give a first name that works in both
+      languages for everyday life, and a middle name that belongs to one family: a grandparent’s
+      name, a name from a home town. The everyday name stays easy, and the family name still has
+      a place.
+    </p>
+
+    <h2>Finding names together, from two backgrounds</h2>
+    <p>
+      In Namore, each of you swipes through 18,500+ names on your own phone, your likes stay
+      hidden, and only names you both liked become matches. When you come from two languages,
+      the matches are often the names that already work for both of you. A final round ranks
+      them. Free to start, no account, no ads, on iPhone and Android.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-ink" href={appStore} data-cta-location="international_guide" data-cta-message="private_overlap">Get Namore for iPhone</a>
+      <a class="btn btn-ghost" href={play} data-cta-location="international_guide" data-cta-message="private_overlap">Get it on Google Play</a>
+    </p>
+    <p>
+      For more directions to look in, see our overview of
+      <a href="/blog/baby-name-styles">baby name styles</a>, or browse names by
+      <a href="/names/origin">origin</a>.
+    </p>
+
+    <h2>Common questions</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="more-to-read"><a href={dePath} lang="de">Diesen Ratgeber auf Deutsch lesen</a></p>
+
+    <ClusterFootEn current="international-baby-names-guide" />
+  </article>
+</BaseLayout>

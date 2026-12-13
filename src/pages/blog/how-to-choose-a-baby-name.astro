@@ -1,0 +1,282 @@
+---
+/**
+ * /blog/how-to-choose-a-baby-name
+ *
+ * Added 2026-12-13 (SEO/GEO mandate, backlog B5). The core "how do we find the
+ * right name" guide for couples: one method from first ideas to the final
+ * decision, with every free tool linked at the step where it helps.
+ * Keyword map rows 2-13 ("how to choose a baby name", "how do we find the
+ * perfect baby name", "how to choose a baby name together" ...).
+ * No statistics on purpose: we have none we could verify.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClusterFootEn from '../../components/ClusterFootEn.astro';
+import GuideTry from '../../components/GuideTry.astro';
+
+const B = 'https://www.namore.app';
+const path = '/blog/how-to-choose-a-baby-name';
+const dePath = '/de/blog/wie-finden-wir-den-richtigen-namen';
+const canonical = B + path;
+const alternates = [
+  { hreflang: 'en', href: B + path },
+  { hreflang: 'de', href: B + dePath },
+  { hreflang: 'x-default', href: B + path },
+];
+const campaign = 'choose_guide';
+const appStore = `https://apps.apple.com/app/id6766572995?utm_source=blog&utm_medium=organic&utm_campaign=${campaign}`;
+const play = `https://play.google.com/store/apps/details?id=com.julian.namore&utm_source=blog&utm_medium=organic&utm_campaign=${campaign}`;
+
+const T = {
+  quiz: '/tools/baby-name-style-quiz',
+  generator: '/tools/baby-name-generator-for-couples',
+  intl: '/tools/international-baby-names',
+  sibling: '/tools/sibling-name-finder',
+  surname: '/tools/first-and-last-name-checker',
+  ranker: '/tools/baby-name-ranker',
+};
+
+const faqs = [
+  {
+    q: 'How do we choose a baby name together?',
+    a: 'Agree on a few rules first, find out which style you both like, then collect names separately and keep only the ones on both lists. Test each with your last name, rank the shortlist separately and live with the top two for a week before you decide.',
+  },
+  {
+    q: 'What should we consider when naming a baby?',
+    a: 'How it sounds with your last name, whether it is easy to spell and say in the languages around you, the initials, likely nicknames, the meaning and origin, how common it is where you live, and whether it fits with any siblings.',
+  },
+  {
+    q: 'When should we start looking for a baby name?',
+    a: 'Whenever you feel like it. Many couples start browsing in the second trimester, which leaves time to collect separately, narrow down and test a name in daily life without pressure.',
+  },
+  {
+    q: 'How do we know a name is the right one?',
+    a: 'When you still like it after using it for a week: saying it with your last name, calling it out, writing it down. If the same name comes out on top when you each rank your shortlist twice, a week apart, that is a strong sign.',
+  },
+  {
+    q: 'What if we still can’t agree?',
+    a: 'Go back to private lists and keep only the names on both. Give each other a few vetoes, rank the rest separately and talk about the name with the biggest gap last. Our guide on agreeing on a baby name walks through this step by step.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'How to choose a baby name together',
+      description: 'A practical step-by-step method for couples, from first ideas to the final decision: rules, style, separate lists, the last-name test, narrowing down and the test week.',
+      inLanguage: 'en',
+      datePublished: '2026-12-13',
+      dateModified: '2026-12-13',
+      author: { '@type': 'Person', name: 'Julian Ziegler' },
+      publisher: { '@type': 'Organization', name: 'Namore', logo: { '@type': 'ImageObject', url: 'https://www.namore.app/logo@2x.png' } },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="How to Choose a Baby Name: a Step-by-Step Guide | Namore"
+  description="How do we find the right baby name? A practical method for couples: rules, style, separate lists, the last-name test, narrowing down and a test week."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-kicker">Guide · updated 13 December 2026</p>
+      <h1>How to choose a baby name together</h1>
+    </header>
+
+    <div class="post-answer">
+      <p>
+        <strong>The short answer:</strong> decide what the name has to do before you talk about
+        names, find the style you both like, then collect names separately and keep only the ones
+        on both lists. Say each one with your last name, rank the shortlist separately and live
+        with your top two for a week. The name you still like at the end of that week is
+        usually the one.
+      </p>
+      <p class="post-disclosure">
+        Written by Namore. We make a baby name app for couples, so we have an interest here. Every
+        step below works with a pen and paper; where a free tool saves time, we link it.
+      </p>
+    </div>
+
+    <h2>Where do we start?</h2>
+    <p>
+      Not with a list of names. Most couples start by throwing names at each other, and that
+      turns choosing into reacting: one suggests, the other says no, and soon every name carries
+      a little history. The method below keeps you apart where it helps (finding names) and
+      together where it matters (rules and the final decision).
+    </p>
+    <p>
+      It has six steps. You can do the first two in an evening, the third over a week or two,
+      and the rest whenever you are ready.
+    </p>
+
+    <h2>Step 1: Agree on what the name has to do</h2>
+    <p>
+      Sit down for fifteen minutes with one rule: no names allowed. Talk about what the name
+      should and should not be. Typical questions:
+    </p>
+    <ul>
+      <li>Does it have to work in more than one language, for example both of your families’?</li>
+      <li>Do you want a name people know, or one they rarely hear?</li>
+      <li>Is there room for a family name, as a first or a middle name?</li>
+      <li>Any names that are out for personal reasons: exes, colleagues, pets?</li>
+      <li>Does it need to go with an older sibling’s name?</li>
+    </ul>
+    <p>
+      Rules are much easier to agree on than names. And later, when a name fails a rule, the rule
+      said no, not your partner. If you already find yourselves stuck, our guide on
+      <a href="/blog/how-to-agree-on-a-baby-name">how to agree on a baby name</a> goes deeper
+      into this part.
+    </p>
+
+    <h2>Step 2: Find the style you both like</h2>
+    <p>
+      Before you look at hundreds of names, find out what kind of name you are drawn to: classic,
+      vintage, modern, nature, international, short and strong, soft and romantic. Two people
+      often like the same style without liking the same names, and knowing that gives you a
+      shared direction. Our overview of <a href="/blog/baby-name-styles">baby name styles</a>
+      shows each one with real examples.
+    </p>
+    <GuideTry
+      href={T.quiz}
+      feature
+      title="Baby name style quiz"
+      text="Find out which naming style you lean towards, with real names to start from. Free, in your browser."
+      cta="Find your style"
+    />
+
+    <h2>Step 3: Collect names separately</h2>
+    <p>
+      Now each of you keeps a private list for a week or two. A note on your phone is enough. Add
+      every name you like, including half-likes, and do not share. Browse whatever you enjoy:
+      <a href="/names/popular">popular names</a>, names by <a href="/names/origin">origin</a>,
+      old family trees, books, film credits.
+    </p>
+    <p>A few free tools help with specific situations:</p>
+    <ul>
+      <li>
+        <a href={T.generator}>Baby name generator for couples</a>: name ideas for two people at once.
+      </li>
+      <li>
+        <a href={T.intl}>International baby names</a>: names that work across languages, if you
+        are a bilingual family. More in our guide to
+        <a href="/blog/international-baby-names-guide">finding international names</a>.
+      </li>
+      <li>
+        <a href={T.sibling}>Sibling name finder</a>: names that sit well next to an older
+        brother’s or sister’s name.
+      </li>
+    </ul>
+    <p>
+      Then compare. Keep only the names that are on both lists: two yeses or it is a no. If the
+      overlap is small, read each other’s lists and mark every name you could live with, still
+      without discussing.
+    </p>
+
+    <h2>Step 4: Say every name with your last name</h2>
+    <p>
+      A name that sounds lovely on its own can stumble next to your surname. Say the full name
+      out loud three times, at normal speed. Listen for the rhythm, for sounds that run together
+      where the first name meets the last, and write down the initials. Check the nickname
+      people will actually use, too.
+    </p>
+    <GuideTry
+      href={T.surname}
+      title="First and last name checker"
+      text="See how a first name sounds next to your last name before you fall for it. Free, in your browser."
+      cta="Check your full name"
+    />
+    <p>
+      The full set of checks is in our guide to
+      <a href="/blog/first-and-last-name-combinations">first and last name combinations</a>.
+    </p>
+
+    <h2>Step 5: Narrow the list down to two</h2>
+    <p>
+      By now you might have ten names you both like. That is a good problem, but you still need
+      one. Cut anything that failed a rule or the last-name test. Then each of you ranks what is
+      left, separately, without seeing the other’s order. Add up the places: the lowest total is
+      your strongest shared name.
+    </p>
+    <p>
+      Choosing between two names at a time is easier than ordering ten at once. Our guide on
+      <a href="/blog/how-to-narrow-down-baby-names">how to narrow down baby names</a> covers
+      the details, and the ranker does the comparing for you.
+    </p>
+    <GuideTry
+      href={T.ranker}
+      title="Baby name ranker for two"
+      text="Each of you picks between two names at a time on one phone, with your order hidden from the other. At the end you see your strongest shared name."
+      cta="Rank your shortlist"
+    />
+
+    <h2>Step 6: Live with your top two for a week</h2>
+    <p>
+      Take the last two names for a test drive. Use one on Monday, the other on Thursday. Say
+      them with your last name, call them across the room, write them on an imaginary birthday
+      card, try them as a coffee order. Notice which one you reach for without thinking.
+    </p>
+    <p>
+      At the end of the week, rank the two again. If the same name wins twice, you have your
+      answer. If not, that is fine too: many parents wait to meet the baby with two names ready.
+    </p>
+
+    <h2>What should we think about before we decide?</h2>
+    <p>A final check, once you have a favourite:</p>
+    <ul>
+      <li>Will people spell it right after hearing it once?</li>
+      <li>Which nicknames will it get, and do you like them?</li>
+      <li>Do the initials, first, middle and last, spell anything?</li>
+      <li>What does it mean, and where does it come from? Every <a href="/names">name page</a> on our site lists both.</li>
+      <li>Do you mind if two children in a class share it?</li>
+      <li>Does it sit well next to an older sibling’s name, without rhyming?</li>
+    </ul>
+
+    <h2>What makes choosing harder?</h2>
+    <p>
+      Sharing names too early, mostly. Your partner reacts before they have a view of their
+      own. Asking everyone you know comes a close second: each opinion adds a voice to a
+      decision that belongs to two people.
+    </p>
+    <p>
+      And don’t hunt for the perfect name. Every name has a catch somewhere. Look for the one
+      you both keep coming back to, and don’t settle it late at night just to end a
+      discussion. Those decisions tend to come back.
+    </p>
+
+    <h2>If you would rather do this on your phones</h2>
+    <p>
+      Step 3 is what Namore is built for. Each of you swipes through 18,500+ names on your own
+      phone, your likes stay hidden, and only names you both liked become matches. A final round
+      ranks your matches. It is free to start, needs no account and shows no ads, on iPhone and
+      Android.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-ink" href={appStore} data-cta-location="choose_guide" data-cta-message="private_overlap">Get Namore for iPhone</a>
+      <a class="btn btn-ghost" href={play} data-cta-location="choose_guide" data-cta-message="private_overlap">Get it on Google Play</a>
+    </p>
+
+    <h2>Common questions</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="more-to-read"><a href={dePath} lang="de">Diesen Ratgeber auf Deutsch lesen</a></p>
+
+    <ClusterFootEn current="how-to-choose-a-baby-name" />
+  </article>
+</BaseLayout>

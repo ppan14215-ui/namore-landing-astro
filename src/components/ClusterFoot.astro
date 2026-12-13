@@ -1,4 +1,5 @@
 ---
+import { TOOLS_DE, GUIDES_DE } from '../data/tools';
 /**
  * ClusterFoot — "Weiterlesen" block + sources note for the German cluster.
  *
@@ -21,16 +22,6 @@ export interface Props {
 const { current } = Astro.props;
 
 const links: { href: string; label: string; blurb: string }[] = [
-  {
-    href: '/de/tools/babynamen-ranking',
-    label: 'Babynamen zu zweit ranken',
-    blurb: 'Kostenloses Werkzeug: getrennt sortieren, gemeinsamen Favoriten sehen.',
-  },
-  {
-    href: '/de/blog/babynamen-einigen',
-    label: 'Wenn ihr euch nicht einigen könnt',
-    blurb: 'Eine Methode in sechs Schritten.',
-  },
   {
     href: '/de/blog/beste-babynamen-apps',
     label: 'Babynamen-Apps 2026 im Vergleich',
@@ -67,11 +58,6 @@ const links: { href: string; label: string; blurb: string }[] = [
     blurb: 'Was hinter den KI-Versprechen steckt.',
   },
   {
-    href: '/de/blog/babyname-passend-zum-nachnamen',
-    label: 'Passend zum Nachnamen',
-    blurb: 'Fünf Prüfungen zum Lautlesen.',
-  },
-  {
     href: '/de/blog/namore-vs-charliesnames',
     label: 'Namore und CharliesNames',
     blurb: 'Über 40 Länder, werbefrei.',
@@ -93,10 +79,17 @@ const links: { href: string; label: string; blurb: string }[] = [
   },
 ];
 
-const rest = links.filter((l) => !l.href.endsWith(current));
+const rest = [...GUIDES_DE, ...links].filter((l) => !l.href.endsWith(current));
+const tools = TOOLS_DE.filter((l) => !l.href.endsWith(current));
 ---
 
 <footer class="post-foot">
+  <h2 class="foot-head">Kostenlose Werkzeuge</h2>
+  <ul class="tool-links">
+    {tools.map((l) => (
+      <li><a href={l.href}>{l.label}</a></li>
+    ))}
+  </ul>
   <h2 class="foot-head">Weiterlesen</h2>
   <ul class="cluster-links">
     {rest.map((l) => (
@@ -117,3 +110,12 @@ const rest = links.filter((l) => !l.href.endsWith(current));
     nichts steht, steht hier „Keine Angabe“. Preise und Funktionen ändern sich.
   </p>
 </footer>
+
+<style is:global>
+  .post-foot .tool-links { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .post-foot .tool-links li { margin: 0; padding: 0; }
+  .post-foot .tool-links li::before { content: none; }
+  .post-foot .tool-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line, rgba(0,0,0,.12)); background: var(--paper, #fff); color: var(--ink); text-decoration: none; font-size: 15px; transition: border-color .2s cubic-bezier(0.22,1,0.36,1); }
+  .post-foot .tool-links a:hover { border-color: var(--ink); }
+  .post-foot .tool-links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+</style>
