@@ -5,6 +5,7 @@
 
 # --- rewrites (status 200, same URL) ---
 /join/:code      /join.v2         200
+/h/:code         /h               200
 /auth/callback   /auth-callback   200
 
 # --- marketing short links ---

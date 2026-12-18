@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Namore, von deiner Hebamme</title>
+<link rel="icon" href="/favicon-32x32.png">
+<style>
+  :root{--bg:#F5EFE6;--paper:#FBF7F0;--ink:#2A2622;--ink2:#5c544b;--terra:#C9785C;--terra-deep:#A85A40;--line:#E3DAC8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+  main{width:100%;max-width:400px;background:var(--paper);border-radius:16px;padding:32px 24px;text-align:left}
+  img.logo{width:48px;height:48px;border-radius:12px;display:block}
+  h1{font:400 28px/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.02em;margin-top:24px;text-wrap:balance}
+  p{font-size:16px;line-height:1.5;color:var(--ink2);margin-top:12px}
+  .btns{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+  a.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;font-size:16px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:#fff}
+  a.btn.primary{background:var(--terra-deep);border-color:var(--terra-deep);color:#fff}
+  a.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .status{font:500 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--ink2);margin-top:24px;min-height:17px}
+  @media (prefers-reduced-motion:no-preference){main{animation:in .25s ease-out}@keyframes in{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/icon-192.png" alt="Namore" width="48" height="48">
+  <h1>Die Namen, die ihr beide liebt.</h1>
+  <p id="lead">Namore ist die Baby-Namen-App für Paare. Hol sie dir im Store.</p>
+  <div class="btns">
+    <a id="btn-ios" class="btn" rel="noopener" href="https://apps.apple.com/app/id6766572995">Für iPhone: App Store</a>
+    <a id="btn-android" class="btn" rel="noopener" href="https://play.google.com/store/apps/details?id=com.julian.namore">Für Android: Google Play</a>
+  </div>
+  <p class="status" id="status" role="status"></p>
+</main>
+
+<script src="/analytics.js"></script>
+<script>
+(function(){
+  /* Midwife card landing (/h/<code>). Counts the scan, then sends the phone to its store with the code attached:
+     - Google Play: install referrer utm_campaign=hb_<CODE>; the app already reads it into PostHog (install_utm_campaign)
+       and RevenueCat ($campaign), so installs and purchases per code need no app change.
+     - App Store: campaign token ct=hb_<CODE>; Apple only counts it with the provider token pt (App Store Connect). */
+  var APPLE_PT = ''; // owner: paste the numeric pt from App Store Connect > App Analytics > Campaigns. Empty = ct only.
+  var APP_ID = '6766572995', PKG = 'com.julian.namore';
+  var raw = (location.pathname.split('/').filter(Boolean).pop() || '') ;
+  if (raw === 'h' || raw === 'h.html') raw = new URLSearchParams(location.search).get('c') || '';
+  var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  var ua = navigator.userAgent || '';
+  var platform = /android/i.test(ua) ? 'android'
+    : (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : 'other';
+  var camp = code ? 'hb_' + code : 'hb_unknown';
+
+  var ios = 'https://apps.apple.com/app/id' + APP_ID + '?ct=' + encodeURIComponent(camp) + (APPLE_PT ? '&pt=' + encodeURIComponent(APPLE_PT) : '') + '&mt=8';
+  var and = 'https://play.google.com/store/apps/details?id=' + PKG + '&referrer=' + encodeURIComponent('utm_source=hebamme&utm_medium=card&utm_campaign=' + camp);
+  document.getElementById('btn-ios').href = ios;
+  document.getElementById('btn-android').href = and;
+  if (platform === 'ios') document.getElementById('btn-ios').classList.add('primary');
+  if (platform === 'android') document.getElementById('btn-android').classList.add('primary');
+
+  var target = platform === 'ios' ? ios : platform === 'android' ? and : '';
+  var status = document.getElementById('status');
+  if (platform === 'other') status.textContent = 'Öffne diese Seite auf deinem Handy, oder wähle deinen Store.';
+  else status.textContent = 'Der Store wird geöffnet …';
+
+  function send(){
+    try {
+      if (window.posthog && window.posthog.capture) {
+        window.posthog.capture('midwife_card_scan', { code: code || null, campaign: camp, platform: platform,
+          store: platform === 'ios' ? 'app_store' : platform === 'android' ? 'google_play' : 'none',
+          apple_pt_set: !!APPLE_PT, landing_url: location.href }, { transport: 'sendBeacon', send_instantly: true });
+      }
+    } catch (e) {}
+  }
+  send();
+  if (target) setTimeout(function(){ location.replace(target); }, 700);
+})();
+</script>
+</body>
+</html>
