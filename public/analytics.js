@@ -108,6 +108,26 @@
     } catch (e) { return ''; }
   }
 
+  /* In-app browsers. TikTok strips the referrer, so a tap on a TikTok bio
+   * link without UTMs landed as `direct`: in the 30 days to 2026-12-19 all
+   * 20 landing views from the TikTok app were `direct` (PostHog
+   * $raw_user_agent). The user agent still names the app, so a visit with
+   * neither UTM nor referrer is credited to that app (channel_method
+   * `inapp_ua`). Threads must stay above Instagram: its agent names both. */
+  var INAPP_UA = [
+    ['tiktok', /musical_ly|BytedanceWebview|TikTok/i],
+    ['threads', /Barcelona/],
+    ['instagram', /Instagram/],
+    ['facebook', /FBAN|FBAV|FB_IAB|FB4A|FBIOS/],
+    ['pinterest', /Pinterest/i],
+    ['snapchat', /Snapchat/i],
+    ['linkedin', /LinkedInApp/i]
+  ];
+
+  function inAppBrowser() {
+    try { return matchList(INAPP_UA, navigator.userAgent || ''); } catch (e) { return ''; }
+  }
+
   function isSameSite(host) {
     return !!host && (host === window.location.hostname || /(^|\.)namore\.app$/.test(host));
   }
@@ -128,8 +148,12 @@
       return { channel: 'campaign', detail: src };
     }
 
-    // 2. No UTM — read the referrer.
-    if (!host) return { channel: 'direct', detail: 'no_referrer' };
+    // 2. No UTM — read the referrer; with no referrer, the in-app browser.
+    if (!host) {
+      var app = inAppBrowser();
+      if (app) return { channel: 'social', detail: app };
+      return { channel: 'direct', detail: 'no_referrer' };
+    }
     if (isSameSite(host)) return { channel: 'internal', detail: host };
 
     var m;
@@ -174,6 +198,8 @@
     channel: cls.channel,
     channel_detail: cls.detail,
     referrer_domain: referrerHost() || '$direct',
+    inapp_browser: inAppBrowser() || 'none',
+    channel_method: utm.utm_source ? 'utm' : (referrerHost() ? 'referrer' : (inAppBrowser() ? 'inapp_ua' : 'none')),
     page_type: pageType(path),
     page_path: path,
     page_lang: pageLang(path),

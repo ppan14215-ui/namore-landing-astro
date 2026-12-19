@@ -113,7 +113,7 @@
     <p class="lede">Namore is a baby-naming app for couples. We built it to be as private as possible: you don't need to create an account to use it, we don't sell your data, and we don't run ads. This page explains exactly what we collect, why, and what you can do about it.</p>
     <div class="meta">
       <span>Effective: 2026-04-25</span>
-      <span>Last updated: 2026-11-17</span>
+      <span>Last updated: 2026-12-18</span>
       <span>Contact: <a href="mailto:hello@namore.app">hello@namore.app</a></span>
     </div>
   </div>
@@ -177,7 +177,11 @@
     <p>Either partner can "pitch" a name directly into the other's deck. When this happens, we store the session ID, the pitcher's user ID, the name, whether it's a super-like, and whether the partner has seen it yet.</p>
     <p>Pitch authorship is kept blind until a match occurs: your partner doesn't know you suggested a name until you both love it.</p>
 
-    <h3>3f. App preferences (stored locally on your device)</h3>
+    <h3>3f. Feedback and messages with us</h3>
+    <p>When you send feedback in the app (from Settings or from a feedback card in the deck), we store your message with your user ID, the app language, your platform (iOS or Android) and where in the app you wrote it. Your feedback opens a conversation with the Namore team: we can answer you in the app, and you see our reply in the "Feedback" chat, with a push notification if you allowed notifications. We only use this to answer you and to improve Namore; we never use it for advertising.</p>
+    <p>To answer in your language, we translate messages with an AI service (Anthropic, Claude). Only the message text is sent for translation, not your email or name. Every reply is reviewed by a person before it is sent.</p>
+
+    <h3>3g. App preferences (stored locally on your device)</h3>
     <p>The following settings are stored in your device's local storage only and are <strong>never sent to our servers</strong>:</p>
     <ul>
       <li>Language preference</li>
@@ -224,11 +228,11 @@
       <li>DPA: signed with Supabase under their standard terms.</li>
     </ul>
 
-    <h3>Vercel (website hosting)</h3>
-    <p>This website (<code>www.namore.app</code> — localized landing pages, privacy policy, terms, Impressum, and name pages) is served by <strong>Vercel</strong> (Vercel Inc., vercel.com). Vercel processes standard web request metadata: IP address, user agent, request path. Vercel does not receive any in-app data — the mobile app talks directly to Supabase.</p>
+    <h3>Cloudflare (website hosting)</h3>
+    <p>This website (<code>www.namore.app</code> — localized landing pages, privacy policy, terms, Impressum, and name pages) is served by <strong>Cloudflare Pages</strong> (Cloudflare, Inc., cloudflare.com). Cloudflare processes standard web request metadata: IP address, user agent, request path. Cloudflare does not receive any in-app data — the mobile app talks directly to Supabase.</p>
     <ul>
-      <li>Vercel Privacy Policy: <a href="https://vercel.com/legal/privacy-policy">vercel.com/legal/privacy-policy</a></li>
-      <li>Vercel-internal access logs are retained per Vercel's standard policy.</li>
+      <li>Cloudflare Privacy Policy: <a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a></li>
+      <li>Cloudflare-internal access logs are retained per Cloudflare's standard policy.</li>
     </ul>
 
     <h3>Website analytics (PostHog, consent-free)</h3>
@@ -246,7 +250,7 @@
     <p>Expo Privacy Policy: <a href="https://expo.dev/privacy">expo.dev/privacy</a></p>
 
     <h3>RevenueCat (in-app purchases)</h3>
-    <p>If you buy the €7.99 unlock, the purchase is processed by Apple's App Store or Google Play. Receipt validation and premium entitlement state run through <strong>RevenueCat</strong> (RevenueCat Inc., revenuecat.com).</p>
+    <p>If you buy the one-time unlock, the purchase is processed by Apple's App Store or Google Play. Receipt validation and premium entitlement state run through <strong>RevenueCat</strong> (RevenueCat Inc., revenuecat.com).</p>
     <ul>
       <li>RevenueCat receives: the platform purchase token from Apple / Google, your <strong>Supabase user UUID</strong> (so the entitlement can be tied back to your account), and the resulting entitlement state.</li>
       <li>RevenueCat does <strong>not</strong> receive your name, email, partner names, votes, matches, or any in-app activity.</li>
@@ -294,6 +298,12 @@
       <li>Legal basis: legitimate interest in operating the app securely and fixing defects (Art. 6(1)(f) GDPR).</li>
     </ul>
 
+    <h3>Anthropic (translation of feedback messages)</h3>
+    <p>To answer feedback in your language, the text of feedback messages and of our replies is translated with <strong>Claude</strong> (Anthropic PBC, USA, anthropic.com). Only the message text is processed, not your email, name or user ID. Every reply is reviewed by a person before it is sent (see Section 3f).</p>
+    <ul>
+      <li>Anthropic Privacy Policy: <a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a></li>
+    </ul>
+
     <p>No advertising networks, no third-party trackers, and no cross-app or cross-site tracking SDKs are active in the app.</p>
 
     <h2>7. Namore in ChatGPT and Claude</h2>
@@ -303,7 +313,7 @@
     <ul>
       <li><strong>The search the assistant sends us</strong>: the filters it picked from your request (for example girl or boy, origins, countries, style words, popularity trend, first letters, maximum length, how many names, language) and, if it asks about specific names, those names. We never receive your messages or the rest of the conversation.</li>
       <li><strong>Deck activity</strong>: your swipes stay in the chat window and are not sent to us one by one. When you finish a deck, tap "More names like these", or tap a link to Namore, the deck sends one anonymous event with the action, the number of cards and swipes, and the names you loved in that deck.</li>
-      <li><strong>Technical request data</strong>: like any web service, the servers that host the chat app (Supabase, and Vercel for requests through <code>www.namore.app</code>) process the IP address and user agent of the request to deliver it. We do not store IP addresses ourselves. We read the user agent only to tell whether a request came from ChatGPT or Claude.</li>
+      <li><strong>Technical request data</strong>: like any web service, the servers that host the chat app (Supabase, and Cloudflare for requests through <code>www.namore.app</code>) process the IP address and user agent of the request to deliver it. We do not store IP addresses ourselves. We read the user agent only to tell whether a request came from ChatGPT or Claude.</li>
     </ul>
     <h3>How we use it</h3>
     <p>We use this data to return the names you asked for and to understand, in aggregate, how the chat app is used: which kinds of searches are common, which names people are missing from our catalog, and how often people finish a deck or open Namore. Usage events go to <strong>PostHog</strong> (EU, Frankfurt) with a random ID that is new for every deck, without a person profile, so events cannot be tied to you or combined across decks. They are not used for advertising, not sold, and not used to train AI models. Legal basis: legitimate interest in running and improving the service (Art. 6(1)(f) GDPR).</p>
@@ -317,6 +327,7 @@
         <tr><td>Anonymous sessions with no activity</td><td>90 days</td></tr>
         <tr><td>Active sessions (votes, matches)</td><td>24 months from last activity</td></tr>
         <tr><td>Email (authenticated accounts)</td><td>Until you delete your account</td></tr>
+        <tr><td>Feedback messages and our replies</td><td>24 months from the last message, or until you delete your account</td></tr>
         <tr><td>Local device preferences</td><td>Until you uninstall the app</td></tr>
         <tr><td>Screen recordings (session replay)</td><td>Until the PostHog retention period for our plan ends, or earlier on request</td></tr>
       </tbody>
@@ -326,7 +337,7 @@
     <h2>9. Legal basis for processing (GDPR)</h2>
     <p>If you are in the European Union or European Economic Area, we process your personal data under the following legal bases:</p>
     <ul>
-      <li><strong>Contract performance (Art. 6(1)(b) GDPR):</strong> Processing your votes, session data, and matches is necessary to provide the service you asked for.</li>
+      <li><strong>Contract performance (Art. 6(1)(b) GDPR):</strong> Processing your votes, session data, and matches is necessary to provide the service you asked for. Answering the feedback you send us is part of that service.</li>
       <li><strong>Legitimate interest (Art. 6(1)(f) GDPR):</strong> Session cleanup and fraud prevention serve our legitimate interest in operating the app securely.</li>
       <li><strong>Consent (Art. 6(1)(a) GDPR):</strong> If you provide your email address for sign-in or opted into waitlist emails, processing is based on your consent. You can withdraw consent at any time.</li>
     </ul>

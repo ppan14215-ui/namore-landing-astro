@@ -81,7 +81,12 @@
 /android-beta  https://play.google.com/store/apps/details?id=com.julian.namore  302
 /waitlist.html  https://play.google.com/store/apps/details?id=com.julian.namore  302
 /go  https://www.namore.app/?utm_source=tiktok&utm_medium=organic_social&utm_campaign=private_overlap_bio  302
-/ig  https://www.namore.app/?utm_source=instagram&utm_medium=organic_social&utm_campaign=private_overlap_bio  302
+# Bio links, one per account (Julian 19 Dec 2026). utm_content = account id
+# from the Studio loops (main / whimsy / origins / unique), so landing visits
+# and store clicks can be split per account. Paths and campaigns unchanged.
+/ig  https://www.namore.app/?utm_source=instagram&utm_medium=organic_social&utm_campaign=private_overlap_bio&utm_content=main  302
+/ig2  https://www.namore.app/?utm_source=instagram&utm_medium=bio&utm_campaign=ig_bio&utm_content=whimsy  302
 /tde  https://www.namore.app/de/?utm_source=tiktok&utm_medium=bio&utm_campaign=name_portfolio_2026_09&utm_content=origins  302
-/tt  https://www.namore.app/?utm_source=tiktok&utm_medium=bio&utm_campaign=tt_bio  302
-/yt  https://www.namore.app/?utm_source=youtube&utm_medium=bio&utm_campaign=yt_channel  302
+/tt  https://www.namore.app/?utm_source=tiktok&utm_medium=bio&utm_campaign=tt_bio&utm_content=main  302
+/tu  https://www.namore.app/?utm_source=tiktok&utm_medium=bio&utm_campaign=tt_bio&utm_content=unique  302
+/yt  https://www.namore.app/?utm_source=youtube&utm_medium=bio&utm_campaign=yt_channel&utm_content=main  302
