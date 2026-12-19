@@ -4,6 +4,9 @@
 # Limits: 2,000 static + 100 dynamic rules. First match wins, so keep specific rules above /f/:slug.
 
 # --- rewrites (status 200, same URL) ---
+# A list link from the name pages (NameShelf.astro) opens the app when it is
+# installed; without the app it must not land on the invite page as code "LIST".
+/join/list       /names           302
 /join/:code      /join.v2         200
 /auth/callback   /auth-callback   200
 
