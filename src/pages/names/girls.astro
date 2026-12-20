@@ -7,6 +7,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import NameList from '@/components/NameList.astro';
 import ConsensusCta from '@/components/ConsensusCta.astro';
+import SearchedNames from '@/components/SearchedNames.astro';
 import { getAllNames } from '@/lib/names';
 import { sortByPopularity } from '@/lib/hubs';
 
@@ -38,6 +39,8 @@ const jsonLd = {
     <section class="hub-section">
       <NameList names={shown} />
     </section>
+
+    <SearchedNames salt="hub:girls" count={12} gender="F" placement="hub" />
 
     <nav class="browse" aria-label="Browse more">
       <a href="/names/boys">Boy names →</a>

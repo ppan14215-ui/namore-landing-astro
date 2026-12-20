@@ -1,0 +1,53 @@
+---
+/**
+ * "Names people are searching for" — a small block of internal links to name
+ * pages that already rank on Google page 1-2 (avg position 4-15) but sit
+ * below the fold of the results. Part of the internal-link test started
+ * 21 Dec 2026: only the TEST half of src/data/link-test.json receives these
+ * links, the CONTROL half is left untouched. Each page gets a different,
+ * deterministic window of the test list (hash of `salt`) so links spread
+ * evenly. Read-out 18 Jan 2027 from Search Console, see the data file.
+ */
+import NameList from '@/components/NameList.astro';
+import { getAllNames } from '@/lib/names';
+import { nameToSlug } from '@/lib/types';
+import test from '@/data/link-test.json';
+
+interface Props {
+  salt: string;
+  count?: number;
+  gender?: string | null;
+  selfSlug?: string;
+  placement: string;
+}
+const { salt, count = 8, gender = null, selfSlug, placement } = Astro.props as Props;
+
+const all = await getAllNames();
+const bySlug = new Map(all.map((r) => [nameToSlug(r.name), r] as const));
+const testSlugs = (test.ranked as string[]).filter((_, i) => i % 2 === 0);
+let pool = testSlugs.map((s) => bySlug.get(s)).filter((r): r is NonNullable<typeof r> => !!r && nameToSlug(r.name) !== selfSlug);
+if (gender) {
+  const same = pool.filter((r) => !r.gender || r.gender === gender);
+  if (same.length >= count) pool = same;
+}
+
+let h = 2166136261;
+for (const ch of salt) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+const start = pool.length ? h % pool.length : 0;
+const picked = pool.length
+  ? Array.from({ length: Math.min(count, pool.length) }, (_, i) => pool[(start + i) % pool.length])
+  : [];
+---
+
+{picked.length > 0 && (
+  <section class="searched" aria-label="Names people are searching for" data-placement={placement}>
+    <h2>Names people are searching for</h2>
+    <p class="searched-lede">More names with their meaning, origin and popularity over time:</p>
+    <NameList names={picked} />
+  </section>
+)}
+
+<style>
+  .searched { margin: 2rem 0; }
+  .searched-lede { margin: 0 0 0.75rem; opacity: 0.8; }
+</style>
