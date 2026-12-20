@@ -8,6 +8,7 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import NameList from '@/components/NameList.astro';
 import ConsensusCta from '@/components/ConsensusCta.astro';
+import SearchedNames from '@/components/SearchedNames.astro';
 import type { NameRow } from '@/lib/types';
 import { getAllNames } from '@/lib/names';
 import { originHubs, sortByPopularity } from '@/lib/hubs';
@@ -52,6 +53,8 @@ const jsonLd = {
     <section class="hub-section">
       <NameList names={names} />
     </section>
+
+    <SearchedNames salt={`hub:origin:${Astro.props.origin ?? Astro.params.origin}`} count={10} placement="hub" />
 
     <nav class="browse" aria-label="Browse more">
       <a href="/names">← Browse all baby names</a>
