@@ -46,11 +46,17 @@ Nobody has to do anything when names are added to the app.
    them to IndexNow (Bing and others). Google has no such call for normal pages; it
    finds them through `sitemap-new.xml` and the A-Z lists, in its own time.
 
-Safety: if more than 3 % of the names disappear at once, nothing is rebuilt and the
-run fails (run it by hand with `force` if that was intended). There are at least four
-hours between two rebuilds, and a failed one is repeated only at night, so the 500
-builds a month and the database traffic (about 18 MB per build) stay under control.
-The stamp commits land on `main`: run `git pull` before you push. By hand: Actions > "Name pages" > Run workflow.
+Safety: if more than 1 % of the names disappear at once, nothing is rebuilt and the
+run fails (run it by hand with `force` if that was intended). The build itself checks
+the same against the live site, so a normal push cannot remove them either. New names
+trigger a rebuild at most every four hours, plus the one at night, and a failed one is
+repeated only at night, so the 500 builds a month and the database traffic (about
+18 MB per build) stay under control. The stamp commits land on `main`: run `git pull`
+before you push. By hand: Actions > "Name pages" > Run workflow.
+
+Branch previews fail unless the Preview environment also has the database key: the
+build then reads 0 names and stops on purpose. To try something on a branch, build
+from sample data (`USE_MOCK_DATA=1`).
 
 ## Limits to watch
 - Free plan: 500 builds/month, **20 minutes per build**, **20,000 files per

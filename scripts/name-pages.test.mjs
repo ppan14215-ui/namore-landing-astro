@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { encodePack, packId, readPage, PACK_COUNT } from '../src/lib/name-pack.mjs';
 import { onRequest } from '../functions/names/[slug].js';
 import { decide } from './name-watch.mjs';
-import { mergeAdditions } from './name-additions.mjs';
+import { mergeAdditions, tooManyGone } from './name-additions.mjs';
 import { slugify } from './slugify.mjs';
 
 const bytes = (s) => new TextEncoder().encode(s);
@@ -104,7 +104,9 @@ test('watcher: when it rebuilds and when it does not', () => {
   // Two rebuilds are at least four hours apart.
   assert.equal(decide({ ...base, db: 20300, stamp: { at: '2026-12-27T08:00:00Z', db: 20267 } }).build, false);
   // Names vanishing by the hundred is an accident until somebody says otherwise.
-  assert.match(decide({ ...base, db: 12000 }).error, /drop of more than 3 %/);
+  assert.match(decide({ ...base, db: 12000 }).error, /drop of more than 1 %/);
+  assert.match(decide({ ...base, db: 18846 - 400 }).error, /drop/);
+  assert.equal(decide({ ...base, db: 18846 - 60 }).build, true);
   assert.match(decide({ ...base, db: 12000, mode: 'nightly' }).error, /drop/);
   assert.equal(decide({ ...base, db: 12000, mode: 'force' }).build, true);
 });
@@ -120,6 +122,12 @@ test('additions: dates survive, removed names leave, a silent live site adds not
   assert.deepEqual(b.additions['2026-12-27'], ['dineo', 'mbali', 'thando']);
   const silent = mergeAdditions({ current, liveSlugs: null, earlier, today: '2026-12-27' });
   assert.deepEqual(silent.added, []);
+});
+
+test('build guard: a few names may go, a hundred of 5,000 may not', () => {
+  const live = new Set(Array.from({ length: 5000 }, (_, i) => 'n' + i));
+  assert.equal(tooManyGone([...live].slice(30), live), null);
+  assert.equal(tooManyGone([...live].slice(100), live).length, 100);
 });
 
 test('slugs match nameToSlug() in src/lib/types.ts', () => {

@@ -3,7 +3,7 @@
 Scope: namore-landing-astro (whole site since the Cloudflare move 30 Nov). Checked in the repo and, where marked, live.
 
 ## Architecture
-- Astro 4 static build, `build.format: 'file'` (no trailing slash). Cloudflare Pages auto-deploys `main` (~20 min). Build reads `public.names` with the public anon key; fails under 1,000 names.
+- Astro 4 static build, `build.format: 'file'` (no trailing slash). Cloudflare Pages auto-deploys `main` (~20 min). Build reads `public.names` with the server key set in Cloudflare; fails under 1,000 names.
 - _Solved 24 Dec 2026, see CLOUDFLARE-PAGES.md "Name pages":_ **20,000-file limit per deployment** (Cloudflare Pages free). ~18.6k name pages + hubs + ~250 public files sit close to it. Consequence: new value must come from few pages or client-side tools, not new programmatic page sets. Any programmatic collection needs a file budget first (see backlog).
 - Server code only in `functions/` (/go, /mcp, R2 proxies). Everything else is static HTML: fully crawlable without JS. Tools hydrate client-side but their explanations, FAQ and headings are in the HTML.
 

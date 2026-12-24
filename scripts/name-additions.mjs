@@ -10,8 +10,11 @@
  *
  * Output: dist/data/name-additions.json  { "2026-12-11": ["abdulmalik", ...] }
  *
- * A live site that does not answer must not block a deploy (the deploy may be
- * the repair), so that case only warns and adds nothing.
+ * Two cases stop the build, and the version that is online stays online:
+ * - the live site does not answer: building anyway would wipe the dates of all
+ *   earlier additions, because the next build reads them from this one;
+ * - more than 1 % of the live name pages are missing from this build: that is an
+ *   accident until somebody runs the workflow with "force".
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -37,6 +40,13 @@ async function live(path) {
   }
 }
 
+/** Pages that are online but not in this build. More than 1 % is an accident. */
+export function tooManyGone(current, liveSlugs) {
+  const here = new Set(current);
+  const gone = [...liveSlugs].filter((s) => !here.has(s));
+  return gone.length > liveSlugs.size * 0.01 ? gone : null;
+}
+
 export function mergeAdditions({ current, liveSlugs, earlier, today, keepDays = KEEP_DAYS }) {
   const oldest = new Date(Date.parse(today) - keepDays * 86_400_000).toISOString().slice(0, 10);
   const here = new Set(current);
@@ -60,16 +70,14 @@ async function main() {
   const seed = existsSync('src/data/name-additions-seed.json')
     ? JSON.parse(readFileSync('src/data/name-additions-seed.json', 'utf8'))
     : {};
-  let liveSlugs = null;
-  let earlier = seed;
-  try {
-    const lite = await live('/data/names-lite.json');
-    if (lite) liveSlugs = new Set(lite.rows.map((r) => slugify(r[0])));
-    earlier = (await live('/data/name-additions.json')) ?? seed;
-  } catch (e) {
-    console.warn(`[additions] live site not readable (${e.message}), no names marked as new in this build`);
-    liveSlugs = null;
-  }
+  const lite = await live('/data/names-lite.json');
+  const liveSlugs = lite && new Set(lite.rows.map((r) => slugify(r[0])));
+  const earlier = (await live('/data/name-additions.json')) ?? seed;
+  // Sample builds (build:test, build:mock) hold only a few names on purpose.
+  const sample = process.env.BUILD_LIMIT || process.env.USE_MOCK_DATA === '1';
+  const { force } = JSON.parse(readFileSync('src/data/names-stamp.json', 'utf8'));
+  const gone = !sample && !force && liveSlugs && tooManyGone(current, liveSlugs);
+  if (gone) throw new Error(`[additions] ${gone.length} name pages that are online are missing from this build (${gone.slice(0, 5).join(', ')}, ...). If that is intended, run the "Name pages" workflow with "force".`);
   const { additions, added } = mergeAdditions({ current, liveSlugs, earlier, today });
   writeFileSync(join(DIST, 'data', 'name-additions.json'), JSON.stringify(additions));
   console.log(`[additions] ${added.length} new since the live build${added.length ? `: ${added.slice(0, 8).join(', ')}` : ''}`);

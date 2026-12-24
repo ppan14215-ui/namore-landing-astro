@@ -13,7 +13,7 @@
  *
  * MODE=count   (every two hours) rebuild only when the number of names changed
  * MODE=nightly rebuild in any case, so corrected texts go online too
- * MODE=force   like nightly, and also accepts a large drop in names
+ * MODE=force   like nightly, and also accepts that many names are gone
  */
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -25,8 +25,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Pure decision, tested in name-pages.test.mjs. */
 export function decide({ db, site, stamp, now, mode }) {
-  if (mode !== 'force' && db < site * 0.97) {
-    return { error: `The database has ${db} public names, the website ${site}. That is a drop of more than 3 %, so nothing was rebuilt. If it is intended, run the workflow by hand with "force".` };
+  if (mode !== 'force' && db < site * 0.99) {
+    return { error: `The database has ${db} public names, the website ${site}. That is a drop of more than 1 %, so nothing was rebuilt. If it is intended, run the workflow by hand with "force".` };
   }
   if (mode === 'nightly' || mode === 'force') return { build: true, reason: db === site ? 'nightly refresh' : `${site} -> ${db} names` };
   if (db === site) return { build: false, reason: `in sync at ${db} names` };
@@ -61,7 +61,7 @@ async function check() {
   });
   if (result.error) throw new Error(result.error);
   console.log(result.reason);
-  if (result.build) writeFileSync(STAMP, JSON.stringify({ at: new Date().toISOString(), db: status.db, reason: result.reason }) + '\n');
+  if (result.build) writeFileSync(STAMP, JSON.stringify({ at: new Date().toISOString(), db: status.db, reason: result.reason, force: process.env.MODE === 'force' || undefined }) + '\n');
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `build=${result.build}\nreason=${result.reason}\n`);
 }
 
