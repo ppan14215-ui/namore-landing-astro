@@ -25,12 +25,15 @@
 
 import { readdirSync, statSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { slugify } from './slugify.mjs';
 
 const SITE = 'https://www.namore.app';
 const DIST = 'dist';
 const NAMES_DIR = join(DIST, 'names');
 const CHUNK_SIZE = 2000;
-const TODAY = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
+// The site now rebuilds by itself every night (24 Dec 2026), so "today" would
+// claim that every page changed. Pages carry no lastmod; only new names do,
+// with the real day they went online (see name-additions.mjs).
 
 // --- Priority weighting -----------------------------------------------------
 // Google discovered thousands of URLs but crawls almost none ("Discovered –
@@ -39,15 +42,6 @@ const TODAY = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
 // list of the most globally popular names and give them (and the hub pages)
 // high priority; the long tail gets low priority. We also emit a focused
 // sitemap-top.xml so the signal isn't drowned in the full firehose.
-function slugify(name) {
-  return name
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/['\u2019]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
 let topSlugs = new Set();
 try {
   const topNames = JSON.parse(readFileSync('src/data/top-names.json', 'utf8'));
@@ -118,7 +112,6 @@ chunks.forEach((chunk, idx) => {
     .map(
       (slug) => `  <url>
     <loc>${SITE}/names${slug ? '/' + slug : ''}</loc>
-    <lastmod>${TODAY}</lastmod>
     <changefreq>${changefreqFor(slug)}</changefreq>
     <priority>${priorityFor(slug)}</priority>
   </url>`,
@@ -149,7 +142,6 @@ if (topOnDisk.length > 0) {
     .map(
       (slug) => `  <url>
     <loc>${SITE}/names${slug ? '/' + slug : ''}</loc>
-    <lastmod>${TODAY}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>`,
@@ -164,9 +156,43 @@ ${topUrls}
   console.log(`[sitemap] wrote ${join(DIST, 'sitemap-top.xml')} (${topOnDisk.length} top URLs)`);
   extraIndexEntry = `  <sitemap>
     <loc>${SITE}/sitemap-top.xml</loc>
-    <lastmod>${TODAY}</lastmod>
   </sitemap>
 `;
+}
+
+// --- Newly added names --------------------------------------------------------
+// Every name that went online in the last NEW_DAYS days, with that day as
+// lastmod. This is the one list that tells Google about new name pages, since
+// the full catalogue is not submitted (crawl-budget gate below).
+const NEW_DAYS = 45;
+let newIndexEntry = '';
+const additionsFile = join(DIST, 'data', 'name-additions.json');
+if (existsSync(additionsFile)) {
+  const since = new Date(Date.now() - NEW_DAYS * 86_400_000).toISOString().slice(0, 10);
+  const fresh = Object.entries(JSON.parse(readFileSync(additionsFile, 'utf8')))
+    .filter(([day]) => day >= since)
+    .sort(([a], [b]) => (a < b ? 1 : -1))
+    .flatMap(([day, list]) => list.filter((slug) => slugSet.has(slug)).map((slug) => ({ day, slug })));
+  if (fresh.length > 0) {
+    writeFileSync(
+      join(DIST, 'sitemap-new.xml'),
+      `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${fresh.map(({ day, slug }) => `  <url>
+    <loc>${SITE}/names/${slug}</loc>
+    <lastmod>${day}</lastmod>
+  </url>`).join('\n')}
+</urlset>
+`,
+      'utf8',
+    );
+    newIndexEntry = `  <sitemap>
+    <loc>${SITE}/sitemap-new.xml</loc>
+    <lastmod>${fresh[0].day}</lastmod>
+  </sitemap>
+`;
+    console.log(`[sitemap] wrote ${join(DIST, 'sitemap-new.xml')} (${fresh.length} names since ${since})`);
+  }
 }
 
 // --- Blog pages -------------------------------------------------------------
@@ -204,7 +230,6 @@ ${blogUrls
   .map(
     (u) => `  <url>
     <loc>${u}</loc>
-    <lastmod>${TODAY}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>`,
@@ -215,7 +240,6 @@ ${blogUrls
   writeFileSync(join(DIST, 'sitemap-blog.xml'), blogXml, 'utf8');
   blogIndexEntry = `  <sitemap>
     <loc>${SITE}/sitemap-blog.xml</loc>
-    <lastmod>${TODAY}</lastmod>
   </sitemap>
 `;
   console.log(`[sitemap] wrote ${join(DIST, 'sitemap-blog.xml')} (${blogUrls.length} blog URLs)`);
@@ -242,14 +266,13 @@ const indexEntries = FULL_CATALOG_SITEMAP
       .map(
         (_, idx) => `  <sitemap>
     <loc>${SITE}/sitemap-${idx}.xml</loc>
-    <lastmod>${TODAY}</lastmod>
   </sitemap>`,
       )
       .join('\n')
   : '';
 if (!FULL_CATALOG_SITEMAP) {
   console.log(
-    `[sitemap] crawl-budget mode: index advertises sitemap-top.xml + sitemap-blog.xml only ` +
+    `[sitemap] crawl-budget mode: index advertises sitemap-top.xml, sitemap-new.xml and sitemap-blog.xml only ` +
       `(${chunks.length} full-catalog chunk(s) written but not submitted). ` +
       `Set FULL_CATALOG_SITEMAP=1 to submit everything.`,
   );
@@ -257,7 +280,7 @@ if (!FULL_CATALOG_SITEMAP) {
 
 const indexXml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${extraIndexEntry}${blogIndexEntry}${indexEntries}
+${extraIndexEntry}${newIndexEntry}${blogIndexEntry}${indexEntries}
 </sitemapindex>
 `;
 

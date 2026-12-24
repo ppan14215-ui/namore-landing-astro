@@ -245,6 +245,8 @@ async function loadAllNames(): Promise<NameRow[]> {
     }
   }
 
+  catalogRowCount = rows.length;
+
   // Filter out rows that can't render a meaningful page. The bar is low —
   // we just need a name to slug-ify. Rows missing `meaning` or
   // `popularity_history` still render; the template handles nulls.
@@ -297,6 +299,17 @@ export function getAllNames(): Promise<NameRow[]> {
   return allNamesPromise;
 }
 
+let bySlugPromise: Promise<Map<string, NameRow>> | undefined;
+
+/** The same names keyed by page slug, built once per build. */
+export function getNamesBySlug(): Promise<Map<string, NameRow>> {
+  bySlugPromise ??= getAllNames().then((all) => new Map(all.map((r) => [nameToSlug(r.name), r] as const)));
+  return bySlugPromise;
+}
+
+/** Public rows in the database at build time, spelling twins (Zoë, Zoe) included. */
+export let catalogRowCount = 0;
+
 /**
  * "Related names" for the internal-linking layer — 5 names per page that
  * share origin OR style/vibe tags with the given row. Internal links are
@@ -313,35 +326,53 @@ export function findRelatedNames(
   all: NameRow[],
   count = 5,
 ): NameRow[] {
-  const targetVibe = new Set(splitTags(target.vibe_tags));
-  const targetStyle = new Set(splitTags(target.style_tags));
-  const targetRegion = new Set(splitTags(target.region_tags));
+  const targetTags = tagsOf(target);
+  const targetVibe = new Set(targetTags.vibe);
+  const targetStyle = new Set(targetTags.style);
+  const targetRegion = new Set(targetTags.region);
 
-  const scored = all
-    .filter((r) => r.id !== target.id)
-    .map((r) => {
-      let score = 0;
-      // Same origin = strong signal of similarity (etymological cluster).
-      if (r.origin && target.origin && r.origin === target.origin) score += 3;
-      // Same gender = same audience intent.
-      if (r.gender && target.gender && r.gender === target.gender) score += 1;
-      // Same trend label = same cultural moment (rising + rising compound).
-      if (r.trend_label && target.trend_label && r.trend_label === target.trend_label)
-        score += 1;
-      // Tag overlaps.
-      score += overlap(splitTags(r.vibe_tags), targetVibe) * 1.5;
-      score += overlap(splitTags(r.style_tags), targetStyle) * 1.5;
-      score += overlap(splitTags(r.region_tags), targetRegion) * 1.0;
-      return { row: r, score };
-    })
-    .filter((s) => s.score > 0)
-    .sort((a, b) => {
-      if (b.score !== a.score) return b.score - a.score;
-      // Tie-breaker: alphabetical, for determinism.
-      return a.row.name.localeCompare(b.row.name);
-    });
+  // Keep only the best `count` while scanning, instead of sorting all ~18k
+  // scored rows for every page (24 Dec 2026: that sort was most of the build
+  // time). Same order as before: score, then A-Z, then catalogue order.
+  const best: Array<{ row: NameRow; score: number }> = [];
+  for (const r of all) {
+    if (r.id === target.id) continue;
+    let score = 0;
+    // Same origin = strong signal of similarity (etymological cluster).
+    if (r.origin && target.origin && r.origin === target.origin) score += 3;
+    // Same gender = same audience intent.
+    if (r.gender && target.gender && r.gender === target.gender) score += 1;
+    // Same trend label = same cultural moment (rising + rising compound).
+    if (r.trend_label && target.trend_label && r.trend_label === target.trend_label)
+      score += 1;
+    // Tag overlaps.
+    const tags = tagsOf(r);
+    score += overlap(tags.vibe, targetVibe) * 1.5;
+    score += overlap(tags.style, targetStyle) * 1.5;
+    score += overlap(tags.region, targetRegion) * 1.0;
+    if (score <= 0) continue;
+    if (best.length === count && score < best[count - 1].score) continue;
+    let at = best.length;
+    while (
+      at > 0 &&
+      (score > best[at - 1].score ||
+        (score === best[at - 1].score && r.name.localeCompare(best[at - 1].row.name) < 0))
+    ) at--;
+    best.splice(at, 0, { row: r, score });
+    if (best.length > count) best.pop();
+  }
+  return best.map((s) => s.row);
+}
 
-  return scored.slice(0, count).map((s) => s.row);
+/** Split tag lists once per row, not once per row per page. */
+const tagCache = new WeakMap<NameRow, { vibe: string[]; style: string[]; region: string[] }>();
+function tagsOf(r: NameRow) {
+  let t = tagCache.get(r);
+  if (!t) {
+    t = { vibe: splitTags(r.vibe_tags), style: splitTags(r.style_tags), region: splitTags(r.region_tags) };
+    tagCache.set(r, t);
+  }
+  return t;
 }
 
 function splitTags(s: string | null | undefined): string[] {

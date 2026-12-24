@@ -19,6 +19,9 @@
 /sitemap-*
   X-Robots-Tag: all
 
+/name-packs/*
+  X-Robots-Tag: noindex
+
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 

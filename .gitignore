@@ -29,3 +29,6 @@ yarn-error.log*
 # secrets (added 2026-08-18)
 *service-account*.json
 *.pem
+
+# local Cloudflare test server
+.wrangler/

@@ -51,7 +51,8 @@ async function main() {
   while (true) {
     // The service-role key bypasses RLS. Keep staged/private catalogue rows
     // out explicitly so this generated public list cannot publish them early.
-    const res = await fetch(`${url}/rest/v1/names?select=name,country_count,country_ranks,trend_label&catalog_status=eq.public`, {
+    // Without a fixed order, paging returns some rows twice and skips others.
+    const res = await fetch(`${url}/rest/v1/names?select=name,country_count,country_ranks,trend_label&catalog_status=eq.public&order=name.asc`, {
       headers: { ...headers, Range: `${from}-${from + page - 1}`, 'Range-Unit': 'items' },
     });
     if (!res.ok) throw new Error(`Supabase ${res.status}`);

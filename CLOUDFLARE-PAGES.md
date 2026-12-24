@@ -16,6 +16,7 @@ chose a free move instead of a Vercel Pro subscription.
 - `functions/` – the only server code: `/go/<tag>` (store redirect + PostHog
   `store_redirect`), `/mcp` (proxy to Supabase namore-mcp), `/card-backdrops/*`
   and `/ig-assets/*` (proxies to the public R2 buckets).
+  Since 24 Dec 2026 also `/names/*` (see "Name pages" below) and `/api/*`.
   `public/_routes.json` limits Functions to exactly these paths, so every other
   request is a free static asset (no request limit).
 - Apex `namore.app` → `www` is a Cloudflare Redirect Rule on the zone that
@@ -28,10 +29,35 @@ chose a free move instead of a Vercel Pro subscription.
 - `build.format: 'file'` in `astro.config.mjs` keeps URLs without trailing
   slash (`/names/olivia`). Do not switch back to `directory`.
 
+## Name pages: automatic since 24 Dec 2026
+Nobody has to do anything when names are added to the app.
+
+1. `.github/workflows/name-pages.yml` asks `/api/names-status` every two hours
+   whether the database and the website have the same number of names. If not, it
+   commits `src/data/names-stamp.json` to `main`, and Cloudflare rebuilds the site.
+   Once a night it rebuilds in any case, so corrected texts go online too.
+2. The build renders one page per public name, as before. `scripts/name-additions.mjs`
+   compares it with the live site and dates every new page. New names go into
+   `sitemap-new.xml` (45 days, real `lastmod`), which `sitemap-index.xml` lists.
+3. `scripts/pack-names.mjs` keeps the 12,000 best-known name pages as files and
+   moves the rest into at most 1,024 pack files. `functions/names/[slug].js` serves
+   a packed page under its normal address, byte for byte the same HTML.
+4. The workflow waits until the rebuild is online, opens the new pages, and reports
+   them to IndexNow (Bing and others). Google has no such call for normal pages; it
+   finds them through `sitemap-new.xml` and the A-Z lists, in its own time.
+
+Safety: if more than 3 % of the names disappear at once, nothing is rebuilt and the
+run fails (run it by hand with `force` if that was intended). There are at least four
+hours between two rebuilds, and a failed one is repeated only at night, so the 500
+builds a month and the database traffic (about 18 MB per build) stay under control.
+The stamp commits land on `main`: run `git pull` before you push. By hand: Actions > "Name pages" > Run workflow.
+
 ## Limits to watch
-- Free plan: 500 builds/month, **20,000 files per deployment** (~16k names
-  today). A failed build never takes the live site down; the last good
-  deploy stays.
-- Functions: 100k requests/day free (only the four paths above).
+- Free plan: 500 builds/month, **20 minutes per build**, **20,000 files per
+  deployment** (the pack step stops the build at 19,500). A failed build never takes
+  the live site down; the last good deploy stays.
+- Functions: 100k requests/day free, and every `/names/<name>` view counts. If
+  that runs out, Pages can still serve the 12,000 unpacked names, provided the project
+  is set to "Fail open" (Settings > Runtime). Workers Paid ($5/month) removes the cap.
 - `_redirects`: 2,000 static + 100 dynamic rules.
 - Single file max 25 MiB.
