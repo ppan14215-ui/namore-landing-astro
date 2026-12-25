@@ -62,6 +62,13 @@ from sample data (`USE_MOCK_DATA=1`).
 - Free plan: 500 builds/month, **20 minutes per build**, **20,000 files per
   deployment** (the pack step stops the build at 19,500). A failed build never takes
   the live site down; the last good deploy stays.
+- Build time: with 21,882 names Cloudflare took 12 to 13 minutes (25 Dec 2026,
+  commits d632d6a and f4bdbfd, start of the build to the finished check). In a
+  profile on a Mac, choosing the similar names was 86 % of the build. Since
+  `src/lib/name-neighbours.mjs` the same build takes 20 seconds there instead of
+  3.5 minutes, and 45 seconds with 40,000 names (partly invented test data).
+  Anything that compares every name with every other name belongs in that file,
+  not in a page; run `npm test` after a change to it.
 - Functions: 100k requests/day free, and every `/names/<name>` view counts. If
   that runs out, Pages can still serve the 12,000 unpacked names, provided the project
   is set to "Fail open" (Settings > Runtime). Workers Paid ($5/month) removes the cap.

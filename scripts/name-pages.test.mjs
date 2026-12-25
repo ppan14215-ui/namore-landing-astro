@@ -5,6 +5,8 @@ import { onRequest } from '../functions/names/[slug].js';
 import { decide } from './name-watch.mjs';
 import { mergeAdditions, tooManyGone } from './name-additions.mjs';
 import { slugify } from './slugify.mjs';
+import { createNeighbours } from '../src/lib/name-neighbours.mjs';
+import { readFileSync } from 'node:fs';
 
 const bytes = (s) => new TextEncoder().encode(s);
 const text = (b) => new TextDecoder().decode(b);
@@ -143,4 +145,76 @@ test('slugs match nameToSlug() in src/lib/types.ts', () => {
   assert.equal(slugify("D'Andre"), 'dandre');
   assert.equal(slugify('Zoë'), 'zoe');
   assert.equal(slugify('Mary Jane'), 'mary-jane');
+});
+
+// The rules in their plainest form: score everybody, sort, take the first ones.
+// Written out here on purpose, nothing is borrowed from the code under test.
+const splitTags = (s) => (s ?? '').replace(/[;|]/g, ',').split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
+const plain = (r) => r.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function syllables(r) {
+  if (r.syllable_count != null) return r.syllable_count;
+  let n = plain(r).replace(/[^a-z]/g, '');
+  if (n.endsWith('e') && !'aeiouy'.includes(n.at(-2))) n = n.slice(0, -1); // Grace, Rose
+  return n.split(/[^aeiouy]+/).filter(Boolean).length;
+}
+function plainNeighbours(row, all) {
+  const others = all.filter((r) => r !== row);
+  const az = (a, b) => a.name.localeCompare(b.name);
+  const pop = (r) => (r.country_count ?? 0) * 1000 + (r.popularity_rank ? Math.max(0, 1000 - r.popularity_rank) : 0);
+  const shared = (a, b) => a.filter((x) => b.includes(x)).length;
+  const same = (k) => (r) => (r[k] && r[k] === row[k] ? 1 : 0);
+  const top = (list, score, tie, count) =>
+    list.map((r) => ({ r, s: score(r) })).filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s || tie(a.r, b.r) || az(a.r, b.r)).slice(0, count).map((x) => x.r);
+  const tags = (r) => [...new Set([...splitTags(r.style_tags), ...splitTags(r.vibe_tags)])];
+  const me = plain(row);
+
+  const related = top(others, (r) =>
+    3 * same('origin')(r) + same('gender')(r) + same('trend_label')(r) +
+    1.5 * shared(splitTags(r.vibe_tags), splitTags(row.vibe_tags)) +
+    1.5 * shared(splitTags(r.style_tags), splitTags(row.style_tags)) +
+    shared(splitTags(r.region_tags), splitTags(row.region_tags)), () => 0, 5);
+
+  const known = (a, b) => pop(b) - pop(a);
+  const twins = others.filter(same('phonetic_key'));
+  const spellings = top(twins, (r) => (r.gender === row.gender || r.gender === 'U' || row.gender === 'U' ? 1 : 0), known, 4);
+  let left = others.filter((r) => !twins.includes(r) && r.gender === row.gender);
+  const sound = top(left.filter((r) => syllables(row) && syllables(r) === syllables(row)), (r) => {
+    const n = plain(r);
+    const s = (n.slice(-2) === me.slice(-2) ? 3 : n.slice(-1) === me.slice(-1) ? 1 : 0) +
+      (n[0] === me[0] ? 1 : 0) + (Math.abs(n.length - me.length) <= 1 ? 1 : 0);
+    return s >= 3 ? s : 0;
+  }, known, 4);
+  left = left.filter((r) => !sound.includes(r));
+  const roots = top(left.filter(same('origin')), (r) => 1 + shared(tags(r), tags(row)), known, 4);
+  left = left.filter((r) => !roots.includes(r) && !same('origin')(r));
+  const feel = top(left, (r) => (shared(tags(r), tags(row)) >= 2 ? shared(tags(r), tags(row)) : 0), known, 4);
+  return { related, spellings, sound, roots, feel };
+}
+
+test('neighbours: the fast search finds what comparing everybody with everybody finds', () => {
+  const base = JSON.parse(readFileSync(new URL('../src/fixtures/names-mock.json', import.meta.url), 'utf8'));
+  // The sample has only a few names, so make 600 out of it with mixed facts.
+  let seed = 7;
+  const any = (list) => list[(seed = (seed * 48271) % 2147483647) % list.length];
+  const parts = ['ka', 'lo', 'mi', 'na', 'el', 'ra', 'to', 'va'];
+  const tags = (kind, of) => Array.from({ length: any([1, 2, 3]) }, () => any([kind, kind.toUpperCase()]) + any([...Array(of).keys()])).join(any([', ', ';', ' | ']));
+  const all = Array.from({ length: 600 }, (_, i) => ({
+    ...any(base), id: `t${i}`, name: any(['A', 'E', 'M', 'Zo\u00eb']) + any(parts) + any(parts) + any(['', any(parts), 'ce', 'se', 'n\u00e9', 'ne']),
+    gender: any(['F', 'F', 'M', 'M', 'U']), origin: any([any(base).origin, any(base).origin, null]),
+    trend_label: any(base).trend_label, vibe_tags: tags('v', 8), style_tags: any([tags('s', 8), tags('v', 4), null]),
+    region_tags: any(base).region_tags, phonetic_key: any([null, `k${any([...Array(40).keys()])}`]),
+    syllable_count: any([null, null, 0, 2, 3]), country_count: any([0, 1, 1, 2, null]), popularity_rank: any([null, 5, 900]),
+  }));
+  const fast = createNeighbours(all);
+  const names = (g) => Object.fromEntries(Object.entries(g).map(([k, list]) => [k, list.map((r) => r.name)]));
+  const filled = { related: 0, spellings: 0, sound: 0, roots: 0, feel: 0 };
+  for (const row of all) {
+    const got = names({ related: fast.related(row), ...fast.similar(row) });
+    assert.deepEqual(got, names(plainNeighbours(row, all)), row.name);
+    for (const k in got) if (got[k].length) filled[k]++;
+  }
+  // Guards the test itself: groups that stay empty would prove nothing.
+  for (const k in filled) assert.ok(filled[k] > 100, `${k} is filled for only ${filled[k]} of ${all.length} names`);
+  assert.throws(() => fast.related({ ...all[0] }), /not in the catalogue/);
 });

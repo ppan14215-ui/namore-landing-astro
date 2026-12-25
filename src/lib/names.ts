@@ -55,6 +55,7 @@
 import { PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY } from './public-supabase.mjs';
 import type { NameRow } from './types';
 import { nameToSlug } from './types';
+import { createNeighbours } from './name-neighbours.mjs';
 import mockNames from '../fixtures/names-mock.json' assert { type: 'json' };
 
 // Astro/Vercel execute this module at build time in Node. Keep the small
@@ -310,212 +311,29 @@ export function getNamesBySlug(): Promise<Map<string, NameRow>> {
 /** Public rows in the database at build time, spelling twins (Zoë, Zoe) included. */
 export let catalogRowCount = 0;
 
+export type { SimilarGroups } from './name-neighbours.mjs';
+import type { SimilarGroups } from './name-neighbours.mjs';
+
+let neighbours: { of: NameRow[]; index: ReturnType<typeof createNeighbours> } | undefined;
+
+/** Built once per build, on the first name page. */
+function neighboursOf(all: NameRow[]) {
+  if (neighbours?.of !== all) neighbours = { of: all, index: createNeighbours(all) };
+  return neighbours.index;
+}
+
 /**
- * "Related names" for the internal-linking layer — 5 names per page that
- * share origin OR style/vibe tags with the given row. Internal links are
- * the thing that makes a programmatic-SEO site compound: Google sees a
+ * "Related names" for the internal-linking layer: 5 names per page that share
+ * origin, gender, trend, vibe, style or region with the given row. Internal
+ * links are the thing that makes a programmatic-SEO site compound: Google sees a
  * dense graph of related-content links instead of thousands of orphan pages.
- *
- * Algorithm: score every other name by overlap on (origin, gender,
- * trend_label, vibe_tags, style_tags). Sort descending. Take top 5.
- * Deterministic — given the same dataset it always picks the same 5,
- * so the URL/anchor graph is stable across builds.
+ * Deterministic: the same dataset always gives the same 5.
  */
-export function findRelatedNames(
-  target: NameRow,
-  all: NameRow[],
-  count = 5,
-): NameRow[] {
-  const targetTags = tagsOf(target);
-  const targetVibe = new Set(targetTags.vibe);
-  const targetStyle = new Set(targetTags.style);
-  const targetRegion = new Set(targetTags.region);
-
-  // Keep only the best `count` while scanning, instead of sorting all ~18k
-  // scored rows for every page (24 Dec 2026: that sort was most of the build
-  // time). Same order as before: score, then A-Z, then catalogue order.
-  const best: Array<{ row: NameRow; score: number }> = [];
-  for (const r of all) {
-    if (r.id === target.id) continue;
-    let score = 0;
-    // Same origin = strong signal of similarity (etymological cluster).
-    if (r.origin && target.origin && r.origin === target.origin) score += 3;
-    // Same gender = same audience intent.
-    if (r.gender && target.gender && r.gender === target.gender) score += 1;
-    // Same trend label = same cultural moment (rising + rising compound).
-    if (r.trend_label && target.trend_label && r.trend_label === target.trend_label)
-      score += 1;
-    // Tag overlaps.
-    const tags = tagsOf(r);
-    score += overlap(tags.vibe, targetVibe) * 1.5;
-    score += overlap(tags.style, targetStyle) * 1.5;
-    score += overlap(tags.region, targetRegion) * 1.0;
-    if (score <= 0) continue;
-    if (best.length === count && score < best[count - 1].score) continue;
-    let at = best.length;
-    while (
-      at > 0 &&
-      (score > best[at - 1].score ||
-        (score === best[at - 1].score && r.name.localeCompare(best[at - 1].row.name) < 0))
-    ) at--;
-    best.splice(at, 0, { row: r, score });
-    if (best.length > count) best.pop();
-  }
-  return best.map((s) => s.row);
+export function findRelatedNames(target: NameRow, all: NameRow[], count = 5): NameRow[] {
+  return neighboursOf(all).related(target, count);
 }
 
-/** Split tag lists once per row, not once per row per page. */
-const tagCache = new WeakMap<NameRow, { vibe: string[]; style: string[]; region: string[] }>();
-function tagsOf(r: NameRow) {
-  let t = tagCache.get(r);
-  if (!t) {
-    t = { vibe: splitTags(r.vibe_tags), style: splitTags(r.style_tags), region: splitTags(r.region_tags) };
-    tagCache.set(r, t);
-  }
-  return t;
-}
-
-function splitTags(s: string | null | undefined): string[] {
-  if (!s) return [];
-  return s
-    .split(/[,;|]/)
-    .map((t) => t.trim().toLowerCase())
-    .filter((t) => t.length > 0);
-}
-
-function overlap(arr: string[], set: Set<string>): number {
-  let n = 0;
-  for (const x of arr) if (set.has(x)) n++;
-  return n;
-}
-
-// ---------------------------------------------------------------------------
-// Similar names v2 (2026-12-13, docs/growth backlog B2).
-//
-// The old related block mixed every signal into one score, so "similar to
-// Olivia" could mean "also Latin" or "also melodic" without saying which.
-// v2 returns small groups, each with ONE stated reason, so the page can say
-// why a name is there:
-//   - spellings: same phonetic_key (Theodor / Theodore), shown separately
-//   - sound:     same gender, same syllable count, shared ending / first
-//                letter, similar length; spelling variants excluded
-//   - roots:     same origin, same gender, ranked by style/vibe overlap
-//   - feel:      shared style/vibe tags from a DIFFERENT origin
-// Ties break on popularity (country_count, then popularity_rank) and then
-// alphabetically, so the link graph is stable between builds.
-// Indexes are built once per build; per page we only scan small buckets,
-// not all 18k names (the v1 scorer was O(N) per page with string splits).
-// ---------------------------------------------------------------------------
-
-export interface SimilarGroups {
-  spellings: NameRow[];
-  sound: NameRow[];
-  roots: NameRow[];
-  feel: NameRow[];
-}
-
-interface Feat {
-  row: NameRow;
-  lower: string;
-  end2: string;
-  first: string;
-  syl: number | null;
-  tags: Set<string>;
-  pop: number; // higher = better known
-}
-
-interface SimilarIndex {
-  feats: Map<string, Feat>;
-  byPhon: Map<string, Feat[]>;
-  bySoundBucket: Map<string, Feat[]>; // gender|syllables
-  byOriginGender: Map<string, Feat[]>;
-  byTagGender: Map<string, Feat[]>;
-}
-
-let similarIndex: SimilarIndex | null = null;
-
-// Fallback when syllable_count is empty: count vowel groups, ignoring a
-// silent final "e" (Grace, Rose). Good enough to bucket names by length.
-function estimateSyllables(lower: string): number | null {
-  const groups = lower.replace(/[^a-z]/g, '').replace(/([^aeiouy])e$/, '$1').match(/[aeiouy]+/g);
-  return groups ? groups.length : null;
-}
-
-function featOf(r: NameRow): Feat {
-  const lower = r.name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const tags = new Set([...splitTags(r.style_tags), ...splitTags(r.vibe_tags)]);
-  const pop = (r.country_count ?? 0) * 1000 + (r.popularity_rank ? Math.max(0, 1000 - Math.min(r.popularity_rank, 1000)) : 0);
-  return { row: r, lower, end2: lower.slice(-2), first: lower[0] ?? '', syl: r.syllable_count ?? estimateSyllables(lower), tags, pop };
-}
-
-const push = <K, V>(m: Map<K, V[]>, k: K, v: V) => {
-  const a = m.get(k);
-  if (a) a.push(v); else m.set(k, [v]);
-};
-
-function buildSimilarIndex(all: NameRow[]): SimilarIndex {
-  const idx: SimilarIndex = { feats: new Map(), byPhon: new Map(), bySoundBucket: new Map(), byOriginGender: new Map(), byTagGender: new Map() };
-  for (const r of all) {
-    const f = featOf(r);
-    idx.feats.set(r.id, f);
-    if (r.phonetic_key) push(idx.byPhon, r.phonetic_key, f);
-    if (f.syl) push(idx.bySoundBucket, `${r.gender ?? ''}|${f.syl}`, f);
-    if (r.origin) push(idx.byOriginGender, `${r.origin}|${r.gender ?? ''}`, f);
-    for (const t of f.tags) push(idx.byTagGender, `${t}|${r.gender ?? ''}`, f);
-  }
-  return idx;
-}
-
-function rankBy(cands: Iterable<Feat>, score: (f: Feat) => number, n: number, skip: Set<string>): NameRow[] {
-  const out: { f: Feat; s: number }[] = [];
-  for (const f of cands) {
-    if (skip.has(f.row.id)) continue;
-    const s = score(f);
-    if (s > 0) out.push({ f, s });
-  }
-  out.sort((a, b) => b.s - a.s || b.f.pop - a.f.pop || a.f.row.name.localeCompare(b.f.row.name));
-  const res: NameRow[] = [];
-  for (const { f } of out) {
-    if (res.length >= n) break;
-    res.push(f.row);
-    skip.add(f.row.id);
-  }
-  return res;
-}
-
+/** Similar names v2 (2026-12-13, docs/growth backlog B2): groups with one stated reason each. */
 export function findSimilarGroups(target: NameRow, all: NameRow[], per = 4): SimilarGroups {
-  similarIndex ??= buildSimilarIndex(all);
-  const idx = similarIndex;
-  const t = idx.feats.get(target.id) ?? featOf(target);
-  const skip = new Set<string>([target.id]);
-
-  // Other spellings first, so they never count as "sounds like".
-  const spellings = target.phonetic_key
-    ? rankBy((idx.byPhon.get(target.phonetic_key) ?? []).filter((f) => f.row.gender === target.gender || f.row.gender === 'U' || target.gender === 'U'), () => 1, per, skip)
-    : [];
-  // Keep every same-key name out of the other groups, even beyond `per`.
-  if (target.phonetic_key) for (const f of idx.byPhon.get(target.phonetic_key) ?? []) skip.add(f.row.id);
-
-  const sound = t.syl
-    ? rankBy(idx.bySoundBucket.get(`${target.gender ?? ''}|${t.syl}`) ?? [], (f) => {
-        let s = 0;
-        if (f.end2 && f.end2 === t.end2) s += 3;
-        else if (f.lower.slice(-1) === t.lower.slice(-1)) s += 1;
-        if (f.first === t.first) s += 1;
-        if (Math.abs(f.lower.length - t.lower.length) <= 1) s += 1;
-        return s >= 3 ? s : 0; // demand a real echo in sound, not only same syllables
-      }, per, skip)
-    : [];
-
-  const overlap = (f: Feat) => { let n = 0; for (const x of f.tags) if (t.tags.has(x)) n++; return n; };
-
-  const roots = target.origin
-    ? rankBy(idx.byOriginGender.get(`${target.origin}|${target.gender ?? ''}`) ?? [], (f) => 1 + overlap(f), per, skip)
-    : [];
-
-  const feelPool = new Set<Feat>();
-  for (const tag of t.tags) for (const f of idx.byTagGender.get(`${tag}|${target.gender ?? ''}`) ?? []) feelPool.add(f);
-  const feel = rankBy(feelPool, (f) => (f.row.origin && f.row.origin === target.origin ? 0 : overlap(f) >= 2 ? overlap(f) : 0), per, skip);
-
-  return { spellings, sound, roots, feel };
+  return neighboursOf(all).similar(target, per);
 }
