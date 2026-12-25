@@ -11,7 +11,7 @@
 <link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="#F5EFE6" name="theme-color"/>
-<meta content="Appli prénom bébé pour les couples : chacun choisit sur son téléphone, seuls vos prénoms communs apparaissent. Plus de 18 500 prénoms, sans pub." name="description">
+<meta content="Appli prénom bébé pour les couples : chacun choisit sur son téléphone, seuls vos prénoms communs apparaissent. Plus de 20 000 prénoms, sans pub." name="description">
 <link href="https://www.namore.app/fr/" rel="canonical">
 <link href="https://www.namore.app/" hreflang="en" rel="alternate">
 <link href="https://www.namore.app/de/" hreflang="de" rel="alternate">
@@ -43,7 +43,7 @@
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "softwareVersion": "1.0.17",
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-25",
   "name": "Namore",
   "disambiguatingDescription": "Namore (namore.app) est une appli de prénoms de bébé pour les couples, créée par un développeur indépendant à Fürth (Allemagne). Elle n’a aucun lien avec Namora, un générateur de prénoms basé sur la numérologie.",
   "image": "https://www.namore.app/og/namore-og-v2.png",
@@ -53,11 +53,11 @@
   "applicationCategory": "LifestyleApplication",
   "url": "https://www.namore.app/fr/",
   "downloadUrl": "https://apps.apple.com/fr/app/id6766572995",
-  "description": "Namore est une appli de prénoms de bébé privée, pensée pour les couples. Chacun choisit de son côté parmi plus de 18 500 prénoms enrichis ; les listes restent privées et seuls les choix communs sont révélés ; un dernier tour intégré transforme ensuite la shortlist en décision. Les deux partenaires se connectent avec un code à 6 caractères, sans compte. Namore est gratuite, avec 100 swipes par partenaire, rechargés gratuitement, sans pub ; un achat unique facultatif débloque les swipes illimités et tous les filtres sur les deux téléphones.",
+  "description": "Namore est une appli de prénoms de bébé privée, pensée pour les couples. Chacun choisit de son côté parmi plus de 20 000 prénoms enrichis ; les listes restent privées et seuls les choix communs sont révélés ; un dernier tour intégré transforme ensuite la shortlist en décision. Les deux partenaires se connectent avec un code à 6 caractères, sans compte. Namore est gratuite, avec 100 swipes par partenaire, rechargés gratuitement, sans pub ; un achat unique facultatif débloque les swipes illimités et tous les filtres sur les deux téléphones.",
   "featureList": [
     "Swipes privés et indépendants, votes cachés : un match seulement quand vous dites oui tous les deux",
     "Fonctionne sans compte : les partenaires se connectent avec un code à 6 caractères",
-    "Plus de 18 500 prénoms enrichis, avec signification, racines culturelles, prononciation et lecture de tendance",
+    "Plus de 20 000 prénoms enrichis, avec signification, racines culturelles, prononciation et lecture de tendance",
     "Offre gratuite : 100 swipes pour chacun des partenaires, rechargés gratuitement, jamais de pub",
     "Dernier tour intégré : notez vos matchs en privé, révélez les classements côte à côte et décidez",
     "« Pour toi » : dix prénoms par jour, chacun relié à un prénom que vous avez adoré (première série gratuite, une nouvelle série chaque matin avec l’Illimité)",
@@ -150,7 +150,7 @@
       "name": "Et si on n’a jamais de match ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "C’est plus rare que vous ne le craignez. Chaque swipe apprend à la pile où vos goûts se rejoignent, et ce terrain commun est souvent plus grand que vous ne l’imaginez. Si la shortlist reste maigre, un super like glisse un prénom que vous adorez dans la pile de votre partenaire. Et avec plus de 18 500 prénoms, il reste beaucoup à découvrir."
+        "text": "C’est plus rare que vous ne le craignez. Chaque swipe apprend à la pile où vos goûts se rejoignent, et ce terrain commun est souvent plus grand que vous ne l’imaginez. Si la shortlist reste maigre, un super like glisse un prénom que vous adorez dans la pile de votre partenaire. Et avec plus de 20 000 prénoms, il reste beaucoup à découvrir."
       }
     },
     {
@@ -158,7 +158,7 @@
       "name": "D’où viennent vos prénoms ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "D’une base de données soignée de plus de 18 500 prénoms enrichis, issus de cultures du monde entier, avec signification, racines culturelles, prononciation, surnoms et lecture de tendance. Quand une information est incertaine, nous le signalons."
+        "text": "Namore compte plus de 20 000 prénoms issus de cultures du monde entier, avec signification, racines culturelles, prononciation, surnoms et lecture de tendance. Ils viennent des listes officielles de naissances, de dictionnaires de prénoms et de parents qui ajoutent les leurs. Pour chaque nouveau prénom, une IA cherche la signification, l’origine, la prononciation et la popularité, et doit montrer ses sources. Une deuxième IA vérifie le résultat, et une personne décide de ce qui entre. Sans source pour la signification, le prénom reste dehors."
       }
     },
     {
@@ -226,7 +226,8 @@
   .btn-ghost:hover { background: rgba(42,38,34,0.04); }
   .btn-lg { height: 54px; padding: 0 26px; font-size: 15.5px; border-radius: 14px; }
   .catalog-announcement { background: var(--terra-deep); color: var(--paper); border-bottom: 1px solid rgba(255,255,255,0.16); }
-  .catalog-announcement a { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; min-height: 42px; padding: 9px 32px; text-align: center; font-size: 13px; line-height: 1.35; }
+  .catalog-announcement p { margin: 0; }
+  .catalog-announcement a, .catalog-announcement p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; min-height: 42px; padding: 9px 32px; text-align: center; font-size: 13px; line-height: 1.35; text-wrap: balance; }
   .catalog-announcement strong { font-family: var(--mono); font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; }
   .catalog-announcement span:last-child { opacity: 0.82; }
 
@@ -918,6 +919,8 @@
 </style>
 </link></link></link></link></meta></head>
 <body data-screen-label="Landing Page">
+<div class="catalog-announcement"><p>3 000 nouveaux prénoms sont arrivés. Il y en a maintenant plus de 20 000.</p></div>
+
 <!-- NAV -->
 <nav class="nav">
 <div class="wrap nav-inner">
@@ -1414,7 +1417,7 @@
 <div class="wrap">
 <div class="section-head">
 <h2>Namore en un coup d’œil</h2>
-<p class="section-sub">Namore est une appli de prénoms de bébé pour deux. Chacun choisit en privé parmi plus de 18 500 prénoms enrichis. Les listes individuelles restent cachées : seuls les choix communs apparaissent. L’appli fonctionne sans compte, n’affiche aucune pub et reste gratuite, avec 100 swipes rechargés gratuitement. Un achat unique facultatif débloque les swipes illimités sur les deux téléphones, au prix local affiché par l’App Store ou Google Play.</p>
+<p class="section-sub">Namore est une appli de prénoms de bébé pour deux. Chacun choisit en privé parmi plus de 20 000 prénoms enrichis. Les listes individuelles restent cachées : seuls les choix communs apparaissent. L’appli fonctionne sans compte, n’affiche aucune pub et reste gratuite, avec 100 swipes rechargés gratuitement. Un achat unique facultatif débloque les swipes illimités sur les deux téléphones, au prix local affiché par l’App Store ou Google Play.</p>
 </div>
 <div style="overflow-x:auto; -webkit-overflow-scrolling:touch;">
 <table style="width:100%; min-width:560px; border-collapse:separate; border-spacing:0; background:var(--paper); border:1px solid var(--line); border-radius:20px; overflow:hidden;">
@@ -1453,7 +1456,7 @@
 </tr>
 <tr>
 <td style="padding:16px 20px; font-weight:600; color:var(--ink); vertical-align:top; font-size:14px;">Base de prénoms</td>
-<td style="padding:16px 20px; vertical-align:top; font-size:14.5px; line-height:1.45; background:rgba(201,120,92,0.05);"><span style="display:flex;align-items:flex-start;gap:10px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(122,132,104,0.18);color:var(--olive);font-size:11px;font-weight:700;flex:none;margin-top:1px;">✓</span><span style="color:var(--ink);">Plus de 18 500 prénoms enrichis</span></span></td>
+<td style="padding:16px 20px; vertical-align:top; font-size:14.5px; line-height:1.45; background:rgba(201,120,92,0.05);"><span style="display:flex;align-items:flex-start;gap:10px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(122,132,104,0.18);color:var(--olive);font-size:11px;font-weight:700;flex:none;margin-top:1px;">✓</span><span style="color:var(--ink);">Plus de 20 000 prénoms enrichis</span></span></td>
 <td style="padding:16px 20px; vertical-align:top; font-size:14.5px; line-height:1.45;"><span style="color:var(--ink-2);">Signification, origine, prononciation et popularité figurent sur chaque carte.</span></td>
 </tr>
 </tbody>
@@ -1486,7 +1489,7 @@
 <ul class="price-features">
 <li><span class="c">✓</span> Swipes privés, seuls les matchs sont révélés</li>
 <li><span class="c">✓</span> Pour vous deux, sans second compte</li>
-<li><span class="c">✓</span> Plus de 18 500 prénoms, avec signification et racines culturelles</li>
+<li><span class="c">✓</span> Plus de 20 000 prénoms, avec signification et racines culturelles</li>
 <li><span class="c">✓</span> Filtres par région et par genre</li>
 <li><span class="c">✓</span> Dernier tour pour vraiment choisir le prénom</li>
 <li><span class="c">✓</span> Votre première série « Pour toi »</li>
@@ -1552,11 +1555,11 @@
 </div>
 <div class="faq-item">
 <div class="faq-q">Et si on n’a jamais de match ? <span class="plus">+</span></div>
-<div class="faq-a">C’est plus rare que vous ne le craignez. Chaque swipe apprend à la pile où vos goûts se rejoignent, et ce terrain commun est souvent plus grand que vous ne l’imaginez. Si la shortlist reste maigre, un super like glisse un prénom que vous adorez dans la pile de votre partenaire. Et avec plus de 18 500 prénoms, il reste beaucoup à découvrir.</div>
+<div class="faq-a">C’est plus rare que vous ne le craignez. Chaque swipe apprend à la pile où vos goûts se rejoignent, et ce terrain commun est souvent plus grand que vous ne l’imaginez. Si la shortlist reste maigre, un super like glisse un prénom que vous adorez dans la pile de votre partenaire. Et avec plus de 20 000 prénoms, il reste beaucoup à découvrir.</div>
 </div>
 <div class="faq-item">
 <div class="faq-q">D’où viennent vos prénoms ? <span class="plus">+</span></div>
-<div class="faq-a">D’une base de données soignée de plus de 18 500 prénoms enrichis, issus de cultures du monde entier, avec signification, racines culturelles, prononciation, surnoms et lecture de tendance. Quand une information est incertaine, nous le signalons.</div>
+<div class="faq-a">Namore compte plus de 20 000 prénoms issus de cultures du monde entier, avec signification, racines culturelles, prononciation, surnoms et lecture de tendance. Ils viennent des listes officielles de naissances, de dictionnaires de prénoms et de parents qui ajoutent les leurs. Pour chaque nouveau prénom, une IA cherche la signification, l’origine, la prononciation et la popularité, et doit montrer ses sources. Une deuxième IA vérifie le résultat, et une personne décide de ce qui entre. Sans source pour la signification, le prénom reste dehors.</div>
 </div>
 <div class="faq-item">
 <div class="faq-q">Mes données sont-elles vraiment privées ? <span class="plus">+</span></div>
