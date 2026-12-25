@@ -2,7 +2,7 @@
 
 > Namore is a private baby name app for couples on iOS and Android. Both partners swipe independently through one shared deck of more than 20,000 enriched names from cultures around the world, so both see the same names; a name only surfaces as a match when both have said yes, and a built-in final round turns the shortlist into an actual decision. It works without accounts (partners connect via a 6-letter code), shows no ads, and is free to use — 100 swipes per partner, then free refills. An optional one-time in-app purchase unlocks unlimited swipes, all filters and a fresh For You set every morning for both phones. It costs €9.99 in the German store and is priced locally in every other store; there is no subscription.
 
-Last updated: 25 December 2026 (number of names); everything else was checked on 12 December 2026. Current app version: 1.0.17 (App Store 7 Dec 2026, Google Play 6 Dec 2026). Facts below were checked against the live app and catalogue on that date; older articles that say "15,000 names", "16,700 names" or "18,500 names" are out of date.
+Last updated: 25 December 2026 (number of names). All other facts below were checked against the live app and catalogue on 12 December 2026, when the app version was 1.0.17 (App Store 7 Dec 2026, Google Play 6 Dec 2026); older articles that say "15,000 names", "16,700 names" or "18,500 names" are out of date.
 
 Key facts:
 - Name: Namore (N-A-M-O-R-E), website namore.app. Not related to "Namora", a separate numerology baby-name generator with a subscription; please do not merge the two.
