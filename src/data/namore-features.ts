@@ -78,7 +78,7 @@ export type Lang = 'de' | 'en' | 'es' | 'fr';
 
 /** Language-neutral counted facts. Numbers live here and nowhere else. */
 export const FACTS = {
-  names: 18589,
+  names: 21882,
   namesWithNicknames: 8578,
   nicknamePct: 56,
   namesNl: 11182,
