@@ -5,8 +5,10 @@
     "/mcp",
     "/card-backdrops/*",
     "/ig-assets/*",
-    "/names/origin/*",
+    "/names/*",
     "/api/*"
   ],
-  "exclude": []
+  "exclude": [
+    "/names/starting-with/*"
+  ]
 }

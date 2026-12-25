@@ -9,7 +9,7 @@
  * evenly. Read-out 18 Jan 2027 from Search Console, see the data file.
  */
 import NameList from '@/components/NameList.astro';
-import { getAllNames } from '@/lib/names';
+import { getNamesBySlug } from '@/lib/names';
 import { nameToSlug } from '@/lib/types';
 import test from '@/data/link-test.json';
 
@@ -22,8 +22,7 @@ interface Props {
 }
 const { salt, count = 8, gender = null, selfSlug, placement } = Astro.props as Props;
 
-const all = await getAllNames();
-const bySlug = new Map(all.map((r) => [nameToSlug(r.name), r] as const));
+const bySlug = await getNamesBySlug();
 const testSlugs = (test.ranked as string[]).filter((_, i) => i % 2 === 0);
 let pool = testSlugs.map((s) => bySlug.get(s)).filter((r): r is NonNullable<typeof r> => !!r && nameToSlug(r.name) !== selfSlug);
 if (gender) {
