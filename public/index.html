@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#F5EFE6">
-<meta name="description" content="The private baby name app for couples. Choose separately on your own phones; Namore reveals only the names you both picked. 18,500+ names, no ads, no account required. Free on iOS and Android."/>
+<meta name="description" content="The private baby name app for couples. Choose separately on your own phones; Namore reveals only the names you both picked. 20,000+ names, no ads, no account required. Free on iOS and Android."/>
 <link rel="canonical" href="https://www.namore.app/"/>
 <link rel="alternate" hreflang="en" href="https://www.namore.app/"/>
 <link rel="alternate" hreflang="de" href="https://www.namore.app/de/"/>
@@ -42,7 +42,7 @@
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "softwareVersion": "1.0.17",
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-25",
   "name": "Namore",
   "disambiguatingDescription": "Namore (namore.app) is a baby name app for couples by an independent developer in Fürth, Germany. It is not related to Namora, a separate numerology baby-name generator.",
   "image": "https://www.namore.app/og/namore-og-v2.png",
@@ -52,11 +52,11 @@
   "applicationCategory": "LifestyleApplication",
   "url": "https://www.namore.app/",
   "downloadUrl": "https://apps.apple.com/app/id6766572995",
-  "description": "Namore is a private baby name app for couples. Both partners choose independently through more than 18,500 enriched names; each private list stays hidden and only mutual picks are revealed; a built-in final round then turns the shortlist into a decision. Partners connect with a shared 6-letter code, with no account required. Namore is free to use with 100 swipes per partner, refilled for free, and no ads; an optional one-time purchase unlocks unlimited swipes and all filters for both phones.",
+  "description": "Namore is a private baby name app for couples. Both partners choose independently through more than 20,000 enriched names; each private list stays hidden and only mutual picks are revealed; a built-in final round then turns the shortlist into a decision. Partners connect with a shared 6-letter code, with no account required. Namore is free to use with 100 swipes per partner, refilled for free, and no ads; an optional one-time purchase unlocks unlimited swipes and all filters for both phones.",
   "featureList": [
     "Private independent swiping with hidden votes — matches only on mutual yes",
     "Works without accounts: partners connect via a 6-letter code",
-    "18,500+ enriched names with meaning, cultural roots, pronunciation and popularity trends",
+    "20,000+ enriched names with meaning, cultural roots, pronunciation and popularity trends",
     "Free tier: 100 swipes for both partners with free refills, no ads ever",
     "Built-in final round: rate your matches privately, reveal the rankings side by side and decide",
     "For You: ten names a day, each traced back to a name you loved (first set free, a fresh set every morning with Unlimited)",
@@ -152,7 +152,7 @@
       "name": "What if we never match on anything?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Rarer than you'd fear. Every swipe teaches the deck where your tastes overlap, and that overlap is usually bigger than either of you expects. If the shortlist stays thin, a super like nudges a name you love into your partner's deck. And with more than 18,500 names, there's plenty left to discover."
+        "text": "Rarer than you'd fear. Every swipe teaches the deck where your tastes overlap, and that overlap is usually bigger than either of you expects. If the shortlist stays thin, a super like nudges a name you love into your partner's deck. And with more than 20,000 names, there's plenty left to discover."
       }
     },
     {
@@ -160,7 +160,7 @@
       "name": "Where do your names come from?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A curated database of 18,500+ enriched names from cultures around the world, with meaning, cultural roots, pronunciation, nicknames, and popularity trends. Manually verified. We flag anything uncertain."
+        "text": "Namore has 20,000+ names from cultures around the world, with meaning, cultural roots, pronunciation, nicknames and popularity trends. They come from official birth lists, name dictionaries and parents who add their own. For every new name, AI looks up the meaning, origin, pronunciation and popularity and has to show its sources. A second AI checks the result, and a person decides what goes in. If the meaning has no source, the name stays out."
       }
     },
     {
@@ -172,6 +172,19 @@
       }
     }
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How a new name gets into Namore",
+  "description": "What a new baby name goes through before it appears in the Namore app: a real given name, a source for its meaning, a second check and a final yes from a person.",
+  "thumbnailUrl": "https://www.namore.app/video/how-a-name-gets-into-namore.jpg",
+  "contentUrl": "https://www.namore.app/video/how-a-name-gets-into-namore.mp4",
+  "uploadDate": "2026-12-25T10:00:00+01:00",
+  "duration": "PT1M38S",
+  "inLanguage": "en"
 }
 </script>
 <link href="/fonts/fonts.css" rel="stylesheet">
@@ -228,9 +241,9 @@
   .btn-ghost:hover { background: rgba(42,38,34,0.04); }
   .btn-lg { height: 54px; padding: 0 26px; font-size: 15.5px; border-radius: 14px; }
   .catalog-announcement { background: var(--terra-deep); color: var(--paper); border-bottom: 1px solid rgba(255,255,255,0.16); }
-  .catalog-announcement a { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; min-height: 42px; padding: 9px 32px; text-align: center; font-size: 13px; line-height: 1.35; }
+  .catalog-announcement a { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; min-height: 42px; padding: 9px 32px; text-align: center; font-size: 13px; line-height: 1.35; text-wrap: balance; }
   .catalog-announcement strong { font-family: var(--mono); font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; }
-  .catalog-announcement span:last-child { opacity: 0.82; }
+  .catalog-announcement .ca-more { text-decoration: underline; text-underline-offset: 3px; }
 
   /* ── HERO SOCIAL PROOF QUOTE ─────────── */
   .hero-social-proof { margin: 0 0 24px; padding: 16px 20px; background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--terra); border-radius: 0 10px 10px 0; max-width: 480px; }
@@ -409,6 +422,32 @@
   /* ── SCREEN PLACEHOLDERS ─────────────── */
   .screen-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: var(--bg); }
   .screen-placeholder-label { font-family: var(--mono); font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-3); text-align: center; line-height: 1.7; }
+
+  /* ── NAMES: the count and the film ───────
+     The still is an <img loading="lazy">, not a poster attribute: browsers
+     fetch posters at once, even far below the fold. The film itself loads
+     only after a tap (preload="none"). Without JS the plain player shows.
+     No playsinline on purpose: iPhones then open it full screen, which the
+     burned-in subtitles need. */
+  .names-film { background: var(--paper); border-top: 1px solid var(--line); }
+  .names-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px 60px; align-items: end; margin-bottom: 44px; }
+  .names-head h2 { margin: 0; }
+  .film { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #F3EEE4; }
+  .film video { display: block; width: 100%; height: 100%; }
+  .film-cover { display: none; }
+  .js .film:not(.is-on) video { visibility: hidden; }
+  .js .film:not(.is-on) .film-cover { display: block; position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .film-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .film-play { position: absolute; left: 6.2%; bottom: 9%; display: inline-flex; align-items: center; gap: 12px; height: 54px; padding: 0 24px 0 20px; border-radius: 14px; background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: 15.5px; font-weight: 500; transition: background .15s ease; }
+  .film-cover:hover .film-play { background: var(--terra-deep); }
+  .film-cover:focus-visible { outline: 3px solid var(--terra); outline-offset: -3px; border-radius: 20px; }
+  .film-time { font-variant-numeric: tabular-nums; opacity: .72; }
+  @media (max-width: 600px) { .film-label { display: none; } .film-time { opacity: 1; } }
+  @media (max-width: 900px) {
+    .names-head { grid-template-columns: 1fr; margin-bottom: 28px; }
+    .film { margin: 0 -20px; border-radius: 14px; }
+    .film-play { height: 44px; padding: 0 16px 0 14px; gap: 9px; font-size: 14px; border-radius: 12px; bottom: 7%; }
+  }
 
   /* ── LOVED BY PARENTS ────────────────────
      Reviews as a slow, endless marquee. Without JS, and under
@@ -922,6 +961,9 @@
 </head>
 <body data-screen-label="Landing Page">
 
+<!-- NAMES NEWS: 3,000 names added 25 Dec 2026. Take it down when it is no longer news. -->
+<div class="catalog-announcement"><a href="#names"><span>3,000 new names added. That makes over 20,000.</span><span class="ca-more">See how a name gets in</span></a></div>
+
 <!-- NAV -->
 <nav class="nav">
   <div class="wrap nav-inner">
@@ -1424,6 +1466,25 @@
   </div>
 </section>
 
+<!-- NAMES -->
+<section id="names" class="names-film">
+  <div class="wrap">
+    <div class="names-head">
+      <h2>3,000 new names, over 20,000 in all</h2>
+      <p class="section-sub">A new name only reaches your deck if its meaning has a source. If we can’t find one, we leave the name out. The video follows one name, Enara, all the way through.</p>
+    </div>
+    <div class="film" id="names-film">
+      <video controls preload="none" width="1920" height="1080" aria-label="How a new name gets into Namore, 1 minute 38 seconds, English with subtitles">
+        <source src="/video/how-a-name-gets-into-namore.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="film-cover" aria-label="Watch the video, 1:38: how a new name gets into Namore">
+        <img src="/video/how-a-name-gets-into-namore-800.webp" srcset="/video/how-a-name-gets-into-namore-800.webp 800w, /video/how-a-name-gets-into-namore.webp 1600w" sizes="(max-width: 900px) 100vw, 1136px" alt="" width="1600" height="900" loading="lazy" decoding="async">
+        <span class="film-play"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M1.5 1.2v15.6a.8.8 0 0 0 1.2.7l12.6-7.8a.8.8 0 0 0 0-1.4L2.7.5a.8.8 0 0 0-1.2.7z"/></svg><span class="film-label">Watch the video</span> <span class="film-time">1:38</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
 <!-- BENEFITS -->
 
 <!-- COMPARE / AEO -->
@@ -1431,7 +1492,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Namore at a glance</h2>
-      <p class="section-sub">Namore is a baby name app for two people. Each partner chooses privately through more than 18,500 enriched names. Individual lists stay hidden; only mutual picks appear. It works without accounts, shows no ads, and is free with 100 swipes that refill for free. An optional one-time purchase unlocks unlimited swiping for both phones at the localized store price.</p>
+      <p class="section-sub">Namore is a baby name app for two people. Each partner chooses privately through more than 20,000 enriched names. Individual lists stay hidden; only mutual picks appear. It works without accounts, shows no ads, and is free with 100 swipes that refill for free. An optional one-time purchase unlocks unlimited swiping for both phones at the localized store price.</p>
     </div>
     <div style="overflow-x:auto; -webkit-overflow-scrolling:touch;">
       <table style="width:100%; min-width:560px; border-collapse:separate; border-spacing:0; background:var(--paper); border:1px solid var(--line); border-radius:20px; overflow:hidden;">
@@ -1470,7 +1531,7 @@
           </tr>
           <tr>
             <td style="padding:16px 20px; font-weight:600; color:var(--ink); vertical-align:top; font-size:14px;">Name data</td>
-            <td style="padding:16px 20px; vertical-align:top; font-size:14.5px; line-height:1.45; background:rgba(201,120,92,0.05);"><span style="display:flex;align-items:flex-start;gap:10px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(122,132,104,0.18);color:var(--olive);font-size:11px;font-weight:700;flex:none;margin-top:1px;">✓</span><span style="color:var(--ink);">18,500+ enriched names</span></span></td>
+            <td style="padding:16px 20px; vertical-align:top; font-size:14.5px; line-height:1.45; background:rgba(201,120,92,0.05);"><span style="display:flex;align-items:flex-start;gap:10px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(122,132,104,0.18);color:var(--olive);font-size:11px;font-weight:700;flex:none;margin-top:1px;">✓</span><span style="color:var(--ink);">20,000+ enriched names</span></span></td>
             <td style="padding:16px 20px; vertical-align:top; font-size:14.5px; line-height:1.45;"><span style="color:var(--ink-2);">Meaning, origin, pronunciation and popularity live on each card.</span></td>
           </tr>
         </tbody>
@@ -1509,7 +1570,7 @@
       <ul class="price-features">
         <li><span class="c">✓</span> Private swiping, match-only reveal</li>
         <li><span class="c">✓</span> Both partners, no second account needed</li>
-        <li><span class="c">✓</span> 18,500+ names with meaning and cultural roots</li>
+        <li><span class="c">✓</span> 20,000+ names with meaning and cultural roots</li>
         <li><span class="c">✓</span> Region and gender filters</li>
         <li><span class="c">✓</span> Final round to actually pick the name</li>
         <li><span class="c">✓</span> Your first For You set</li>
@@ -1580,11 +1641,11 @@
       </div>
       <div class="faq-item">
         <div class="faq-q">What if we never match on anything? <span class="plus">+</span></div>
-        <div class="faq-a">Rarer than you'd fear. Every swipe teaches the deck where your tastes overlap, and that overlap is usually bigger than either of you expects. If the shortlist stays thin, a super like nudges a name you love into your partner's deck. And with more than 18,500 names, there's plenty left to discover.</div>
+        <div class="faq-a">Rarer than you'd fear. Every swipe teaches the deck where your tastes overlap, and that overlap is usually bigger than either of you expects. If the shortlist stays thin, a super like nudges a name you love into your partner's deck. And with more than 20,000 names, there's plenty left to discover.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Where do your names come from? <span class="plus">+</span></div>
-        <div class="faq-a">A curated database of 18,500+ enriched names from cultures around the world, with meaning, cultural roots, pronunciation, nicknames, and popularity trends. Manually verified. We flag anything uncertain.</div>
+        <div class="faq-a">Namore has 20,000+ names from cultures around the world, with meaning, cultural roots, pronunciation, nicknames and popularity trends. They come from official birth lists, name dictionaries and parents who add their own. For every new name, AI looks up the meaning, origin, pronunciation and popularity and has to show its sources. A second AI checks the result, and a person decides what goes in. If the meaning has no source, the name stays out.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Is my data actually private? <span class="plus">+</span></div>
@@ -1886,5 +1947,24 @@
 </script>
 <script src="/analytics.js" defer></script>
 
+<script>
+  // How a name gets in: the film loads and plays on the first tap only.
+  (() => {
+    const film = document.getElementById('names-film');
+    if (!film) return;
+    const video = film.querySelector('video');
+    const send = (name) => {
+      if (window.posthog && typeof window.posthog.capture === 'function') window.posthog.capture(name, { video: 'how_a_name_gets_in' });
+    };
+    film.querySelector('.film-cover').addEventListener('click', () => {
+      film.classList.add('is-on');
+      video.focus();
+      const p = video.play();
+      if (p) p.catch(() => {});
+    });
+    video.addEventListener('play', () => send('landing_video_play'), { once: true });
+    video.addEventListener('ended', () => send('landing_video_complete'), { once: true });
+  })();
+</script>
 </body>
 </html>
