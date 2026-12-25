@@ -31,13 +31,13 @@ test('names spread over the packs', () => {
   assert.equal(ids.size, PACK_COUNT);
 });
 
-function call(path, { method = 'GET', headers = {}, staticFiles = {} } = {}) {
+function call(path, { method = 'GET', headers = {}, staticFiles = {}, retained = false } = {}) {
   const page = { slug: 'thando', etag: 'e7', bytes: bytes('<h1>Thando</h1>') };
   const assets = { [`/name-packs/${packId('thando')}.bin`]: encodePack([page]) };
   const asked = [];
   return onRequest({
     request: new Request('https://www.namore.app' + path, { method, headers }),
-    next: async () => (staticFiles[path] ? new Response(staticFiles[path]) : new Response('404 page', { status: 404 })),
+    next: async () => (staticFiles[path] ? new Response(staticFiles[path], { headers: { 'cache-control': retained ? 'public, s-maxage=604800' : 'public, max-age=0, must-revalidate' } }) : new Response('404 page', { status: 404 })),
     env: {
       ASSETS: {
         fetch: async (r) => {
@@ -64,6 +64,15 @@ test('function: packed page, static page, unknown name', async () => {
   const none = await call('/names/xyzqwertz');
   assert.equal(none.status, 404);
   assert.equal(await none.text(), '404 page');
+});
+
+test('function: a copy kept from an earlier deployment does not hide the current page', async () => {
+  const moved = await call('/names/thando', { staticFiles: { '/names/thando': 'old text' }, retained: true });
+  assert.equal(await moved.text(), '<h1>Thando</h1>');
+  assert.equal(moved.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
+  // A name that is gone everywhere is left to Pages.
+  const gone = await call('/names/bye', { staticFiles: { '/names/bye': 'old text' }, retained: true });
+  assert.equal(await gone.text(), 'old text');
 });
 
 test('function: same redirects, HEAD and 304 as a static page', async () => {
