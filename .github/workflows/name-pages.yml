@@ -1,6 +1,6 @@
 # Keeps the name pages on namore.app in step with the app's name catalogue.
 # Every two hours: did names come in or go? Every night: rebuild anyway, so
-# corrected texts go online too. No secrets needed: the count comes from
+# corrected texts go online too (a skipped night is caught up). No secrets needed: the count comes from
 # /api/names-status, and the push to main makes Cloudflare Pages rebuild.
 name: Name pages
 

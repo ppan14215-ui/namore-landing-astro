@@ -35,7 +35,9 @@ Nobody has to do anything when names are added to the app.
 1. `.github/workflows/name-pages.yml` asks `/api/names-status` every two hours
    whether the database and the website have the same number of names. If not, it
    commits `src/data/names-stamp.json` to `main`, and Cloudflare rebuilds the site.
-   Once a night it rebuilds in any case, so corrected texts go online too.
+   Once a night it rebuilds in any case, so corrected texts go online too. GitHub
+   starts timed runs late and leaves some out, so a two-hourly run also rebuilds
+   when the last rebuild is over 26 hours old.
 2. The build renders one page per public name, as before. `scripts/name-additions.mjs`
    compares it with the live site and dates every new page. New names go into
    `sitemap-new.xml` (45 days, real `lastmod`), which `sitemap-index.xml` lists.
@@ -50,7 +52,7 @@ Safety: if more than 1 % of the names disappear at once, nothing is rebuilt and 
 run fails (run it by hand with `force` if that was intended). The build itself checks
 the same against the live site, so a normal push cannot remove them either. New names
 trigger a rebuild at most every four hours, plus the one at night, and a failed one is
-repeated only at night, so the 500 builds a month and the database traffic (about
+repeated at night or after 20 hours at the earliest, so the 500 builds a month and the database traffic (about
 18 MB per build) stay under control. The stamp commits land on `main`: run `git pull`
 before you push. By hand: Actions > "Name pages" > Run workflow.
 

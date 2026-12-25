@@ -103,7 +103,10 @@ test('watcher: when it rebuilds and when it does not', () => {
   const now = Date.parse('2026-12-27T10:00:00Z');
   const old = { at: '2026-12-20T00:00:00Z', db: 18846 };
   const base = { db: 18846, site: 18846, stamp: old, now, mode: 'count' };
-  assert.equal(decide(base).build, false);
+  assert.equal(decide({ ...base, stamp: { at: '2026-12-27T01:47:00Z', db: 18846 } }).build, false);
+  // GitHub left out the nightly run: the next two-hourly one does its work, once.
+  assert.equal(decide({ ...base, stamp: { at: '2026-12-26T08:01:00Z', db: 18846 } }).build, false);
+  assert.equal(decide({ ...base, stamp: { at: '2026-12-26T07:59:00Z', db: 18846 } }).build, true);
   assert.equal(decide({ ...base, db: 20267 }).build, true);
   assert.equal(decide({ ...base, db: 18840 }).build, true);
   assert.equal(decide({ ...base, mode: 'nightly' }).build, true);
