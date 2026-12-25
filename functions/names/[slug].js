@@ -11,7 +11,12 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export async function onRequest(context) {
   const { request, env, next } = context;
   const res = await next();
-  if (res.status !== 404 || (request.method !== 'GET' && request.method !== 'HEAD')) return res;
+  if (request.method !== 'GET' && request.method !== 'HEAD') return res;
+  // Pages keeps answering with files of earlier deployments for up to a week
+  // (docs: "Asset retention"; they carry s-maxage, current files do not). A page
+  // that has moved into a pack must not show such an old copy.
+  const retained = (res.headers.get('cache-control') || '').includes('s-maxage');
+  if (res.status !== 404 && !retained) return res;
 
   const url = new URL(request.url);
   const raw = url.pathname.slice('/names/'.length);
