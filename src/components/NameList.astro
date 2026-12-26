@@ -23,6 +23,9 @@ const { names } = Astro.props as Props;
           {r.meaning_short ? ` · ${r.meaning_short}` : ''}
         </span>
       </a>
+      <button type="button" class="heart-btn icon-only" data-heart data-source="hub_list" data-name={r.name} data-slug={nameToSlug(r.name)} data-meaning={r.meaning_short ?? ''} aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.6-9-8.7C1.5 8.6 3 5.4 6.1 4.8c1.9-.4 3.6.5 4.6 2l1.3 2 1.3-2c1-1.5 2.700-2.400 4.600-2C21 5.400 22.500 8.600 21 11.800c-2 4.100-9 8.700-9 8.700z" stroke-linejoin="round"/></svg>
+      </button>
     </li>
   ))}
 </ul>
