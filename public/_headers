@@ -31,3 +31,7 @@
 /h/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+
+/p/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

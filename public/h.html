@@ -50,6 +50,12 @@
   a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   .code{display:inline-block;font:600 14px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;background:var(--bg);border:1px dashed var(--terra);border-radius:8px;padding:3px 8px;color:var(--ink)}
   .both{display:flex;gap:10px;flex-wrap:wrap}
+  .codebox{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:14px;padding:0;border:0;border-radius:14px;background:var(--bg);cursor:pointer;overflow:hidden;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;transition:transform .15s var(--ease)}
+  .codebox:active{transform:scale(.98)}
+  .codebig{flex:1;text-align:left;padding:14px 16px;font:600 24px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.18em;color:var(--ink)}
+  .copy{align-self:stretch;display:flex;align-items:center;padding:0 18px;border-left:1.5px dashed var(--line);font:600 14px Inter,sans-serif;color:var(--terra-deep);transition:background .2s,color .2s}
+  .codebox.done .copy{background:var(--terra);color:#fff;border-left-color:var(--terra)}
+  a.open{display:inline-block;margin-top:12px;font-size:14px;color:var(--ink2)}
   .foot{font-size:13px;line-height:1.5;color:var(--ink2);margin:28px 0 calc(32px + env(safe-area-inset-bottom))}
   .foot a{color:var(--ink2)}
   [hidden]{display:none!important}
@@ -73,7 +79,7 @@
       <div class="pct">30<small>%</small></div>
       <div class="on">auf Namore Premium</div>
       <div class="perf"><i></i><i></i></div>
-      <div class="stub"><span>Karte <b id="code-label">–</b></span><span>Einmal zahlen, beide Handys</span></div>
+      <div class="stub"><span><span id="stub-kind">Karte</span> <b id="code-label">–</b></span><span>Einmal zahlen, beide Handys</span></div>
       <div class="sheen"></div>
     </div>
   </div>
@@ -81,27 +87,18 @@
   <h1>Findet einen Babynamen, den ihr beide liebt.</h1>
   <p class="lead">Jeder swipt für sich, am Ende zählt, was ihr beide wählt.</p>
 
-  <!-- iPhone: load the app, then redeem the Apple offer code (needs IOS_OFFER_CODE). -->
-  <ol class="steps" id="ios" hidden>
+  <ol class="steps">
     <li class="step"><div class="n">1 · App laden</div><p>Gratis, mit 100 Swipes jeden Tag.</p>
-      <a class="badge" id="ios-store" rel="noopener" href="https://apps.apple.com/app/id6766572995"><img src="/badge-appstore.svg" alt="Im App Store laden"></a></li>
-    <li class="step" id="ios-redeem-step" hidden><div class="n">2 · 30 % einlösen</div>
-      <p>Wenn ihr Premium wollt: Mit eurem Code <span class="code" id="ios-code"></span> kostet es <strong id="ios-price"></strong>. Apple öffnet die Einlösung, Premium ist danach in der App frei.</p>
-      <a class="btn" id="ios-redeem" rel="noopener" href="#">30 % einlösen</a></li>
-  </ol>
-
-  <!-- Android: the Play referrer marks the install, the app shows the reduced price by itself (needs ANDROID_AUTO). -->
-  <ol class="steps" id="android" hidden>
-    <li class="step"><div class="n">App laden</div>
-      <p id="android-note">Gratis, mit 100 Swipes jeden Tag.</p>
-      <a class="badge" id="android-store" rel="noopener" href="https://play.google.com/store/apps/details?id=com.julian.namore"><img src="/badge-googleplay.svg" alt="Bei Google Play laden"></a></li>
-  </ol>
-
-  <!-- Desktop or unknown: both stores. -->
-  <ol class="steps" id="other" hidden>
-    <li class="step"><div class="n">Am Handy öffnen</div><p>Scannt die Karte mit dem Handy, oder wählt euren Store.</p>
-      <div class="both"><a class="badge" id="other-ios" rel="noopener" href="https://apps.apple.com/app/id6766572995"><img src="/badge-appstore.svg" alt="Im App Store laden"></a>
-      <a class="badge" id="other-android" rel="noopener" href="https://play.google.com/store/apps/details?id=com.julian.namore"><img src="/badge-googleplay.svg" alt="Bei Google Play laden"></a></div></li>
+      <div class="both" id="badges">
+        <a class="badge" id="ios-store" rel="noopener" href="https://apps.apple.com/app/id6766572995"><img src="/badge-appstore.svg" alt="Im App Store laden"></a>
+        <a class="badge" id="android-store" rel="noopener" href="https://play.google.com/store/apps/details?id=com.julian.namore"><img src="/badge-googleplay.svg" alt="Bei Google Play laden"></a>
+      </div></li>
+    <li class="step"><div class="n">2 · Code in der App eingeben</div>
+      <p id="redeem-note">Wenn ihr Premium wollt: auf dem Premium-Bildschirm auf <strong>„Hast du einen Code?“</strong> tippen und diesen Code eingeben.</p>
+      <button class="codebox" id="copy" type="button" aria-label="Code kopieren">
+        <span class="codebig" id="code-big">–</span><span class="copy" id="copy-label">Kopieren</span>
+      </button>
+      <a class="open" id="open-app" href="#">App schon da? In Namore öffnen</a></li>
   </ol>
 
   <p class="foot">Namore ist die Babynamen-App für Paare. <a href="/privacy.html">Datenschutz</a> · <a href="/impressum.html">Impressum</a></p>
@@ -110,61 +107,62 @@
 <script src="/analytics.js"></script>
 <script>
 (function(){
-  /* Midwife card landing (/h/<code>, 2026-12-19). One code per midwife. Counts the scan, then shows the store
-     for this phone and how the 30 % works there:
-     - Google Play: install referrer utm_source=hebamme, utm_campaign=hb_<CODE>. The app already stores it as
-       install_utm_* (PostHog person) and $campaign (RevenueCat), so installs and purchases per code need no app change.
-     - App Store: campaign token ct=hb_<CODE> (counted in App Store Connect only with the provider token pt).
-       The 30 % is an Apple offer code redeemed through Apple's redemption link.
-     Switches below stay off until the offer exists; ?vorschau=1 shows the full page with sample values. */
+  /* Partner code landing (2026-12-19 midwife cards at /h/<code>; 2026-12-28 creators at /p/<code>).
+     One code system (app: src/lib/partnerCode.ts). The page counts the scan and gets the code into the app:
+     - Google Play: install referrer utm_campaign=hb_<CODE> (/h) or pc_<CODE> (/p); the app reads it on first open.
+     - Any phone: the code is shown big to copy and type on the paywall ("Hast du einen Code?").
+     - App already installed: namore://h/<CODE> opens the app's /h route, which stores the code.
+     - App Store: campaign token ct=hb_/pc_<CODE> (per-code installs in App Store Connect only with APPLE_PT).
+     Whether a code gets the 30 % is decided in the app by the PostHog flag partner_offer (its code list). */
   var APPLE_PT = '';            // App Store Connect > App Analytics > Campaigns: provider token. Empty = ct only.
-  var IOS_OFFER_CODE = '';      // custom offer code on namore_premium (App Store Connect). Empty = step 2 hidden.
-  var IOS_PRICE = '6,99\u00a0€ statt 9,99\u00a0€';
-  var ANDROID_AUTO = false;     // true once hebamme installs get namore_premium_mid on the paywall.
-  var ANDROID_PRICE = '6,99\u00a0€ statt 9,99\u00a0€';
   var APP_ID = '6766572995', PKG = 'com.julian.namore';
 
   var qs = new URLSearchParams(location.search);
   var preview = qs.get('vorschau') === '1';
-  if (preview) { IOS_OFFER_CODE = IOS_OFFER_CODE || 'HEBAMME30'; ANDROID_AUTO = true; }
-
-  var raw = (location.pathname.split('/').filter(Boolean).pop() || '');
-  if (raw === 'h' || raw === 'h.html') raw = qs.get('c') || '';
-  var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
-  var camp = code ? 'hb_' + code : 'hb_unknown';
+  var parts = location.pathname.split('/').filter(Boolean);
+  var kind = (parts[0] === 'p' || qs.get('k') === 'p') ? 'creator' : 'midwife';
+  var raw = parts.length > 1 ? parts[parts.length - 1] : (qs.get('c') || (preview ? 'U992' : ''));
+  var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  var prefix = kind === 'creator' ? 'pc_' : 'hb_';
+  var camp = code ? prefix + code : prefix + 'unknown';
   var ua = navigator.userAgent || '';
   var platform = qs.get('os') || (/android/i.test(ua) ? 'android'
     : (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : 'other');
 
   var ios = 'https://apps.apple.com/app/id' + APP_ID + '?ct=' + encodeURIComponent(camp) + (APPLE_PT ? '&pt=' + encodeURIComponent(APPLE_PT) : '') + '&mt=8';
-  var and = 'https://play.google.com/store/apps/details?id=' + PKG + '&referrer=' + encodeURIComponent('utm_source=hebamme&utm_medium=card&utm_campaign=' + camp);
-  var redeem = IOS_OFFER_CODE ? 'https://apps.apple.com/redeem?ctx=offercodes&id=' + APP_ID + '&code=' + encodeURIComponent(IOS_OFFER_CODE) : '';
+  var and = 'https://play.google.com/store/apps/details?id=' + PKG + '&referrer=' + encodeURIComponent('utm_source=' + (kind === 'creator' ? 'creator' : 'hebamme') + '&utm_medium=' + (kind === 'creator' ? 'social' : 'card') + '&utm_campaign=' + camp);
 
   function $(id){ return document.getElementById(id); }
   $('code-label').textContent = code || '–';
-  $('ios-store').href = $('other-ios').href = ios;
-  $('android-store').href = $('other-android').href = and;
-  if (platform === 'ios') {
-    $('ios').hidden = false;
-    if (redeem) { $('ios-redeem-step').hidden = false; $('ios-redeem').href = redeem; $('ios-code').textContent = IOS_OFFER_CODE; $('ios-price').textContent = IOS_PRICE; }
-  } else if (platform === 'android') {
-    $('android').hidden = false;
-    if (ANDROID_AUTO) $('android-note').innerHTML = 'Gratis laden. Die 30 % sind schon drin: Premium kostet für euch <strong></strong>, ohne Code.';
-    var s = $('android-note').querySelector('strong'); if (s) s.textContent = ANDROID_PRICE;
-  } else {
-    $('other').hidden = false;
+  $('code-big').textContent = code || '–';
+  $('stub-kind').textContent = kind === 'creator' ? 'Code' : 'Karte';
+  $('ios-store').href = ios;
+  $('android-store').href = and;
+  if (platform === 'ios') $('android-store').hidden = true;
+  if (platform === 'android') {
+    $('ios-store').hidden = true;
+    $('redeem-note').innerHTML = 'Über diesen Link ist der Code meist schon drin. Falls nicht: auf dem Premium-Bildschirm auf <strong>„Hast du einen Code?“</strong> tippen und ihn eingeben.';
   }
+  if (code) $('open-app').href = 'namore://' + (kind === 'creator' ? 'p/' : 'h/') + code; else $('open-app').hidden = true;
+  if (platform === 'other') $('open-app').hidden = true;
+
+  $('copy').addEventListener('click', function(){
+    if (!code) return;
+    var done = function(){ $('copy').classList.add('done'); $('copy-label').textContent = 'Kopiert'; cap('partner_page_click', { target: 'copy' });
+      if (navigator.vibrate) navigator.vibrate(12); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, done); else done();
+  });
 
   function cap(name, extra){
     try {
-      if (window.posthog && window.posthog.capture) window.posthog.capture(name, Object.assign({ code: code || null, campaign: camp,
-        platform: platform, preview: preview, ios_offer: !!IOS_OFFER_CODE, android_auto: ANDROID_AUTO, apple_pt_set: !!APPLE_PT }, extra || {}),
+      if (window.posthog && window.posthog.capture) window.posthog.capture(name, Object.assign({ code: code || null, campaign: camp, kind: kind,
+        platform: platform, preview: preview, apple_pt_set: !!APPLE_PT }, extra || {}),
         { transport: 'sendBeacon', send_instantly: true });
     } catch (e) {}
   }
-  cap('midwife_card_scan', { landing_url: location.href });
-  [['ios-store','app_store'],['other-ios','app_store'],['android-store','google_play'],['other-android','google_play'],['ios-redeem','ios_offer_redeem']]
-    .forEach(function(p){ $(p[0]).addEventListener('click', function(){ cap('midwife_card_click', { target: p[1] }); }); });
+  cap('partner_page_scan', { landing_url: location.href });
+  [['ios-store','app_store'],['android-store','google_play'],['open-app','open_app']]
+    .forEach(function(p){ $(p[0]).addEventListener('click', function(){ cap('partner_page_click', { target: p[1] }); }); });
 
   /* Tilt the coupon under the finger (or the mouse): it is the printed card, in your hand. */
   var c = $('coupon');
