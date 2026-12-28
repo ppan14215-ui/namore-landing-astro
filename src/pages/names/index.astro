@@ -9,6 +9,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import NameList from '@/components/NameList.astro';
 import ConsensusCta from '@/components/ConsensusCta.astro';
+import SearchedNames from '@/components/SearchedNames.astro';
 import { getAllNames } from '@/lib/names';
 import { LETTERS, nameInitial, originHubs } from '@/lib/hubs';
 import topNames from '@/data/top-names.json';
@@ -80,6 +81,8 @@ const jsonLd = {
       <NameList names={popular} />
       <p class="hub-more"><a href="/names/popular">See all popular names →</a></p>
     </section>
+
+    <SearchedNames salt="hub:index" count={12} placement="hub" />
 
   </main>
 

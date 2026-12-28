@@ -25,6 +25,7 @@ import NameCardHero from '@/components/NameCardHero.astro';
 import SwipeDeck from '@/components/SwipeDeck.astro';
 import type { NameRow } from '@/lib/types';
 import { nameToSlug } from '@/lib/types';
+import SearchedNames from '@/components/SearchedNames.astro';
 import { getAllNames, findRelatedNames, findSimilarGroups } from '@/lib/names';
 import type { SimilarGroups } from '@/lib/names';
 import { originSlug, nameInitial, originHubs } from '@/lib/hubs';
@@ -255,6 +256,8 @@ const relatedIntro = describeRelation(row, related);
         </ul>
       </section>
     )}
+
+    <SearchedNames salt={`name:${row.name}`} count={4} gender={row.gender} selfSlug={nameToSlug(row.name)} placement="name_page" />
 
     <nav class="browse" aria-label="Browse more names">
       {hasOriginHub && (

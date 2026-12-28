@@ -1,0 +1,51 @@
+# Keeps the name pages on namore.app in step with the app's name catalogue.
+# Every two hours: did names come in or go? Every night: rebuild anyway, so
+# corrected texts go online too. No secrets needed: the count comes from
+# /api/names-status, and the push to main makes Cloudflare Pages rebuild.
+name: Name pages
+
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+    - cron: '47 1 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: count, nightly or force (force also accepts a large drop in names)
+        default: nightly
+
+permissions:
+  contents: write
+
+concurrency:
+  group: name-pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      MODE: ${{ github.event.inputs.mode || (github.event.schedule == '47 1 * * *' && 'nightly' || 'count') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - id: check
+        run: node scripts/name-watch.mjs check
+      - name: Ask Cloudflare for a rebuild
+        if: steps.check.outputs.build == 'true'
+        env:
+          REASON: ${{ steps.check.outputs.reason }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/names-stamp.json
+          git commit -m "Name pages: rebuild ($REASON)"
+          for i in 1 2 3; do git push origin HEAD:main && exit 0; git pull --rebase origin main; done; exit 1
+      - name: Wait, check the pages, report new ones
+        if: steps.check.outputs.build == 'true'
+        run: node scripts/name-watch.mjs verify
