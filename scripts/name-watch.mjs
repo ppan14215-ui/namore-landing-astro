@@ -11,7 +11,8 @@
  *                                        (Bing and others). Google has no such call for
  *                                        normal pages; it reads sitemap-new.xml.
  *
- * MODE=count   (every two hours) rebuild only when the number of names changed
+ * MODE=count   (every two hours) rebuild when the number of names changed, or when
+ *              the last rebuild is over 26 hours old (GitHub left out the nightly run)
  * MODE=nightly rebuild in any case, so corrected texts go online too
  * MODE=force   like nightly, and also accepts that many names are gone
  */
@@ -29,7 +30,11 @@ export function decide({ db, site, stamp, now, mode }) {
     return { error: `The database has ${db} public names, the website ${site}. That is a drop of more than 1 %, so nothing was rebuilt. If it is intended, run the workflow by hand with "force".` };
   }
   if (mode === 'nightly' || mode === 'force') return { build: true, reason: db === site ? 'nightly refresh' : `${site} -> ${db} names` };
-  if (db === site) return { build: false, reason: `in sync at ${db} names` };
+  if (db === site) {
+    // GitHub starts timed runs late and leaves some out, the nightly one too.
+    if (now - Date.parse(stamp.at) > 26 * HOUR) return { build: true, reason: 'nightly refresh, caught up' };
+    return { build: false, reason: `in sync at ${db} names` };
+  }
   if (stamp.db === db && now - Date.parse(stamp.at) < 20 * HOUR) {
     return { build: false, reason: `${db} names were already requested at ${stamp.at}; the nightly run tries again` };
   }
