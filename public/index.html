@@ -464,6 +464,8 @@
   .loved-quote p { font-family: var(--serif); font-size: 20px; line-height: 1.45; letter-spacing: -0.3px; color: var(--ink); margin: 0; }
   .loved-author { margin-top: 24px; }
   .loved-name { font-weight: 600; font-size: 14px; }
+  .loved-note { max-width: 640px; margin: 18px auto 0; padding: 0 24px; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
+  .loved-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .loved-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-top: 3px; letter-spacing: 0.5px; }
   .loved-marquee:not(.is-looping) .loved-item[aria-hidden="true"] { display: none; }
   .loved-marquee.is-looping { scroll-snap-type: none; padding-inline: 0; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 min(120px, 10vw), #000 calc(100% - min(120px, 10vw)), transparent); mask-image: linear-gradient(90deg, transparent, #000 min(120px, 10vw), #000 calc(100% - min(120px, 10vw)), transparent); }
@@ -485,7 +487,7 @@
   .lr-stars { position: relative; display: block; width: 112px; height: 20px; margin-top: 8px; }
   .lr-stars-base, .lr-stars-fill { position: absolute; left: 0; top: 0; display: flex; gap: 3px; height: 20px; }
   .lr-stars-base { fill: rgba(42,38,34,.13); }
-  .lr-stars-fill { fill: var(--gold); overflow: hidden; width: 106px; } /* 4.7 stars: 4 × (20+3) + 0.7 × 20 */
+  .lr-stars-fill { fill: var(--gold); overflow: hidden; width: 104px; } /* 4.6 stars: whole stars × (20+3) + fraction × 20 */
   .lr-stars svg { flex: 0 0 20px; }
   .lr-count { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
   .lr-split { margin-top: 5px; font-family: var(--mono); font-size: 11px; letter-spacing: .6px; color: var(--ink-3); }
@@ -497,7 +499,7 @@
     .lr-anim.is-in .lr-score { opacity: 1; transform: none; }
     .lr-anim.is-in .lr-stem { stroke-dashoffset: 0; }
     .lr-anim.is-in .lf { transform: scale(1); }
-    .lr-anim.is-in .lr-stars-fill { width: 106px; }
+    .lr-anim.is-in .lr-stars-fill { width: 104px; }
   }
   @media (max-width: 600px) {
     .lr-score { font-size: 52px; }
@@ -1181,17 +1183,17 @@
 <section id="love" class="loved">
   <div class="wrap">
     <div class="section-head">
-      <div class="lr-seal" role="img" aria-label="Rated 4.7 out of 5 from more than 100 ratings on the App Store and Google Play">
+      <div class="lr-seal" role="img" aria-label="Rated 4.6 out of 5 from 51 ratings on the US App Store, as of 31 Dec 2026">
         <div class="lr-row" aria-hidden="true">
           <svg class="lr-branch lr-left" viewBox="-2 -4 46 74" width="58" height="93" aria-hidden="true" focusable="false"><defs><linearGradient id="lrg-l" x1="30" y1="68" x2="14" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9C7442"/><stop offset=".55" stop-color="#B8905A"/><stop offset="1" stop-color="#D4B07A"/></linearGradient></defs><g fill="url(#lrg-l)" stroke="url(#lrg-l)"><path class="lr-stem" d="M33 66 Q 2 42 17 5" pathLength="1"/><g class="lf" style="--k:0"><ellipse cx="22.96" cy="63.30" rx="2.70" ry="6.40" transform="rotate(-76.9 22.96 63.30)"/></g><g class="lf" style="--k:1"><ellipse cx="29.48" cy="56.81" rx="2.32" ry="5.50" transform="rotate(-12.9 29.48 56.81)"/></g><g class="lf" style="--k:2"><ellipse cx="16.48" cy="55.08" rx="2.51" ry="5.95" transform="rotate(-66.8 16.48 55.08)"/></g><g class="lf" style="--k:3"><ellipse cx="23.50" cy="50.20" rx="2.16" ry="5.12" transform="rotate(-2.8 23.50 50.20)"/></g><g class="lf" style="--k:4"><ellipse cx="11.93" cy="46.29" rx="2.32" ry="5.50" transform="rotate(-55.3 11.93 46.29)"/></g><g class="lf" style="--k:5"><ellipse cx="19.19" cy="43.15" rx="2.00" ry="4.73" transform="rotate(8.7 19.19 43.15)"/></g><g class="lf" style="--k:6"><ellipse cx="9.37" cy="37.00" rx="2.13" ry="5.06" transform="rotate(-43.2 9.37 37.00)"/></g><g class="lf" style="--k:7"><ellipse cx="16.50" cy="35.58" rx="1.83" ry="4.35" transform="rotate(20.8 16.50 35.58)"/></g><g class="lf" style="--k:8"><ellipse cx="8.80" cy="27.32" rx="1.94" ry="4.61" transform="rotate(-31.5 8.80 27.32)"/></g><g class="lf" style="--k:9"><ellipse cx="15.42" cy="27.38" rx="1.67" ry="3.96" transform="rotate(32.5 15.42 27.38)"/></g><g class="lf" style="--k:10"><ellipse cx="10.16" cy="17.33" rx="1.75" ry="4.16" transform="rotate(-21.0 10.16 17.33)"/></g><g class="lf" style="--k:11"><ellipse cx="16.03" cy="18.47" rx="1.51" ry="3.58" transform="rotate(43.0 16.03 18.47)"/></g><g class="lf" style="--k:12"><ellipse cx="17" cy="2" rx="2.4" ry="5.4" transform="rotate(20 17 2)"/></g></g></svg>
           <div class="lr-center">
-            <span class="lr-score" data-value="4.7" data-sep=".">4.7</span>
+            <span class="lr-score" data-value="4.6" data-sep=".">4.6</span>
             <span class="lr-stars"><span class="lr-stars-base"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.6l2.82 5.72 6.31.92-4.57 4.45 1.08 6.29L12 17.02l-5.64 2.96 1.08-6.29L2.87 9.24l6.31-.92L12 2.6z"/></svg><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.6l2.82 5.72 6.31.92-4.57 4.45 1.08 6.29L12 17.02l-5.64 2.96 1.08-6.29L2.87 9.24l6.31-.92L12 2.6z"/></svg><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.6l2.82 5.72 6.31.92-4.57 4.45 1.08 6.29L12 17.02l-5.64 2.96 1.08-6.29L2.87 9.24l6.31-.92L12 2.6z"/></svg><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.6l2.82 5.72 6.31.92-4.57 4.45 1.08 6.29L12 17.02l-5.64 2.96 1.08-6.29L2.87 9.24l6.31-.92L12 2.6z"/></svg><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.6l2.82 5.72 6.31.92-4.57 4.45 1.08 6.29L12 17.02l-5.64 2.96 1.08-6.29L2.87 9.24l6.31-.92L12 2.6z"/></svg></span><span class="lr-stars-fill"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.6l2.82 5.72 6.31.92-4.57 4.45 1.08 6.29L12 17.02l-5.64 2.96 1.08-6.29L2.87 9.24l6.31-.92L12 2.6z"/></svg><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.6l2.82 5.72 6.31.92-4.57 4.45 1.08 6.29L12 17.02l-5.64 2.96 1.08-6.29L2.87 9.24l6.31-.92L12 2.6z"/></svg><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.6l2.82 5.72 6.31.92-4.57 4.45 1.08 6.29L12 17.02l-5.64 2.96 1.08-6.29L2.87 9.24l6.31-.92L12 2.6z"/></svg><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.6l2.82 5.72 6.31.92-4.57 4.45 1.08 6.29L12 17.02l-5.64 2.96 1.08-6.29L2.87 9.24l6.31-.92L12 2.6z"/></svg><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.6l2.82 5.72 6.31.92-4.57 4.45 1.08 6.29L12 17.02l-5.64 2.96 1.08-6.29L2.87 9.24l6.31-.92L12 2.6z"/></svg></span></span>
           </div>
           <svg class="lr-branch lr-right" viewBox="-2 -4 46 74" width="58" height="93" aria-hidden="true" focusable="false"><defs><linearGradient id="lrg-r" x1="30" y1="68" x2="14" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9C7442"/><stop offset=".55" stop-color="#B8905A"/><stop offset="1" stop-color="#D4B07A"/></linearGradient></defs><g fill="url(#lrg-r)" stroke="url(#lrg-r)"><path class="lr-stem" d="M33 66 Q 2 42 17 5" pathLength="1"/><g class="lf" style="--k:0"><ellipse cx="22.96" cy="63.30" rx="2.70" ry="6.40" transform="rotate(-76.9 22.96 63.30)"/></g><g class="lf" style="--k:1"><ellipse cx="29.48" cy="56.81" rx="2.32" ry="5.50" transform="rotate(-12.9 29.48 56.81)"/></g><g class="lf" style="--k:2"><ellipse cx="16.48" cy="55.08" rx="2.51" ry="5.95" transform="rotate(-66.8 16.48 55.08)"/></g><g class="lf" style="--k:3"><ellipse cx="23.50" cy="50.20" rx="2.16" ry="5.12" transform="rotate(-2.8 23.50 50.20)"/></g><g class="lf" style="--k:4"><ellipse cx="11.93" cy="46.29" rx="2.32" ry="5.50" transform="rotate(-55.3 11.93 46.29)"/></g><g class="lf" style="--k:5"><ellipse cx="19.19" cy="43.15" rx="2.00" ry="4.73" transform="rotate(8.7 19.19 43.15)"/></g><g class="lf" style="--k:6"><ellipse cx="9.37" cy="37.00" rx="2.13" ry="5.06" transform="rotate(-43.2 9.37 37.00)"/></g><g class="lf" style="--k:7"><ellipse cx="16.50" cy="35.58" rx="1.83" ry="4.35" transform="rotate(20.8 16.50 35.58)"/></g><g class="lf" style="--k:8"><ellipse cx="8.80" cy="27.32" rx="1.94" ry="4.61" transform="rotate(-31.5 8.80 27.32)"/></g><g class="lf" style="--k:9"><ellipse cx="15.42" cy="27.38" rx="1.67" ry="3.96" transform="rotate(32.5 15.42 27.38)"/></g><g class="lf" style="--k:10"><ellipse cx="10.16" cy="17.33" rx="1.75" ry="4.16" transform="rotate(-21.0 10.16 17.33)"/></g><g class="lf" style="--k:11"><ellipse cx="16.03" cy="18.47" rx="1.51" ry="3.58" transform="rotate(43.0 16.03 18.47)"/></g><g class="lf" style="--k:12"><ellipse cx="17" cy="2" rx="2.4" ry="5.4" transform="rotate(20 17 2)"/></g></g></svg>
         </div>
-        <div class="lr-count" aria-hidden="true">100+ ratings</div>
-        <div class="lr-split" aria-hidden="true">App Store 4.6 · Google Play 4.9</div>
+        <div class="lr-count" aria-hidden="true">51 ratings · App Store US</div>
+        <div class="lr-split" aria-hidden="true">Google Play US 5.0 · 34 ratings · as of 31 Dec 2026</div>
       </div>
       <h2>What parents say</h2>
     </div>
@@ -1201,7 +1203,7 @@
       <li class="loved-item">
         <figure class="loved-card">
           <div class="loved-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="loved-quote"><p>"Love this app mostly for the fact that me and my partner can match what names we like and sample them and providing the meaning and background to the name is amazing."</p></blockquote>
+          <blockquote class="loved-quote"><p>"Love this app mostly for the fact that me and my partner can match what names we like and sample them and providing the meaning and background to the name is amazing"</p></blockquote>
           <figcaption class="loved-author">
             <div class="loved-name">Mzbellprincess</div>
             <div class="loved-meta">App Store · UK</div>
@@ -1211,7 +1213,7 @@
       <li class="loved-item">
         <figure class="loved-card">
           <div class="loved-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="loved-quote"><p>"We are having so much fun with the app. I’m almost not looking forward to settling on a name!"</p></blockquote>
+          <blockquote class="loved-quote"><p>"We are having so much fun with the app I’m almost not looking forward to settling on a name!"</p></blockquote>
           <figcaption class="loved-author">
             <div class="loved-name">Alljof</div>
             <div class="loved-meta">App Store · UK</div>
@@ -1221,7 +1223,7 @@
       <li class="loved-item">
         <figure class="loved-card">
           <div class="loved-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="loved-quote"><p>"I love seeing new names I haven’t heard or thought of, and learning their meanings has been very special!"</p></blockquote>
+          <blockquote class="loved-quote"><p>"I love seeing new names I haven’t heard or thought of and learning their meanings have been very special!"</p></blockquote>
           <figcaption class="loved-author">
             <div class="loved-name">Megan D.</div>
             <div class="loved-meta">App Store · US</div>
@@ -1231,17 +1233,7 @@
       <li class="loved-item">
         <figure class="loved-card">
           <div class="loved-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="loved-quote"><p>"Loving this app. My husband and I have been swiping through names and we have matched on a few already. This is a great way to learn new names, spellings, and narrow down the future baby names."</p></blockquote>
-          <figcaption class="loved-author">
-            <div class="loved-name">Expecting parent</div>
-            <div class="loved-meta">Google Play</div>
-          </figcaption>
-        </figure>
-      </li>
-      <li class="loved-item">
-        <figure class="loved-card">
-          <div class="loved-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="loved-quote"><p>"Great idea. Finally helped us pick out a name we both like."</p></blockquote>
+          <blockquote class="loved-quote"><p>"Great idea. Finally helped us pick out a name we both like"</p></blockquote>
           <figcaption class="loved-author">
             <div class="loved-name">KillaSalt</div>
             <div class="loved-meta">App Store · US</div>
@@ -1251,7 +1243,7 @@
       <li class="loved-item">
         <figure class="loved-card">
           <div class="loved-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="loved-quote"><p>"This is honestly the best naming app I’ve ever seen. The names are so unique and thoughtful."</p></blockquote>
+          <blockquote class="loved-quote"><p>"This is honestly the best naming app I’ve ever seen. The names are so unique and thoughtful. …"</p></blockquote>
           <figcaption class="loved-author">
             <div class="loved-name">gillybean28</div>
             <div class="loved-meta">App Store · US</div>
@@ -1261,7 +1253,7 @@
       <li class="loved-item">
         <figure class="loved-card">
           <div class="loved-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="loved-quote"><p>"Love, great fun way to choose names with your partner."</p></blockquote>
+          <blockquote class="loved-quote"><p>"Love, great fun way to choose names with your partner"</p></blockquote>
           <figcaption class="loved-author">
             <div class="loved-name">ChekShans</div>
             <div class="loved-meta">App Store · South Africa</div>
@@ -1271,7 +1263,7 @@
       <li class="loved-item">
         <figure class="loved-card">
           <div class="loved-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="loved-quote"><p>"Great design and lots of features you won’t find in other similar apps. Especially the different ways to finally agree on a name are great."</p></blockquote>
+          <blockquote class="loved-quote"><p>"Great design and lots of features you don’t know from other similar apps. Especially the different ways to agree on a name at the end are great."</p></blockquote>
           <figcaption class="loved-author">
             <div class="loved-name">Lisasophia93</div>
             <div class="loved-meta">App Store · DE · translated from German</div>
@@ -1301,7 +1293,7 @@
       <li class="loved-item">
         <figure class="loved-card">
           <div class="loved-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="loved-quote"><p>"The app is incredibly well designed and fun to use. You can tell the developer really cares and takes feedback on board to improve it. Beautiful design, easy to use. Really lovely!"</p></blockquote>
+          <blockquote class="loved-quote"><p>"The app is incredibly well designed and fun to use. You can tell the developer has put real thought into it and takes feedback on board to improve the app. Beautiful design, easy to use. The name cards help you place names. Really lovely!!!"</p></blockquote>
           <figcaption class="loved-author">
             <div class="loved-name">mcmlmb</div>
             <div class="loved-meta">App Store · DE · translated from German</div>
@@ -1311,7 +1303,7 @@
       <li class="loved-item">
         <figure class="loved-card">
           <div class="loved-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="loved-quote"><p>"We are very happy with the app, it’s a great way to explore names and lovely design and concept."</p></blockquote>
+          <blockquote class="loved-quote"><p>"We are very happy with the app, it’s a great way to explore names and lovely design and concept"</p></blockquote>
           <figcaption class="loved-author">
             <div class="loved-name">Glenveagh156</div>
             <div class="loved-meta">App Store · DE</div>
@@ -1321,7 +1313,7 @@
       <li class="loved-item">
         <figure class="loved-card">
           <div class="loved-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="loved-quote"><p>"Excellent features in the free version. Visually appealing matching app with background info on names."</p></blockquote>
+          <blockquote class="loved-quote"><p>"Excellent features in the free version. Visually appealing matching app with background info on names"</p></blockquote>
           <figcaption class="loved-author">
             <div class="loved-name">BuBuux</div>
             <div class="loved-meta">App Store · Switzerland</div>
@@ -1330,6 +1322,7 @@
       </li>
     </ul>
   </div>
+  <p class="loved-note">Excerpts from public reviews on the App Store and Google Play, quoted word for word and picked by us; we show 5-star reviews here. Translations are marked. We do not check reviews ourselves; only people who downloaded the app can rate it in these stores. All reviews: <a href="https://apps.apple.com/us/app/id6766572995?see-all=reviews" rel="noopener">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.julian.namore&amp;showAllReviews=true" rel="noopener">Google Play</a></p>
 </section>
 
 <!-- HOW IT WORKS -->
