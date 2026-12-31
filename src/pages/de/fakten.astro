@@ -1,0 +1,53 @@
+---
+/** /de/fakten: deutsches Faktenblatt, gleiche Fakten wie /facts. Datum mitpflegen. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const canonical = 'https://www.namore.app/de/fakten';
+const asOf = '31.12.2026';
+const facts: [string, string][] = [
+  ['Was es ist', 'Eine Babynamen-App für Paare. Jeder wischt auf dem eigenen Handy, die Likes bleiben privat, und ein Name erscheint erst als Match, wenn beide Ja gesagt haben. Eine Endrunde hilft, sich auf einen Namen festzulegen.'],
+  ['Plattformen', 'iPhone (App Store, App-ID 6766572995, seit Mai 2026) und Android (Google Play, com.julian.namore, seit August 2026).'],
+  ['Namen', 'Über 21.000 Namen mit Bedeutung, Herkunft, Aussprache, Spitznamen und Trend.'],
+  ['Sprachen der App', 'Deutsch, Englisch, Spanisch und Französisch.'],
+  ['Preis', 'Kostenlos zum Start: 100 Swipes pro Person, die sich kostenlos auffüllen, ohne Werbung, ohne Konto. Ein optionaler Einmalkauf schaltet unbegrenzte Swipes und alle Filter für beide Handys frei. 9,99 € im deutschen Store, in anderen Stores der lokale Preis. Kein Abo.'],
+  ['Bewertungen', 'Deutscher App Store 5,0 aus 47 Bewertungen, US-App-Store 4,6 aus 51 Bewertungen, Google Play USA 5,0 aus 34 Bewertungen (abgelesen am 31.12.2026). Jeder Store zählt eigene Bewertungen.'],
+  ['Datenschutz', 'Keine Werbung, kein Datenverkauf, kein KI-Training mit Swipes. Daten in der EU (Irland). Entwickelt von Julian Ziegler in Fürth.'],
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Namore',
+  url: 'https://www.namore.app/de/',
+  applicationCategory: 'LifestyleApplication',
+  operatingSystem: 'iOS, Android',
+  inLanguage: ['de', 'en', 'es', 'fr'],
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  author: { '@type': 'Person', name: 'Julian Ziegler' },
+  dateModified: '2026-12-31',
+};
+---
+
+<BaseLayout
+  title="Namore in Fakten: Namen, Sprachen, Preis, Bewertungen | Namore"
+  description="Die aktuellen Fakten zu Namore, der Babynamen-App für Paare: über 21.000 Namen, vier Sprachen, kostenlos zum Start mit optionalem Einmalkauf, Bewertungen je Store mit Datum."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  lang="de"
+  alternates={[{ hreflang: 'de', href: canonical }, { hreflang: 'en', href: 'https://www.namore.app/facts' }]}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-kicker">Faktenblatt · Stand {asOf}</p>
+      <h1>Namore in Fakten</h1>
+    </header>
+    <p class="post-standfirst">Wer über Namore schreibt, findet hier die aktuellen Fakten. Ändert sich einer, aktualisieren wir die Seite.</p>
+    <div class="table-wrap">
+      <table class="cmp">
+        <tbody>
+          {facts.map(([k, v]) => (<tr><th scope="row">{k}</th><td>{v}</td></tr>))}
+        </tbody>
+      </table>
+    </div>
+    <p>Ältere Artikel mit 15.000, 16.700, 18.500 oder 20.000 Namen sind überholt.</p>
+  </article>
+</BaseLayout>

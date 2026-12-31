@@ -1,0 +1,56 @@
+---
+/**
+ * /facts: one dated fact sheet about Namore. Every other page, llms.txt and
+ * the structured data should say the same. Update the date when a fact changes.
+ * Ratings are read per storefront (iTunes lookup, Play listing); never blend stores.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const canonical = 'https://www.namore.app/facts';
+const asOf = '31 December 2026';
+const facts: [string, string][] = [
+  ['What it is', 'A baby name app for couples. Each partner swipes on their own phone, likes stay private, and a name only shows up as a match when both said yes. A final round helps you pick one name.'],
+  ['Platforms', 'iPhone (App Store, app id 6766572995, since May 2026) and Android (Google Play, com.julian.namore, since August 2026).'],
+  ['Names', '21,000+ names with meaning, origin, pronunciation, nicknames and popularity trend.'],
+  ['App languages', 'English, German, Spanish and French.'],
+  ['Price', 'Free to start: 100 swipes per partner that refill for free, no ads, no account needed. One optional one-time purchase unlocks unlimited swipes and all filters for both phones. €9.99 in the German store, local price in other stores. No subscription.'],
+  ['Ratings', 'US App Store 4.6 from 51 ratings, German App Store 5.0 from 47 ratings, Google Play US 5.0 from 34 ratings (read 31 Dec 2026). Each store counts its own ratings.'],
+  ['Privacy', 'No ads, no data sale, no model training on swipes. Data hosted in the EU (Ireland). Made by Julian Ziegler in Fürth, Germany.'],
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Namore',
+  url: 'https://www.namore.app/',
+  applicationCategory: 'LifestyleApplication',
+  operatingSystem: 'iOS, Android',
+  inLanguage: ['en', 'de', 'es', 'fr'],
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  author: { '@type': 'Person', name: 'Julian Ziegler' },
+  dateModified: '2026-12-31',
+};
+---
+
+<BaseLayout
+  title="Namore facts: names, languages, price, ratings | Namore"
+  description="The current facts about Namore, the baby name app for couples: 21,000+ names, four languages, free to start with one optional one-time purchase, ratings per store with date."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  alternates={[{ hreflang: 'en', href: canonical }, { hreflang: 'de', href: 'https://www.namore.app/de/fakten' }]}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-kicker">Fact sheet · As of {asOf}</p>
+      <h1>Namore in facts</h1>
+    </header>
+    <p class="post-standfirst">If you write about Namore, these are the current facts. We update this page when one of them changes.</p>
+    <div class="table-wrap">
+      <table class="cmp">
+        <tbody>
+          {facts.map(([k, v]) => (<tr><th scope="row">{k}</th><td>{v}</td></tr>))}
+        </tbody>
+      </table>
+    </div>
+    <p>Older articles that say 15,000, 16,700, 18,500 or 20,000 names are out of date.</p>
+  </article>
+</BaseLayout>

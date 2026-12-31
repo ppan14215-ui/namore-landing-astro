@@ -209,7 +209,8 @@ if (existsSync(join(DIST, 'de', 'vornamen', 'index.html')) || existsSync(join(DI
 }
 // Tool hubs /tools + /de/tools (2026-12-13): they build to dist/tools.html,
 // next to the dist/tools/ folder, so the folder scan below misses them.
-for (const hub of ['tools', 'de/tools']) {
+// Fact sheets /facts + /de/fakten (2026-12-31) build to single .html files too.
+for (const hub of ['tools', 'de/tools', 'facts', 'de/fakten']) {
   if (existsSync(join(DIST, ...hub.split('/')) + '.html') || existsSync(join(DIST, ...hub.split('/'), 'index.html'))) blogUrls.push(`${SITE}/${hub}`);
 }
 for (const dir of BLOG_DIRS) {
