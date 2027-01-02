@@ -750,7 +750,12 @@ const googlePlayUrl =
       btn.classList.add('pulse');
       setTimeout(() => btn.classList.remove('pulse'), 180);
       const name = card.dataset.name || '';
-      if (dir === 'like') liked.push(name);
+      if (dir === 'like') {
+        liked.push(name);
+        // Same list as the hearts (NameShelf.astro): the deck's "saved on this
+        // phone" is now true, and the names survive to the next page.
+        (window as any).namoreList?.add({ n: name }, 'swipe_deck', card);
+      }
       track('name_deck_swipe', { direction: dir, card_name: name, position: idx, page_name: pageName, via: viaButton ? 'button' : 'drag' });
       idx += 1;
       layout();

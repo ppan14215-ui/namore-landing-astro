@@ -1,0 +1,395 @@
+---
+/**
+ * NameShelf — "your list" on the name pages (2026-12-11).
+ *
+ * Why: 13 Nov–10 Dec, 5,428 people visited a name page; 142 (2.6%) touched
+ * the swipe deck and 45 (0.8%) tapped a store button. People come to look a
+ * name up, usually several in a row, and every page started from zero. The
+ * deck even said "saved on this phone only" while nothing was saved.
+ *
+ * What: every `[data-heart]` button (name page header, hub list rows) puts
+ * that name on a list kept in localStorage. A bar at the bottom shows the
+ * list on every /names and /de/vornamen page; tapping it opens the list.
+ * The store button in the list carries the names into the app:
+ *   Android  Play `referrer=...&web_names=Ada,Lena`  (read on first launch)
+ *   iPhone   the link https://namore.app/join/list?n=Ada.Lena is copied to
+ *            the clipboard and is the Smart App Banner argument
+ * The swipe deck's likes land on the same list (window.namoreList.add).
+ *
+ * Test: half of all browsers get it (`html.shelf-on`), half see the pages as
+ * before. Assignment is stored, registered on PostHog as `web_list_arm`.
+ *
+ * Motion (one moment): the tapped name travels as a small paper chip from
+ * the heart into the bar (480ms, ease-out, no bounce), the bar's count
+ * changes when it lands, one short vibration on Android. Reduced motion:
+ * no travel, the count just changes.
+ *
+ * Events: web_list_exposed {arm}, web_list_add / web_list_remove
+ * {name, source, list_size}, web_list_opened {list_size},
+ * store clicks via data-cta-location="name_list_sheet" (+ list_size in
+ * web_list_store_tap).
+ */
+---
+
+<div class="shelf-bar" data-shelf-bar hidden>
+  <button type="button" class="shelf-bar-btn" data-shelf-open aria-haspopup="dialog">
+    <span class="shelf-count" data-shelf-count aria-hidden="true">0</span>
+    <span class="shelf-bar-text">
+      <span class="shelf-bar-title" data-shelf-title></span>
+      <span class="shelf-bar-names" data-shelf-names></span>
+    </span>
+    <svg class="shelf-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
+<div class="shelf-scrim" data-shelf-scrim hidden></div>
+<section class="shelf-sheet" data-shelf-sheet role="dialog" aria-modal="true" aria-labelledby="shelf-h" hidden>
+  <div class="shelf-grab" aria-hidden="true"></div>
+  <header class="shelf-head">
+    <h2 id="shelf-h" data-shelf-h></h2>
+    <button type="button" class="shelf-close" data-shelf-close aria-label="Close">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+  <p class="shelf-local" data-shelf-local></p>
+  <ul class="shelf-list" data-shelf-list></ul>
+  <div class="shelf-undo" data-shelf-undo hidden>
+    <span data-shelf-undo-text></span>
+    <button type="button" data-shelf-undo-btn></button>
+  </div>
+  <div class="shelf-next">
+    <h3 data-shelf-pitch-h></h3>
+    <p data-shelf-pitch-p></p>
+    <div class="shelf-stores">
+      <a class="shelf-store shelf-ios" data-shelf-ios data-cta-location="name_list_sheet" data-cta-message="web_list" rel="noopener"></a>
+      <a class="shelf-store shelf-android" data-shelf-android data-cta-location="name_list_sheet" data-cta-message="web_list" rel="noopener"></a>
+    </div>
+    <a class="shelf-open" data-shelf-openapp></a>
+    <p class="shelf-note" data-shelf-note></p>
+    <a class="shelf-more" data-shelf-more></a>
+  </div>
+</section>
+
+<style is:global>
+  /* Hearts exist in the HTML for everyone; only the test arm sees them. */
+  [data-heart] { display: none; }
+  html.shelf-on [data-heart] { display: inline-flex; }
+
+  .heart-btn {
+    align-items: center; gap: 7px; flex-shrink: 0;
+    height: 44px; padding: 0 15px 0 12px; border-radius: 999px;
+    background: var(--paper); border: 1px solid var(--line); color: var(--ink);
+    font-family: var(--sans); font-size: 14px; font-weight: 500; cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .heart-btn:active { transform: scale(0.96); }
+  .heart-btn:focus-visible, .shelf-bar-btn:focus-visible, .shelf-close:focus-visible,
+  .shelf-row-x:focus-visible, .shelf-store:focus-visible, .shelf-undo button:focus-visible {
+    outline: 2px solid var(--ink); outline-offset: 2px;
+  }
+  .heart-btn svg { width: 19px; height: 19px; fill: none; stroke: var(--ink); stroke-width: 1.8; transition: fill 0.18s ease, stroke 0.18s ease; }
+  .heart-btn[aria-pressed='true'] { border-color: rgba(201, 120, 92, 0.45); background: rgba(201, 120, 92, 0.08); }
+  .heart-btn[aria-pressed='true'] svg { fill: var(--terra); stroke: var(--terra); }
+  .heart-btn.icon-only { width: 44px; padding: 0; justify-content: center; border-color: transparent; background: transparent; }
+  .heart-btn.icon-only[aria-pressed='true'] { background: transparent; border-color: transparent; }
+
+  /* Name page: heart sits on the name's own line. */
+  .card-name-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .card-name-row .card-name { min-width: 0; overflow-wrap: anywhere; }
+
+  /* Hub lists: the row is a link, the heart sits on top of its right edge. */
+  html.shelf-on .related-list li { position: relative; }
+  html.shelf-on .related-list li > a { padding-right: 48px; }
+  .related-list li > .heart-btn { position: absolute; top: 50%; right: 4px; margin-top: -22px; }
+
+  /* ── Bar ─────────────────────────────────────────────────────────── */
+  .shelf-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    padding: 0 14px calc(12px + env(safe-area-inset-bottom)); pointer-events: none;
+    transform: translateY(120%); transition: transform 0.42s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .shelf-bar.is-on { transform: none; }
+  .shelf-bar-btn {
+    pointer-events: auto; width: 100%; max-width: 460px; margin: 0 auto; min-height: 56px;
+    display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px;
+    background: var(--night); color: var(--paper); border: none; border-radius: 18px;
+    box-shadow: 0 14px 34px rgba(31, 27, 23, 0.28); cursor: pointer; text-align: left;
+    font-family: var(--sans); -webkit-tap-highlight-color: transparent;
+  }
+  .shelf-count {
+    flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: var(--paper); color: var(--ink);
+    display: grid; place-items: center; font-family: var(--serif); font-size: 21px; letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums; transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .shelf-count.tick { transform: translateY(-3px); }
+  .shelf-bar-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .shelf-bar-title { font-size: 15px; font-weight: 600; letter-spacing: -0.1px; }
+  .shelf-bar-names { font-size: 12.5px; color: rgba(251, 247, 240, 0.62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shelf-chev { flex-shrink: 0; opacity: 0.7; }
+  body.has-shelf { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+  .shelf-fly {
+    position: fixed; z-index: 70; left: 0; top: 0; pointer-events: none;
+    padding: 6px 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line);
+    font-family: var(--serif); font-size: 17px; color: var(--ink); white-space: nowrap;
+    box-shadow: 0 10px 24px rgba(90, 60, 40, 0.18);
+  }
+
+  /* ── Sheet ───────────────────────────────────────────────────────── */
+  .shelf-scrim { position: fixed; inset: 0; z-index: 80; background: rgba(31, 27, 23, 0.42); opacity: 0; transition: opacity 0.24s ease; }
+  .shelf-scrim.is-on { opacity: 1; }
+  .shelf-sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; max-width: 520px; margin: 0 auto;
+    max-height: 86dvh; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--bg); border-radius: 24px 24px 0 0; padding: 10px 20px calc(22px + env(safe-area-inset-bottom));
+    box-shadow: 0 -18px 50px rgba(31, 27, 23, 0.22);
+    transform: translateY(100%); transition: transform 0.32s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .shelf-sheet.is-on { transform: none; }
+  .shelf-grab { width: 38px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto 12px; }
+  .shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .shelf-head h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; letter-spacing: -0.7px; margin: 0; color: var(--ink); }
+  .shelf-close { width: 44px; height: 44px; margin-right: -10px; border: none; background: transparent; color: var(--ink-2); cursor: pointer; display: grid; place-items: center; border-radius: 50%; }
+  .shelf-local { font-size: 13.5px; color: var(--ink-3); margin: 2px 0 14px; }
+  .shelf-list { list-style: none; margin: 0; padding: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
+  .shelf-list li { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-top: 1px solid var(--line); }
+  .shelf-list li:first-child { border-top: none; }
+  .shelf-row-link { flex: 1; min-width: 0; padding: 8px 0; color: inherit; text-decoration: none; }
+  .shelf-row-name { display: block; font-family: var(--serif); font-size: 21px; letter-spacing: -0.4px; color: var(--ink); }
+  .shelf-row-mean { display: block; font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shelf-row-x { width: 44px; height: 44px; flex-shrink: 0; border: none; background: transparent; color: var(--ink-3); cursor: pointer; display: grid; place-items: center; border-radius: 50%; }
+  .shelf-undo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 4px 6px 4px 14px; border-radius: 12px; background: var(--bg-deep); font-size: 13.5px; color: var(--ink-2); }
+  .shelf-undo[hidden] { display: none; }
+  /* The deck's floating shortcut would sit under the bar. */
+  body.has-shelf .deck-jump { display: none; }
+  .shelf-undo button { height: 40px; padding: 0 12px; border: none; background: transparent; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; border-radius: 10px; }
+  .shelf-next { margin-top: 22px; }
+  .shelf-next h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.15; letter-spacing: -0.5px; margin: 0 0 6px; color: var(--ink); }
+  .shelf-next p { font-size: 15px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+  .shelf-stores { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .shelf-store { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 18px; border-radius: 14px; background: var(--ink); color: var(--paper); font-size: 16px; font-weight: 600; text-decoration: none; text-align: center; }
+  html.os-ios .shelf-android, html.os-android .shelf-ios { display: none; }
+  html.os-desktop .shelf-android { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .shelf-note { font-size: 12.5px !important; color: var(--ink-3) !important; margin-top: 10px !important; text-align: center; }
+  .shelf-more { display: block; text-align: center; margin-top: 14px; padding: 12px; font-size: 14.5px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .shelf-open { display: block; text-align: center; margin-top: 4px; padding: 12px; font-size: 14.5px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  html.os-desktop .shelf-open { display: none; }
+  .shelf-next.is-short .shelf-stores, .shelf-next.is-short .shelf-note, .shelf-next.is-short .shelf-open { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shelf-bar, .shelf-sheet, .shelf-scrim, .shelf-count { transition: none; }
+  }
+</style>
+
+<script is:inline>
+(function () {
+  var KEY = 'namore_list_v1', ARM_KEY = 'namore_list_arm', MAX = 60, SHARE = 0.5, PITCH_AT = 3;
+  var doc = document.documentElement, de = (doc.lang || 'en').slice(0, 2) === 'de';
+  var T = de ? {
+    one: '1 Name auf deiner Liste', many: function (n) { return n + ' Namen auf deiner Liste'; },
+    h: 'Deine Liste', local: 'Nur auf diesem Gerät gespeichert. Kein Konto nötig.',
+    save: 'Merken', saved: 'Gemerkt', saveA: function (n) { return n + ' auf deine Liste setzen'; }, unsaveA: function (n) { return n + ' von deiner Liste nehmen'; },
+    remove: function (n) { return n + ' entfernen'; }, removed: function (n) { return n + ' entfernt'; }, undo: 'Rückgängig',
+    pitchH: 'Welche davon mag dein Partner?', pitchP: 'In Namore swipt ihr beide auf dem eigenen Handy. Ihr seht nur die Namen, die ihr beide liebt. Deine Liste kommt mit.',
+    shortH: function (k) { return k === 1 ? 'Noch 1 Name, dann wird es spannend' : 'Noch ' + k + ' Namen, dann wird es spannend'; },
+    shortP: 'Ab drei Namen kannst du die Liste mit deinem Partner abgleichen.',
+    ios: 'Mit meiner Liste aufs iPhone', android: 'Mit meiner Liste auf Android', note: 'Kostenlos starten · keine Werbung · kein Konto nötig', noteIos: 'Nach der Installation: Komm hierher zurück und tippe auf „Liste dort öffnen“.',
+    openApp: 'Namore schon installiert? Liste dort öffnen', more: 'Mehr Namen ansehen', moreHref: '/de/vornamen', close: 'Schließen'
+  } : {
+    one: '1 name on your list', many: function (n) { return n + ' names on your list'; },
+    h: 'Your list', local: 'Saved on this device only. No account needed.',
+    save: 'Save', saved: 'Saved', saveA: function (n) { return 'Put ' + n + ' on your list'; }, unsaveA: function (n) { return 'Take ' + n + ' off your list'; },
+    remove: function (n) { return 'Remove ' + n; }, removed: function (n) { return n + ' removed'; }, undo: 'Undo',
+    pitchH: 'Which of these does your partner like?', pitchP: 'In Namore you both swipe on your own phones. You only see the names you both love. Your list comes with you.',
+    shortH: function (k) { return k === 1 ? '1 more name and it gets interesting' : k + ' more names and it gets interesting'; },
+    shortP: 'From three names on you can compare the list with your partner.',
+    ios: 'Take my list to iPhone', android: 'Take my list to Android', note: 'Free to start · no ads · no account needed', noteIos: 'After installing, come back here and tap “Open the list there”.',
+    openApp: 'Already have Namore? Open the list there', more: 'Browse more names', moreHref: '/names', close: 'Close'
+  };
+
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function track(n, p) { try { if (window.posthog && window.posthog.capture) window.posthog.capture(n, Object.assign({}, window.namoreAttribution || {}, p || {})); } catch (e) {} }
+
+  /* ── Test arm ─────────────────────────────────────────────────── */
+  var forced = /[?&]list=(on|off)\b/.exec(location.search);
+  var arm = forced ? (forced[1] === 'on' ? 'list' : 'control') : ls(ARM_KEY);
+  if (arm !== 'list' && arm !== 'control') arm = Math.random() < SHARE ? 'list' : 'control';
+  ls(ARM_KEY, arm);
+  if (arm === 'list') doc.classList.add('shelf-on');
+  function registerArm() {
+    try { if (window.posthog && window.posthog.register) window.posthog.register({ web_list_arm: arm }); } catch (e) {}
+    track('web_list_exposed', { arm: arm, list_size: list.length });
+  }
+
+  /* ── List ─────────────────────────────────────────────────────── */
+  var list = [];
+  try { var raw = JSON.parse(ls(KEY) || '[]'); if (Array.isArray(raw)) list = raw.filter(function (x) { return x && typeof x.n === 'string' && x.n; }).slice(0, MAX); } catch (e) {}
+  function save() { ls(KEY, JSON.stringify(list)); }
+  function slugOf(name) {
+    return name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function has(name) { for (var i = 0; i < list.length; i++) if (list[i].n === name) return i; return -1; }
+
+  if (arm !== 'list') {
+    window.namoreList = { add: function () {}, has: function () { return false; }, size: function () { return 0; } };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(registerArm, 600); }); else setTimeout(registerArm, 600);
+    return;
+  }
+
+  var bar, countEl, titleEl, namesEl, sheet, scrim, listEl, undoBox, undoText, undoBtn, nextBox, lastRemoved = null, lastFocus = null;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function storeLinks() {
+    var names = list.map(function (x) { return x.n; }).slice(0, 30);
+    var cc = de ? 'de' : '';
+    var ios = 'https://apps.apple.com/' + (cc ? cc + '/' : '') + 'app/id6766572995?utm_source=names_page&utm_medium=organic&utm_campaign=web_list&ct=web_list';
+    var ref = 'utm_source=names_page&utm_medium=web_list&utm_campaign=web_list&web_names=' + names.join(',');
+    var play = 'https://play.google.com/store/apps/details?id=com.julian.namore' + (cc ? '&hl=de&gl=DE' : '') + '&referrer=' + encodeURIComponent(ref);
+    var link = 'https://namore.app/join/list?n=' + names.map(encodeURIComponent).join('.');
+    return { ios: ios, play: play, link: link };
+  }
+
+  function syncHearts() {
+    var hs = document.querySelectorAll('[data-heart]');
+    for (var i = 0; i < hs.length; i++) {
+      var h = hs[i], n = h.getAttribute('data-name') || '', on = has(n) >= 0;
+      h.setAttribute('aria-pressed', on ? 'true' : 'false');
+      h.setAttribute('aria-label', on ? T.unsaveA(n) : T.saveA(n));
+      var lab = h.querySelector('[data-heart-label]'); if (lab) lab.textContent = on ? T.saved : T.save;
+    }
+  }
+  function renderBar(tick) {
+    var n = list.length;
+    if (!bar) return;
+    if (n === 0) { bar.classList.remove('is-on'); document.body.classList.remove('has-shelf'); setTimeout(function () { if (!list.length) bar.hidden = true; }, 440); return; }
+    bar.hidden = false; document.body.classList.add('has-shelf');
+    requestAnimationFrame(function () { bar.classList.add('is-on'); });
+    countEl.textContent = n; titleEl.textContent = n === 1 ? T.one : T.many(n);
+    namesEl.textContent = list.slice().reverse().map(function (x) { return x.n; }).join(', ');
+    if (tick && !still) { countEl.classList.add('tick'); setTimeout(function () { countEl.classList.remove('tick'); }, 180); }
+  }
+  function renderSheet() {
+    listEl.innerHTML = '';
+    list.slice().reverse().forEach(function (x) {
+      var li = document.createElement('li');
+      var a = document.createElement('a'); a.className = 'shelf-row-link'; a.href = '/names/' + (x.s || slugOf(x.n));
+      var nm = document.createElement('span'); nm.className = 'shelf-row-name'; nm.textContent = x.n; a.appendChild(nm);
+      if (x.m) { var mm = document.createElement('span'); mm.className = 'shelf-row-mean'; mm.textContent = x.m; a.appendChild(mm); }
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'shelf-row-x'; b.setAttribute('aria-label', T.remove(x.n));
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+      b.addEventListener('click', function () { remove(x.n, 'sheet'); });
+      li.appendChild(a); li.appendChild(b); listEl.appendChild(li);
+    });
+    var short = list.length < PITCH_AT;
+    nextBox.classList.toggle('is-short', short);
+    nextBox.querySelector('[data-shelf-pitch-h]').textContent = short ? T.shortH(PITCH_AT - list.length) : T.pitchH;
+    nextBox.querySelector('[data-shelf-pitch-p]').textContent = short ? T.shortP : T.pitchP;
+    var L = storeLinks();
+    var i = nextBox.querySelector('[data-shelf-ios]'), a2 = nextBox.querySelector('[data-shelf-android]');
+    i.href = L.ios; i.textContent = T.ios; a2.href = L.play; a2.textContent = T.android;
+    var oa = nextBox.querySelector('[data-shelf-openapp]'); oa.href = L.link; oa.textContent = T.openApp;
+    var sb = document.querySelector('meta[name="apple-itunes-app"]');
+    if (sb && list.length) sb.setAttribute('content', 'app-id=6766572995, app-argument=' + L.link);
+    if (list.length === 0) closeSheet();
+  }
+  function render(tick) { syncHearts(); renderBar(tick); if (sheet && !sheet.hidden) renderSheet(); }
+
+  function fly(fromEl, name, done) {
+    if (still || !fromEl || !bar || !fromEl.getBoundingClientRect || !document.body.animate) { done(); return; }
+    var chip = document.createElement('div'); chip.className = 'shelf-fly'; chip.textContent = name; document.body.appendChild(chip);
+    var a = fromEl.getBoundingClientRect(), cw = chip.offsetWidth, ch = chip.offsetHeight;
+    var wasHidden = bar.hidden; bar.hidden = false;
+    var t = countEl.getBoundingClientRect();
+    var ty = bar.classList.contains('is-on') ? t.top + t.height / 2 : window.innerHeight - 50;
+    if (wasHidden) bar.hidden = true;
+    var x0 = a.left + a.width / 2 - cw / 2, y0 = a.top + a.height / 2 - ch / 2;
+    var x1 = (t.width ? t.left + t.width / 2 : 40) - cw / 2, y1 = ty - ch / 2;
+    var anim = chip.animate([
+      { transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(1)', opacity: 0 },
+      { transform: 'translate(' + x0 + 'px,' + (y0 - 14) + 'px) scale(1)', opacity: 1, offset: 0.18 },
+      { transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(0.5)', opacity: 0.9 }
+    ], { duration: 480, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' });
+    var fin = function () { chip.remove(); done(); };
+    anim.onfinish = fin; anim.oncancel = fin;
+  }
+
+  function add(item, source, fromEl) {
+    if (!item || !item.n || has(item.n) >= 0) return false;
+    if (list.length >= MAX) list.shift();
+    list.push({ n: item.n, s: item.s || slugOf(item.n), m: (item.m || '').slice(0, 80), t: Date.now() });
+    save(); syncHearts();
+    track('web_list_add', { name: item.n, source: source || 'heart', list_size: list.length });
+    fly(fromEl, item.n, function () { render(true); try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {} });
+    return true;
+  }
+  function remove(name, source) {
+    var i = has(name); if (i < 0) return;
+    lastRemoved = { item: list[i], index: i }; list.splice(i, 1); save();
+    track('web_list_remove', { name: name, source: source || 'heart', list_size: list.length });
+    if (source === 'sheet' && undoBox) { undoText.textContent = T.removed(name); undoBox.hidden = false; }
+    render(true);
+  }
+
+  function openSheet() {
+    lastFocus = document.activeElement; undoBox.hidden = true;
+    sheet.hidden = false; scrim.hidden = false; renderSheet();
+    requestAnimationFrame(function () { sheet.classList.add('is-on'); scrim.classList.add('is-on'); });
+    document.body.style.overflow = 'hidden';
+    sheet.querySelector('[data-shelf-close]').focus();
+    track('web_list_opened', { list_size: list.length });
+  }
+  function closeSheet() {
+    if (!sheet || sheet.hidden) return;
+    sheet.classList.remove('is-on'); scrim.classList.remove('is-on'); document.body.style.overflow = '';
+    setTimeout(function () { sheet.hidden = true; scrim.hidden = true; }, still ? 0 : 320);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function init() {
+    bar = document.querySelector('[data-shelf-bar]'); if (!bar) return;
+    countEl = bar.querySelector('[data-shelf-count]'); titleEl = bar.querySelector('[data-shelf-title]'); namesEl = bar.querySelector('[data-shelf-names]');
+    sheet = document.querySelector('[data-shelf-sheet]'); scrim = document.querySelector('[data-shelf-scrim]'); listEl = sheet.querySelector('[data-shelf-list]');
+    undoBox = sheet.querySelector('[data-shelf-undo]'); undoText = sheet.querySelector('[data-shelf-undo-text]'); undoBtn = sheet.querySelector('[data-shelf-undo-btn]');
+    nextBox = sheet.querySelector('.shelf-next');
+    sheet.querySelector('[data-shelf-h]').textContent = T.h; sheet.querySelector('[data-shelf-local]').textContent = T.local;
+    sheet.querySelector('[data-shelf-note]').textContent = doc.classList.contains('os-ios') ? T.noteIos : T.note; sheet.querySelector('[data-shelf-close]').setAttribute('aria-label', T.close);
+    var more = sheet.querySelector('[data-shelf-more]'); more.textContent = T.more; more.href = T.moreHref;
+    undoBtn.textContent = T.undo;
+    undoBtn.addEventListener('click', function () {
+      if (!lastRemoved) return; list.splice(Math.min(lastRemoved.index, list.length), 0, lastRemoved.item); lastRemoved = null; save(); undoBox.hidden = true; render(true);
+    });
+    bar.querySelector('[data-shelf-open]').addEventListener('click', openSheet);
+    sheet.querySelector('[data-shelf-close]').addEventListener('click', closeSheet);
+    scrim.addEventListener('click', closeSheet);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+    document.addEventListener('click', function (e) {
+      var h = e.target && e.target.closest ? e.target.closest('[data-heart]') : null;
+      if (h) {
+        e.preventDefault(); e.stopPropagation();
+        var n = h.getAttribute('data-name') || '';
+        if (has(n) >= 0) remove(n, 'heart'); else add({ n: n, s: h.getAttribute('data-slug') || '', m: h.getAttribute('data-meaning') || '' }, h.getAttribute('data-source') || 'heart', h);
+        return;
+      }
+      var o = e.target && e.target.closest ? e.target.closest('[data-shelf-openapp]') : null;
+      if (o) { track('web_list_open_app_tap', { list_size: list.length }); return; }
+      var s = e.target && e.target.closest ? e.target.closest('.shelf-store') : null;
+      if (s) {
+        var L = storeLinks();
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(L.link).catch(function () {}); } catch (err) {}
+        track('web_list_store_tap', { store: s.hasAttribute('data-shelf-ios') ? 'ios' : 'android', list_size: list.length });
+      }
+    });
+    window.addEventListener('storage', function (e) { if (e.key === KEY) { try { list = JSON.parse(e.newValue || '[]') || []; } catch (x) { list = []; } render(false); } });
+    render(false);
+    setTimeout(registerArm, 600);
+  }
+
+  window.namoreList = {
+    add: function (item, source, fromEl) { return add(item, source, fromEl); },
+    has: function (n) { return has(n) >= 0; },
+    size: function () { return list.length; }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>

@@ -33,6 +33,7 @@
 
 import type { NameRow, TrendLabel } from '@/lib/types';
 import PopularityChart from './PopularityChart.astro';
+import { nameToSlug } from '@/lib/types';
 
 export interface Props {
   name: NameRow;
@@ -115,7 +116,13 @@ function splitTags(s: string | null | undefined): string[] {
   </header>
 
   {/* Big serif name + pronunciation */}
-  <h1 class="card-name">{name.name}</h1>
+  <div class="card-name-row">
+    <h1 class="card-name">{name.name}</h1>
+    {/* "Your list" — shown only in the web-list test arm (NameShelf.astro). */}
+    <button type="button" class="heart-btn" data-heart data-source="name_page" data-name={name.name} data-slug={nameToSlug(name.name)} data-meaning={name.meaning_short ?? ''} aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.6-9-8.7C1.5 8.6 3 5.4 6.1 4.8c1.9-.4 3.6.5 4.6 2l1.3 2 1.3-2c1-1.5 2.700-2.400 4.600-2C21 5.400 22.500 8.600 21 11.800c-2 4.100-9 8.700-9 8.700z" stroke-linejoin="round"/></svg><span data-heart-label>Save</span>
+    </button>
+  </div>
   {name.pronunciation_text && (
     <p class="card-pron">{name.pronunciation_text}</p>
   )}
